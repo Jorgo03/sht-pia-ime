@@ -24,7 +24,7 @@ Shtëpia.ime ("My Home") is a multilingual real estate marketplace built by **Fu
 One `package.json`, two independently-shipping frontends against the **same** Supabase project (`xzzzhlwmzotibrxdqmcm`) — no mock data, no second backend, no forked schema:
 
 - **Web** (deployed to Vercel) — Vite + React 19 + React Router DOM v7, feature-first under `src/`.
-- **Mobile** (Expo, targeting an installed dev-client on Android/iOS, not a legacy prototype) — Expo SDK 54, React Native 0.81.5, `expo-router` (file-based, typed routes) at the repo root: `app/`, `components/`, `contexts/`, `hooks/`, `constants/`, `data/`, `lib/format.ts` + `lib/supabase.ts`.
+- **Mobile** (Expo, runs in stock Expo Go as well as an installed dev-client on Android/iOS, not a legacy prototype) — Expo SDK 57, React Native 0.86.3, `expo-router` (file-based, typed routes) at the repo root: `app/`, `components/`, `contexts/`, `hooks/`, `constants/`, `data/`, `lib/format.ts` + `lib/supabase.ts`.
 
 Web is the design source of truth; mobile is expected to reach and hold visual/functional parity with it, adapted only where touch/native platform mechanics require it (see `CLAUDE_CODE_BRIEF.md` if present for the full parity spec). i18n locale files are **shared** — `src/i18n/locales/*.json` is imported directly by both `src/i18n/index.js` (web) and `i18n/index.ts` (mobile); never fork them per-platform.
 
@@ -42,7 +42,7 @@ Mobile:
 - `npm run expo:go` — same, but forces Expo-Go-compatible mode. Needed because `expo-dev-client` is an installed dependency, which makes plain `expo start` (and `expo:lan`) target a custom dev-client deep link by default, not Expo Go — pass `--go` (or use this script) whenever the phone only has Expo Go installed
 - `npm run expo:tunnel` — tunnel mode (ngrok-backed) when LAN isn't reachable (client isolation, different subnets)
 - `npm run android` / `npm run ios` — `expo run:android` / `expo run:ios`, local native build. `ios` needs macOS + Xcode; not available on Windows — use EAS Build instead (`eas.json` already has a `development` profile: `developmentClient: true, distribution: internal`). Building an iOS dev-client via EAS requires a paid Apple Developer Program account — no free/local workaround exists once native modules or config plugins are involved (Expo Go remains free but drops any capability outside its fixed SDK, e.g. Apple Sign-In)
-- `npx expo-doctor` — SDK/config compatibility checks; one persistent known-failure is expected (app.json native-config fields not syncing under EAS Build now that `android/` exists — see AUDIT.md)
+- `npx expo-doctor` — SDK/config compatibility checks. **21/21 passing as of the SDK 57 upgrade (2026-09-04)**; the long-standing known-failure (app.json native-config fields not syncing under EAS Build now that `android/` exists) no longer reproduces, even though `android/` is still present. Treat any new failure as real rather than assuming it's the old one.
 
 Shared:
 - `npx tsc --noEmit` — type-checks both apps from one `tsconfig.json`
@@ -52,7 +52,7 @@ Shared:
 
 | Layer | Web | Mobile |
 |---|---|---|
-| Frontend | Vite + React 19 + React Router DOM v7 | Expo SDK 54 + React Native 0.81.5 + expo-router |
+| Frontend | Vite + React 19.2 + React Router DOM v7 | Expo SDK 57 + React Native 0.86.3 + expo-router |
 | Styling | Tailwind CSS | `StyleSheet` + `constants/theme.ts` tokens, hand-ported 1:1 from web's `--fho-*` CSS custom properties — update both when a token changes |
 | Typography | `@import` Newsreader/Manrope/JetBrains Mono in `src/styles/theme.css` | Same three families via `@expo-google-fonts/*`, loaded in `app/_layout.tsx`'s `useFonts()` and gated behind the splash screen; family-name strings live in `constants/theme.ts`'s `Fonts` export. These are static per-weight font files, not variable fonts — pick the matching weight constant (`Fonts.sansBold`, etc.) rather than layering a `fontWeight` override on top |
 | Backend | Supabase — Postgres, Auth, Storage, Edge Functions (shared by both apps) | same |
