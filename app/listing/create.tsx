@@ -20,6 +20,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { LocationPicker } from '@/components/listing/location-picker';
+import { RoadField } from '@/components/listing/road-field';
 import { TranslationBar } from '@/components/listing/translation-bar';
 import { ActionButton } from '@/components/ui/action-button';
 import { GradientBackground } from '@/components/ui/gradient-background';
@@ -29,6 +30,7 @@ import { useTheme } from '@/contexts/theme-context';
 import { supabase } from '@/lib/supabase';
 import { translatePropertyContent, type I18nMap } from '@/lib/translate';
 import { useListingTranslation } from '@/src/features/listings/hooks/useListingTranslation';
+import { geocodeCity, type RoadSuggestion } from '@/src/lib/roadSearch';
 import type { TranslationMeta } from '@/src/lib/translationCore';
 import {
   MAX_IMAGES,
@@ -182,6 +184,15 @@ export default function CreateListingScreen() {
   const queryClient = useQueryClient();
   const [form, setForm] = useState<ListingForm>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
+  /**
+   * Where the map should look: the selected road, or the city centre.
+   *
+   * Deliberately not the pin. Framing the map and claiming the property's
+   * position are two different things — a road's coordinate is the midpoint of
+   * a line that can run for a kilometre. The pin still comes from a tap or a
+   * drag, and this only moves the camera there.
+   */
+  const [mapFocus, setMapFocus] = useState<{ latitude: number; longitude: number } | null>(null);
   const [images, setImages] = useState<PickedImage[]>([]);
   const [imagesError, setImagesError] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState<{ done: number; total: number } | null>(null);
@@ -256,7 +267,7 @@ export default function CreateListingScreen() {
     setErrors(errs);
 
     const imagesOk = images.length >= MIN_IMAGES;
-    setImagesError(imagesOk ? null : t('listing.minImages'));
+    setImagesError(imagesOk ? null : t('listing.minImages', { min: MIN_IMAGES }));
 
     return Object.keys(errs).length === 0 && imagesOk;
   };
@@ -285,15 +296,22 @@ export default function CreateListingScreen() {
         setUploadProgress(null);
       }
 
+      // Same publish-time fill as the wizard: without it this screen ships a
+      // listing carrying only the languages whose tabs were opened, and every
+      // card then reads the fallback language regardless of the visitor's
+      // choice. Uses the returned maps, since setForm has not landed yet.
+      const translated = await translation.translateAll();
+
       const { error } = await supabase.from('properties').insert({
         // RLS requires owner_id = auth.uid() on insert; agent_id alone isn't
         // enough — every publish from this screen was rejected without it.
         owner_id: user.id,
         agent_id: user.id,
-        title: form.title_i18n.sq,
-        title_i18n: form.title_i18n,
-        description: form.description_i18n.sq || null,
-        description_i18n: Object.keys(form.description_i18n).length > 0 ? form.description_i18n : null,
+        title: translated.title_i18n.sq,
+        title_i18n: translated.title_i18n,
+        description: translated.description_i18n.sq || null,
+        description_i18n:
+          Object.keys(translated.description_i18n).length > 0 ? translated.description_i18n : null,
         price: Number(form.price),
         currency: form.currency,
         address: form.address,
@@ -305,7 +323,7 @@ export default function CreateListingScreen() {
         source_language: 'sq',
         // Records which of those keys are machine output and which an agent
         // corrected by hand, so a later edit does not overwrite their work.
-        translation_meta: form.translation_meta,
+        translation_meta: translated.translation_meta,
         beds: form.beds ? Number(form.beds) : null,
         baths: form.baths ? Number(form.baths) : null,
         sqft: form.sqft ? Number(form.sqft) : null,
@@ -498,19 +516,13 @@ export default function CreateListingScreen() {
 
             {/* Location */}
             <View style={styles.field}>
-              <SectionLabel>{t('listing.address')}</SectionLabel>
-              <TextInput
-                style={styles.input}
-                placeholder={t('listing.addressPlaceholder')}
-                placeholderTextColor={colors.textSecondary}
-                value={form.address}
-                onChangeText={(val) => updateField('address', val)}
-              />
               {/* City is a required facet (map/search filter by exact city
                   match), so it's a picker off the same source list as
                   filter-sheet.tsx rather than free text — same convention,
-                  and it removes the typo risk web's own <select> avoids. */}
-              <Text style={styles.fieldLabel}>{t('listing.city')}</Text>
+                  and it removes the typo risk web's own <select> avoids.
+                  It comes before the road because it is the road's search
+                  context: without it there is nothing to search within. */}
+              <SectionLabel>{t('listing.city')}</SectionLabel>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -520,8 +532,26 @@ export default function CreateListingScreen() {
                     key={city}
                     style={[styles.chip, form.city === city && styles.chipActive]}
                     onPress={() => {
-                      updateField('city', city);
+                      if (city === form.city) return;
+                      // A new city invalidates everything downstream of it.
+                      // Keeping the old road would leave a street that does not
+                      // exist here, and keeping the pin would publish a property
+                      // in the previous city — a stale coordinate nobody notices
+                      // until it is on a map.
+                      setForm((prev) => ({
+                        ...prev,
+                        city,
+                        address: '',
+                        latitude: null,
+                        longitude: null,
+                      }));
                       if (errors.city) setErrors((prev) => ({ ...prev, city: undefined }));
+                      setMapFocus(null);
+                      // Move the map to the new city so the next pin starts
+                      // somewhere plausible rather than where it was left.
+                      void geocodeCity({ city }).then((centre) => {
+                        if (centre) setMapFocus(centre);
+                      });
                     }}
                     activeOpacity={0.7}>
                     <Text style={[styles.chipText, form.city === city && styles.chipTextActive]}>
@@ -531,11 +561,26 @@ export default function CreateListingScreen() {
                 ))}
               </ScrollView>
               {errors.city && <Text style={styles.errorText}>{errors.city}</Text>}
+
+              <Text style={styles.fieldLabel}>{t('listing.address')}</Text>
+              <RoadField
+                city={form.city}
+                value={form.address}
+                placeholder={t('listing.addressPlaceholder')}
+                onChangeText={(val) => updateField('address', val)}
+                // Picking a road frames the map; it never sets the property's
+                // position. That still comes from the marker.
+                onSelectRoad={(road: RoadSuggestion) =>
+                  setMapFocus({ latitude: road.latitude, longitude: road.longitude })
+                }
+              />
+
               {/* Without a pin the listing is invisible on the map tab, since
                   map queries exclude rows with null coordinates. */}
               <LocationPicker
                 latitude={form.latitude}
                 longitude={form.longitude}
+                focus={mapFocus}
                 onChange={(lat, lng) =>
                   setForm((prev) => ({ ...prev, latitude: lat, longitude: lng }))
                 }
@@ -573,7 +618,7 @@ export default function CreateListingScreen() {
                   </TouchableOpacity>
                 )}
               </View>
-              <Text style={styles.photoHint}>{t('listing.minImages')}</Text>
+              <Text style={styles.photoHint}>{t('listing.minImages', { min: MIN_IMAGES })}</Text>
               {imagesError && <Text style={styles.errorText}>{imagesError}</Text>}
               {uploadProgress && (
                 <View style={styles.uploadProgressRow}>

@@ -313,7 +313,7 @@
     "activate": "Attiva",
     "delete": "Elimina",
     "required": "Campo obbligatorio",
-    "minImages": "Minimo 3 immagini richieste",
+    "minImages": "Serve almeno {{min}} foto",
     "listingType": "Tipo di annuncio",
     "title": "Titolo",
     "titlePlaceholder": "es. Appartamento 2+1 moderno a Blloku",
@@ -378,9 +378,13 @@
     "pinLocation": "Posiziona il segnaposto",
     "latitude": "Latitudine",
     "longitude": "Longitudine",
-    "mapHint": "Tocca la mappa per impostare la posizione",
     "videoUpload": "Video dell’immobile",
-    "dropVideo": "Trascina un video qui o clicca (MP4 o MOV)"
+    "dropVideo": "Trascina un video qui o clicca (MP4 o MOV)",
+    "roadNeedsCity": "Seleziona una città per vedere le sue strade.",
+    "roadNoResults": "Nessuna strada trovata. Puoi scriverla tu.",
+    "dragMarker": "Trascina il segnaposto",
+    "pinOrderHint": "Seleziona prima la strada, poi posiziona il segnaposto sulla mappa.",
+    "pinAdjustHint": "Trascina il segnaposto sulla posizione esatta dell’immobile."
   },
   "dashboard": {
     "title": "Dashboard immobile",

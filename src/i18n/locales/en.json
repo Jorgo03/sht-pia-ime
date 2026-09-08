@@ -357,7 +357,7 @@
     "activate": "Activate",
     "delete": "Delete",
     "required": "This field is required",
-    "minImages": "Minimum 3 images required",
+    "minImages": "At least {{min}} photo required",
     "listingType": "Listing type",
     "title": "Title",
     "titlePlaceholder": "e.g. Modern 2+1 apartment in Blloku",
@@ -422,9 +422,13 @@
     "pinLocation": "Pin the location",
     "latitude": "Latitude",
     "longitude": "Longitude",
-    "mapHint": "Tap the map to set the property location",
     "videoUpload": "Property video",
-    "dropVideo": "Drag a video here or click (MP4 or MOV)"
+    "dropVideo": "Drag a video here or click (MP4 or MOV)",
+    "roadNeedsCity": "Select a city to see its roads.",
+    "roadNoResults": "No roads found. You can type your own.",
+    "dragMarker": "Drag the marker",
+    "pinOrderHint": "Select the road first, then place the marker on the map.",
+    "pinAdjustHint": "Drag the marker to the exact location of the property."
   },
   "dashboard": {
     "title": "Property Dashboard",
