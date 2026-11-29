@@ -390,7 +390,8 @@
     "passwordUpper": "Fjalëkalimi duhet të ketë një shkronjë të madhe (A–Z).",
     "passwordLower": "Fjalëkalimi duhet të ketë një shkronjë të vogël (a–z).",
     "passwordDigit": "Fjalëkalimi duhet të ketë një numër (0–9).",
-    "passwordSymbol": "Fjalëkalimi duhet të ketë një karakter special, p.sh. ! ? @ # - _"
+    "passwordSymbol": "Fjalëkalimi duhet të ketë një karakter special, p.sh. ! ? @ # - _",
+    "emailNotReachable": "Për momentin nuk mund të dërgojmë email në këtë adresë. Hyr me Google, ose provo përsëri më vonë."
   },
   "agentDashboard": {
     "title": "Paneli i Agjentit",

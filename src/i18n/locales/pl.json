@@ -430,7 +430,8 @@
     "passwordUpper": "Hasło musi zawierać wielką literę (A–Z).",
     "passwordLower": "Hasło musi zawierać małą literę (a–z).",
     "passwordDigit": "Hasło musi zawierać cyfrę (0–9).",
-    "passwordSymbol": "Hasło musi zawierać znak specjalny, np. ! ? @ # - _"
+    "passwordSymbol": "Hasło musi zawierać znak specjalny, np. ! ? @ # - _",
+    "emailNotReachable": "Nie możemy jeszcze wysłać e-maila na ten adres. Zaloguj się przez Google lub spróbuj później."
   },
   "agentDashboard": {
     "title": "Panel Agenta",

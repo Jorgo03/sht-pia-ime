@@ -422,7 +422,8 @@
     "passwordUpper": "Le mot de passe doit contenir une majuscule (A–Z).",
     "passwordLower": "Le mot de passe doit contenir une minuscule (a–z).",
     "passwordDigit": "Le mot de passe doit contenir un chiffre (0–9).",
-    "passwordSymbol": "Le mot de passe doit contenir un caractère spécial, par ex. ! ? @ # - _"
+    "passwordSymbol": "Le mot de passe doit contenir un caractère spécial, par ex. ! ? @ # - _",
+    "emailNotReachable": "Nous ne pouvons pas encore envoyer d’e-mail à cette adresse. Continuez avec Google ou réessayez plus tard."
   },
   "agentDashboard": {
     "title": "Tableau de bord Agent",

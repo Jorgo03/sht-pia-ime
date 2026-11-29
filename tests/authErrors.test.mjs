@@ -157,7 +157,7 @@ test('Supabase error codes pick the message, whatever the English text says', ()
   assert.equal(friendlyError({ code: 'same_password', message: 'x' }, t), 'errors.passwordSame')
   assert.equal(friendlyError({ code: 'session_expired', message: 'x' }, t), 'errors.sessionExpired')
   assert.equal(friendlyError({ code: 'reauthentication_needed', message: 'x' }, t), 'errors.reauthNeeded')
-  assert.equal(friendlyError({ code: 'email_address_not_authorized', message: 'x' }, t), 'errors.emailSendFailed')
+  assert.equal(friendlyError({ code: 'email_address_not_authorized', message: 'x' }, t), 'errors.emailNotReachable')
   assert.equal(friendlyError({ code: 'flow_state_expired', message: 'x' }, t), 'errors.linkExpired')
 })
 

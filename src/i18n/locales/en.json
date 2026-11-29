@@ -442,7 +442,8 @@
     "passwordUpper": "The password needs an uppercase letter (A–Z).",
     "passwordLower": "The password needs a lowercase letter (a–z).",
     "passwordDigit": "The password needs a number (0–9).",
-    "passwordSymbol": "The password needs a special character, such as ! ? @ # - _"
+    "passwordSymbol": "The password needs a special character, such as ! ? @ # - _",
+    "emailNotReachable": "We can’t send email to this address yet. Continue with Google instead, or try again later."
   },
   "agentDashboard": {
     "title": "Agent Dashboard",

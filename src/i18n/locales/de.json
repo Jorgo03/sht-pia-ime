@@ -414,7 +414,8 @@
     "passwordUpper": "Das Passwort braucht einen Großbuchstaben (A–Z).",
     "passwordLower": "Das Passwort braucht einen Kleinbuchstaben (a–z).",
     "passwordDigit": "Das Passwort braucht eine Zahl (0–9).",
-    "passwordSymbol": "Das Passwort braucht ein Sonderzeichen, z. B. ! ? @ # - _"
+    "passwordSymbol": "Das Passwort braucht ein Sonderzeichen, z. B. ! ? @ # - _",
+    "emailNotReachable": "An diese Adresse können wir noch keine E-Mails senden. Melde dich stattdessen mit Google an oder versuche es später erneut."
   },
   "agentDashboard": {
     "title": "Makler-Dashboard",

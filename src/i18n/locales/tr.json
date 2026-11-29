@@ -442,7 +442,8 @@
     "passwordUpper": "Şifrede bir büyük harf (A–Z) olmalı.",
     "passwordLower": "Şifrede bir küçük harf (a–z) olmalı.",
     "passwordDigit": "Şifrede bir rakam (0–9) olmalı.",
-    "passwordSymbol": "Şifrede bir özel karakter olmalı, örneğin ! ? @ # - _"
+    "passwordSymbol": "Şifrede bir özel karakter olmalı, örneğin ! ? @ # - _",
+    "emailNotReachable": "Bu adrese henüz e-posta gönderemiyoruz. Google ile devam edin veya daha sonra tekrar deneyin."
   },
   "agentDashboard": {
     "title": "Emlakçı paneli",

@@ -19,7 +19,7 @@ const CODE_KEYS = {
   over_request_rate_limit: 'errors.rateLimited',
   over_email_send_rate_limit: 'errors.rateLimited',
   // Supabase's built-in mailer only writes to the project's own team.
-  email_address_not_authorized: 'errors.emailSendFailed',
+  email_address_not_authorized: 'errors.emailNotReachable',
   signup_disabled: 'errors.signupDisabled',
   email_provider_disabled: 'errors.providerNotConfigured',
   provider_disabled: 'errors.providerNotConfigured',
