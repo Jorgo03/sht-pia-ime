@@ -206,7 +206,9 @@ export function markManual(meta, lang, fingerprint, now = new Date()) {
 export function sanitizeTranslationResponse(raw, { wantTitle, wantDescription }) {
   if (!raw || typeof raw !== 'object') return null
 
-  const title = typeof raw.title === 'string' ? raw.title.trim() : ''
+  // A translated title comes back as a sentence ("Villa Elite en Rolling Hills.");
+  // a listing title has no closing full stop, so one is dropped ("..." stays).
+  const title = typeof raw.title === 'string' ? raw.title.trim().replace(/(?<!\.)\.$/, '').trim() : ''
   const description = typeof raw.description === 'string' ? raw.description.trim() : ''
 
   // A field that was asked for and came back empty means the call did not

@@ -231,6 +231,13 @@ test('a well-formed response passes through', () => {
   })
 })
 
+test('a translated title loses the full stop a translator adds; an ellipsis and the description keep theirs', () => {
+  const ask = (title) => sanitizeTranslationResponse({ title, description: 'Near the sea.' }, { wantTitle: true, wantDescription: true })
+  assert.deepEqual(ask('Villa Elite en Rolling Hills.'), { title: 'Villa Elite en Rolling Hills', description: 'Near the sea.' })
+  assert.equal(ask('Apartament 2+1...').title, 'Apartament 2+1...')
+  assert.equal(ask('Shtëpi e re').title, 'Shtëpi e re')
+})
+
 test('a field that was asked for and came back empty fails safe', () => {
   // Returning "" here would write a blank over the input the agent is looking
   // at. Null lets the caller keep what is already on screen.
