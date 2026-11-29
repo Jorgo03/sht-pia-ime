@@ -325,6 +325,16 @@ main:focus { outline: none; }
 .city-hero .btn-outline { color: #fff; }
 .city-hero .btn-outline:hover { background: rgb(255 255 255 / 0.12); }
 
+/* A new notification while the site is open (LiveNotices). */
+.live-notice { position: fixed; z-index: 60; top: 84px; right: var(--gutter); left: auto; width: min(380px, calc(100% - 2 * var(--gutter))); display: flex; align-items: flex-start; gap: var(--s2); padding: var(--s3) var(--s3) var(--s3) var(--s4); background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--door); border-radius: var(--r-m); box-shadow: var(--shadow); animation: notice-in 220ms var(--ease); }
+.live-notice-main { flex: 1; display: grid; gap: 2px; text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.live-notice-main span { color: var(--muted); font-size: 14px; }
+.live-notice-close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: var(--r-s); }
+@keyframes notice-in { from { opacity: 0; transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .live-notice { animation: none; } }
+.notify-state { margin-bottom: var(--s4); }
+.match-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); padding-block: var(--s2); }
+
 /* Agents */
 .agents { display: grid; gap: var(--s6); }
 @media (min-width: 900px) { .agents { grid-template-columns: 1.5fr 1fr; align-items: start; } }
@@ -982,3 +992,4 @@ button.stat { cursor: pointer; font: inherit; }
   .btn-sm, .tool { min-height: 44px; }
   .leaflet-container.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
 }
+.panel-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }

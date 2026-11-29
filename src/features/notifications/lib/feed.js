@@ -22,6 +22,9 @@ export function notificationRoute(n) {
     // A published listing that fits one of the reader's wanted homes (AUDIT-025).
     case 'wanted_match':
       return UUID.test(data.property_id ?? '') ? `/property/${data.property_id}` : '/saved-searches'
+    // A buyer request fits one of the reader's listings: the requests, with "send this listing".
+    case 'wanted_lead':
+      return '/matches'
     default:
       return null
   }
@@ -48,6 +51,19 @@ export function notificationCopy(n, t) {
     }
     case 'inquiry':
       return { title: t(key('title')), body: name ? t(key('body'), { name }) : t(key('bodyNoName')) }
+    case 'wanted_match': {
+      const total = Number(data.count) || 1
+      return { title: t(key('title')), body: total > 1 ? t(key('bodyMany'), { total }) : t(key('body')) }
+    }
+    case 'wanted_lead': {
+      const total = Number(data.count) || 1
+      if (data.side === 'listing') {
+        return { title: t(key('title')), body: total > 1 ? t(key('bodyListingMany'), { total }) : t(key('bodyListing')) }
+      }
+      const city = typeof data.city === 'string' && data.city ? data.city : null
+      const one = city ? t(key('bodyRequest'), { city }) : t(key('bodyRequestNoCity'))
+      return { title: t(key('title')), body: total > 1 && city ? t(key('bodyRequestMany'), { city, total }) : one }
+    }
     case 'viewing_updated': {
       const status = ['confirmed', 'declined', 'cancelled'].includes(data.status) ? data.status : 'updated'
       return { title: t(key('title')), body: t(key(status)) }

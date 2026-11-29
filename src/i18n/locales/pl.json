@@ -937,10 +937,24 @@
       },
       "wanted_match": {
         "title": "Oferta dla Twojego zapytania",
-        "body": "Nowe ogłoszenie pasuje do domu, którego szukasz"
+        "body": "Nowe ogłoszenie pasuje do domu, którego szukasz",
+        "bodyMany": "Pasujące oferty: {{total}}"
+      },
+      "wanted_lead": {
+        "title": "Kupujący dla Twojego ogłoszenia",
+        "bodyRequest": "Nowe zapytanie ({{city}}) pasuje do Twojego ogłoszenia",
+        "bodyRequestMany": "Nowe zapytanie ({{city}}) pasuje do Twoich ogłoszeń: {{total}}",
+        "bodyRequestNoCity": "Nowe zapytanie pasuje do Twojego ogłoszenia",
+        "bodyListing": "Opublikowane ogłoszenie pasuje do zapytania",
+        "bodyListingMany": "Opublikowane ogłoszenie pasuje do zapytań: {{total}}"
       }
     },
-    "settings": "Ustawienia powiadomień"
+    "settings": "Ustawienia powiadomień",
+    "browser": {
+      "enable": "Powiadomienia w przeglądarce",
+      "on": "Powiadomienia w przeglądarce są włączone",
+      "blocked": "Przeglądarka blokuje powiadomienia. Zezwól na nie w ustawieniach witryny."
+    }
   },
   "pricing": {
     "title": "Plany i ceny",
@@ -1608,5 +1622,19 @@
         "help": "Znajdę nieruchomości, jeśli podasz typ, miasto oraz czy to sprzedaż, czy wynajem, np. „2 pokoje na wynajem w Tiranie do 600 €”. Mogę też wyjaśnić, jak publikować, zapisywać lub kontaktować się z agentem."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Zapytania dla",
+    "titleEm": "Twoich ogłoszeń",
+    "lead": "Kupujący i najemcy, którzy szukają czegoś jak Twoje ogłoszenia. Wyślij im ogłoszenie jednym dotknięciem: dotrze jako wiadomość.",
+    "empty": "Żadne zapytanie nie pasuje jeszcze do Twoich ogłoszeń.",
+    "emptyHint": "Gdy ktoś opublikuje pasujące zapytanie, od razu Cię powiadomimy.",
+    "fits": "Pasuje do",
+    "send": "Wyślij to ogłoszenie",
+    "sent": "Wysłano. Otwórz rozmowę",
+    "failed": "Nie wysłano. Spróbuj ponownie.",
+    "offer": "Dzień dobry! Mam nieruchomość pasującą do Pana/Pani zapytania: {{title}}\n{{url}}",
+    "budget": "Budżet do {{price}}",
+    "beds": "Sypialnie: {{n}}+"
   }
 }

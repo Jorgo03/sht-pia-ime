@@ -57,6 +57,18 @@ const WANTED = {
   ru: 'Новый объект подходит под ваш запрос',
 }
 
+// A buyer request fits the reader's listing. The city only: no price, no address.
+const LEAD = {
+  sq: { request: (c) => `Një kërkesë e re në ${c} përputhet me pronën tënde`, any: 'Një kërkesë e re përputhet me pronën tënde', listing: (n) => (n > 1 ? `Prona që publikove përputhet me ${n} kërkesa` : 'Prona që publikove përputhet me një kërkesë') },
+  en: { request: (c) => `A new request in ${c} fits your listing`, any: 'A new request fits your listing', listing: (n) => (n > 1 ? `The listing you published fits ${n} requests` : 'The listing you published fits a request') },
+  de: { request: (c) => `Eine neue Anfrage in ${c} passt zu deinem Angebot`, any: 'Eine neue Anfrage passt zu deinem Angebot', listing: (n) => (n > 1 ? `Dein neues Angebot passt zu ${n} Anfragen` : 'Dein neues Angebot passt zu einer Anfrage') },
+  it: { request: (c) => `Una nuova richiesta a ${c} corrisponde al tuo annuncio`, any: 'Una nuova richiesta corrisponde al tuo annuncio', listing: (n) => (n > 1 ? `Il tuo annuncio corrisponde a ${n} richieste` : 'Il tuo annuncio corrisponde a una richiesta') },
+  es: { request: (c) => `Una nueva solicitud en ${c} encaja con tu anuncio`, any: 'Una nueva solicitud encaja con tu anuncio', listing: (n) => (n > 1 ? `Tu anuncio encaja con ${n} solicitudes` : 'Tu anuncio encaja con una solicitud') },
+  fr: { request: (c) => `Une nouvelle demande à ${c} correspond à votre annonce`, any: 'Une nouvelle demande correspond à votre annonce', listing: (n) => (n > 1 ? `Votre annonce correspond à ${n} demandes` : 'Votre annonce correspond à une demande') },
+  pl: { request: (c) => `Nowe zapytanie (${c}) pasuje do Twojego ogłoszenia`, any: 'Nowe zapytanie pasuje do Twojego ogłoszenia', listing: (n) => (n > 1 ? `Twoje ogłoszenie pasuje do zapytań: ${n}` : 'Twoje ogłoszenie pasuje do zapytania') },
+  ru: { request: (c) => `Новый запрос (${c}) подходит под ваше объявление`, any: 'Новый запрос подходит под ваше объявление', listing: (n) => (n > 1 ? `Ваше объявление подходит под запросы: ${n}` : 'Ваше объявление подходит под запрос') },
+}
+
 /** First name only: enough to recognise, little to expose on a lock screen. */
 export function firstName(fullName) {
   return String(fullName ?? '').trim().split(/\s+/)[0]?.slice(0, 40) ?? ''
@@ -86,6 +98,12 @@ export function buildPush({ kind, data, lang, senderName }) {
   }
   if (kind === 'wanted_match') {
     return { title: 'Shtëpia.ime', body: WANTED[lang] ?? WANTED.en, url: `/property/${data.property_id}` }
+  }
+  if (kind === 'wanted_lead') {
+    const copy = LEAD[lang] ?? LEAD.en
+    const city = typeof data?.city === 'string' ? data.city.slice(0, 40) : ''
+    const body = data?.side === 'listing' ? copy.listing(Number(data?.count) || 1) : city ? copy.request(city) : copy.any
+    return { title: 'Shtëpia.ime', body, url: '/matches' }
   }
   if (kind === 'welcome') return { title: 'Shtëpia.ime', body: m.welcome, url: '/notifications' }
   // The people sending announcements wrote these words for everyone to read.
@@ -139,5 +157,5 @@ export function readTickets(tickets, sentTokens) {
 
 /** Only routes the app knows; anything else opens the home screen. */
 export function safeRoute(url) {
-  return typeof url === 'string' && /^\/(messages\/[0-9a-f-]{36}|property\/[0-9a-f-]{36}|viewings|notifications|saved-searches)$/.test(url) ? url : '/'
+  return typeof url === 'string' && /^\/(messages\/[0-9a-f-]{36}|property\/[0-9a-f-]{36}|viewings|notifications|saved-searches|matches)$/.test(url) ? url : '/'
 }

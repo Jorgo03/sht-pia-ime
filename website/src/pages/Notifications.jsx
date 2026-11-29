@@ -7,6 +7,7 @@ import { formatRelativeTime } from '@/src/lib/format.js'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorState } from '../components/States'
+import BrowserNotifyToggle from '../components/BrowserNotifyToggle'
 
 const PAGE = 30
 
@@ -131,6 +132,7 @@ export default function Notifications() {
           </button>
         )}
       </div>
+      <BrowserNotifyToggle />
       <div className="tabs" role="tablist">
         {['all', 'unread', 'read'].map((f) => (
           <button key={f} type="button" role="tab" aria-selected={filter === f} className={filter === f ? 'is-on' : ''} onClick={() => {

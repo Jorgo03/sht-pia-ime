@@ -915,10 +915,24 @@
       },
       "wanted_match": {
         "title": "Një pronë për kërkesën tënde",
-        "body": "U publikua një pronë që përputhet me shtëpinë që kërkon"
+        "body": "U publikua një pronë që përputhet me shtëpinë që kërkon",
+        "bodyMany": "{{total}} prona përputhen me shtëpinë që kërkon"
+      },
+      "wanted_lead": {
+        "title": "Ke një blerës për pronën tënde",
+        "bodyRequest": "Një kërkesë e re në {{city}} përputhet me pronën tënde",
+        "bodyRequestMany": "Një kërkesë e re në {{city}} përputhet me {{total}} prona të tua",
+        "bodyRequestNoCity": "Një kërkesë e re përputhet me pronën tënde",
+        "bodyListing": "Prona që publikove përputhet me një kërkesë",
+        "bodyListingMany": "Prona që publikove përputhet me {{total}} kërkesa"
       }
     },
-    "settings": "Cilësimet e njoftimeve"
+    "settings": "Cilësimet e njoftimeve",
+    "browser": {
+      "enable": "Njoftime në shfletues",
+      "on": "Njoftimet në shfletues janë aktive",
+      "blocked": "Shfletuesi i ka bllokuar njoftimet. Lejoji te cilësimet e faqes."
+    }
   },
   "pricing": {
     "title": "Planet dhe çmimet",
@@ -1568,5 +1582,19 @@
         "help": "Mund të të gjej prona nëse më thua llojin, qytetin dhe nëse është shitje apo qira, p.sh. “2+1 me qira në Tiranë deri 600 €”. Mund të të shpjegoj edhe si të publikosh, të ruash ose të kontaktosh një agjent."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Kërkesa për",
+    "titleEm": "pronat e tua",
+    "lead": "Blerës dhe qiramarrës që kërkojnë diçka si pronat e tua. Dërgoja pronën me një prekje: i shkon si mesazh.",
+    "empty": "Ende asnjë kërkesë nuk përputhet me pronat e tua.",
+    "emptyHint": "Kur dikush poston një kërkesë që përputhet, të njoftojmë menjëherë.",
+    "fits": "Përputhet me",
+    "send": "Dërgoja këtë pronë",
+    "sent": "U dërgua. Hape bisedën",
+    "failed": "Nuk u dërgua. Provo përsëri.",
+    "offer": "Përshëndetje! Kam një pronë që përputhet me kërkesën tuaj: {{title}}\n{{url}}",
+    "budget": "Buxheti deri në {{price}}",
+    "beds": "{{n}}+ dhoma gjumi"
   }
 }

@@ -915,10 +915,24 @@
       },
       "wanted_match": {
         "title": "A home for your request",
-        "body": "A new listing fits the home you asked for"
+        "body": "A new listing fits the home you asked for",
+        "bodyMany": "{{total}} homes fit the home you asked for"
+      },
+      "wanted_lead": {
+        "title": "A buyer for your listing",
+        "bodyRequest": "A new request in {{city}} fits your listing",
+        "bodyRequestMany": "A new request in {{city}} fits {{total}} of your listings",
+        "bodyRequestNoCity": "A new request fits your listing",
+        "bodyListing": "The listing you published fits a request",
+        "bodyListingMany": "The listing you published fits {{total}} requests"
       }
     },
-    "settings": "Notification settings"
+    "settings": "Notification settings",
+    "browser": {
+      "enable": "Browser notifications",
+      "on": "Browser notifications are on",
+      "blocked": "Your browser blocked notifications. Allow them in the site settings."
+    }
   },
   "pricing": {
     "title": "Plans and prices",
@@ -1568,5 +1582,19 @@
         "help": "I can find properties if you tell me the type, the city and whether it is for sale or rent, e.g. “2+1 for rent in Tirana up to €600”. I can also explain how to publish, save or contact an agent."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Requests for",
+    "titleEm": "your listings",
+    "lead": "Buyers and renters looking for something like your listings. Send them a listing in one tap: it arrives as a message.",
+    "empty": "No request fits your listings yet.",
+    "emptyHint": "When someone posts a request that fits, we tell you right away.",
+    "fits": "Fits",
+    "send": "Send this listing",
+    "sent": "Sent. Open the conversation",
+    "failed": "Not sent. Try again.",
+    "offer": "Hello! I have a property that fits your request: {{title}}\n{{url}}",
+    "budget": "Budget up to {{price}}",
+    "beds": "{{n}}+ bedrooms"
   }
 }

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import EraLauncher from './features/era/EraLauncher'
+import LiveNotices from './components/LiveNotices'
 import Home from './pages/Home'
 import Search from './pages/Search'
 import Property from './pages/Property'
@@ -21,6 +22,7 @@ const SavedSearches = lazy(() => import('./pages/SavedSearches'))
 const Wanted = lazy(() => import('./pages/Wanted'))
 const Agents = lazy(() => import('./pages/Agents'))
 const City = lazy(() => import('./pages/City'))
+const Matches = lazy(() => import('./pages/Matches'))
 const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Guide = lazy(() => import('./pages/Guide'))
@@ -81,6 +83,7 @@ export default function App() {
           <Route path="/agent/:id" element={<PublicProfile />} />
           <Route path="/user/:id" element={<PublicProfile />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/matches" element={<Matches />} />
           <Route path="/guide" element={<Guide />} />
           <Route path="/my-listings" element={<MyListings />} />
           <Route path="/listing/new" element={<RequireAuth><NewListing /></RequireAuth>} />
@@ -106,6 +109,7 @@ export default function App() {
       {/* Like the app, the sign-in screen has no footer: its card carries the legal links. */}
       {!AUTH_PATHS.includes(pathname) && <Footer />}
       <EraLauncher />
+      <LiveNotices />
     </>
   )
 }

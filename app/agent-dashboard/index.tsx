@@ -355,6 +355,9 @@ export default function AgentDashboardScreen() {
               <View style={styles.sectionHead}>
                 <Text style={styles.sectionTitle}>{t('agentDashboard.wantedFeed')}</Text>
                 <Text style={styles.sectionSub}>{t('agentDashboard.wantedFeedSub')}</Text>
+                <TouchableOpacity accessibilityRole="link" style={styles.matchesLink} onPress={() => router.push('/matches' as Href)}>
+                  <Text style={styles.matchesLinkText}>{t('matches.titlePre')} {t('matches.titleEm')} →</Text>
+                </TouchableOpacity>
               </View>
               {wantedFeed.length === 0 ? (
                 <View style={styles.emptyCard}>
@@ -556,6 +559,8 @@ const createStyles = (colors: AtticoPalette) => StyleSheet.create({
     fontFamily: Fonts.sansSemiBold,
     color: colors.accentText,
   },
+  matchesLink: { minHeight: 44, justifyContent: 'center' },
+  matchesLinkText: { fontSize: 14, fontFamily: Fonts.sansSemiBold, color: colors.accentText },
   sectionSub: {
     fontSize: 12,
     fontFamily: Fonts.sansSemiBold,

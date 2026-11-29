@@ -915,10 +915,24 @@
       },
       "wanted_match": {
         "title": "Ein Angebot für deine Anfrage",
-        "body": "Ein neues Angebot passt zu deinem Suchauftrag"
+        "body": "Ein neues Angebot passt zu deinem Suchauftrag",
+        "bodyMany": "{{total}} Angebote passen zu deinem Suchauftrag"
+      },
+      "wanted_lead": {
+        "title": "Ein Käufer für dein Angebot",
+        "bodyRequest": "Eine neue Anfrage in {{city}} passt zu deinem Angebot",
+        "bodyRequestMany": "Eine neue Anfrage in {{city}} passt zu {{total}} deiner Angebote",
+        "bodyRequestNoCity": "Eine neue Anfrage passt zu deinem Angebot",
+        "bodyListing": "Dein neues Angebot passt zu einer Anfrage",
+        "bodyListingMany": "Dein neues Angebot passt zu {{total}} Anfragen"
       }
     },
-    "settings": "Benachrichtigungseinstellungen"
+    "settings": "Benachrichtigungseinstellungen",
+    "browser": {
+      "enable": "Browser-Benachrichtigungen",
+      "on": "Browser-Benachrichtigungen sind an",
+      "blocked": "Dein Browser blockiert Benachrichtigungen. Erlaube sie in den Website-Einstellungen."
+    }
   },
   "pricing": {
     "title": "Pläne und Preise",
@@ -1568,5 +1582,19 @@
         "help": "Ich finde Immobilien, wenn du mir Art, Stadt und Kauf oder Miete nennst, z. B. „2-Zimmer-Wohnung zur Miete in Tirana bis 600 €“. Ich erkläre dir auch, wie du inserierst, speicherst oder einen Makler kontaktierst."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Anfragen für",
+    "titleEm": "deine Angebote",
+    "lead": "Käufer und Mieter, die etwas wie deine Angebote suchen. Schick ihnen ein Angebot mit einem Tipp: Es kommt als Nachricht an.",
+    "empty": "Noch passt keine Anfrage zu deinen Angeboten.",
+    "emptyHint": "Sobald jemand eine passende Anfrage stellt, sagen wir es dir.",
+    "fits": "Passt zu",
+    "send": "Dieses Angebot senden",
+    "sent": "Gesendet. Unterhaltung öffnen",
+    "failed": "Nicht gesendet. Bitte erneut versuchen.",
+    "offer": "Hallo! Ich habe eine Immobilie, die zu Ihrer Anfrage passt: {{title}}\n{{url}}",
+    "budget": "Budget bis {{price}}",
+    "beds": "{{n}}+ Schlafzimmer"
   }
 }

@@ -926,10 +926,24 @@
       },
       "wanted_match": {
         "title": "Un immobile per la tua richiesta",
-        "body": "Un nuovo annuncio corrisponde alla casa che cerchi"
+        "body": "Un nuovo annuncio corrisponde alla casa che cerchi",
+        "bodyMany": "{{total}} immobili corrispondono a ciò che cerchi"
+      },
+      "wanted_lead": {
+        "title": "Un acquirente per il tuo annuncio",
+        "bodyRequest": "Una nuova richiesta a {{city}} corrisponde al tuo annuncio",
+        "bodyRequestMany": "Una nuova richiesta a {{city}} corrisponde a {{total}} tuoi annunci",
+        "bodyRequestNoCity": "Una nuova richiesta corrisponde al tuo annuncio",
+        "bodyListing": "L’annuncio che hai pubblicato corrisponde a una richiesta",
+        "bodyListingMany": "L’annuncio che hai pubblicato corrisponde a {{total}} richieste"
       }
     },
-    "settings": "Impostazioni notifiche"
+    "settings": "Impostazioni notifiche",
+    "browser": {
+      "enable": "Notifiche del browser",
+      "on": "Le notifiche del browser sono attive",
+      "blocked": "Il browser ha bloccato le notifiche. Consentile nelle impostazioni del sito."
+    }
   },
   "pricing": {
     "title": "Piani e prezzi",
@@ -1588,5 +1602,19 @@
         "help": "Posso trovarti immobili se mi dici il tipo, la città e se è in vendita o in affitto, ad es. “bilocale in affitto a Tirana fino a 600 €”. Posso anche spiegarti come pubblicare, salvare o contattare un agente."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Richieste per",
+    "titleEm": "i tuoi annunci",
+    "lead": "Acquirenti e inquilini che cercano qualcosa come i tuoi annunci. Inviagli un annuncio con un tocco: arriva come messaggio.",
+    "empty": "Nessuna richiesta corrisponde ancora ai tuoi annunci.",
+    "emptyHint": "Quando qualcuno pubblica una richiesta adatta, te lo diciamo subito.",
+    "fits": "Corrisponde a",
+    "send": "Invia questo annuncio",
+    "sent": "Inviato. Apri la conversazione",
+    "failed": "Non inviato. Riprova.",
+    "offer": "Salve! Ho un immobile che corrisponde alla sua richiesta: {{title}}\n{{url}}",
+    "budget": "Budget fino a {{price}}",
+    "beds": "{{n}}+ camere"
   }
 }

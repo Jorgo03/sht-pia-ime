@@ -10,7 +10,7 @@ const PUBLIC = ['/', '/search', '/search?deal=rent', '/agents', '/city/tirane', 
 
 const SIGNED_IN = ['/account', '/favorites', '/messages', `/messages/${CONVERSATIONS[0].id}`, '/viewings', '/saved-searches',
   '/notifications', '/my-listings', '/listing/new', `/listing/${AGENT_LISTING.id}/edit`, `/listing/${AGENT_LISTING.id}/analytics`,
-  '/agent-dashboard', '/leads', '/performance', '/blocked-users', '/listing/import', '/wanted', '/compare', `/agent/${AGENT_LISTING.agent_id}`];
+  '/agent-dashboard', '/leads', '/performance', '/blocked-users', '/listing/import', '/wanted', '/compare', `/agent/${AGENT_LISTING.agent_id}`, '/matches'];
 
 async function checkPage(page: import('@playwright/test').Page, path: string) {
   await page.goto(path);
@@ -89,5 +89,19 @@ test.describe('the logo and a way home', () => {
     await page.locator('.a-home').click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('h1').first()).toBeVisible();
+  });
+});
+
+test.describe('matching', () => {
+  test.use({ signedIn: true });
+  test('a request that fits your listing: send the listing as a message, in one click', async ({ page, writes }) => {
+    await page.goto('/matches');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByText('Familje me dy fëmijë, pranë shkollës')).toBeVisible();
+    await page.getByRole('button', { name: /Dërgoja këtë pronë/ }).click();
+    await expect(page.getByRole('link', { name: /Hape bisedën/ })).toHaveAttribute('href', `/messages/${CONVERSATIONS[0].id}`);
+    const sent = writes.find((w) => w.table === 'rpc/offer_wanted_match');
+    expect(sent?.body).toMatchObject({ p_wanted: 'e2e00000-0000-4000-c000-000000000001', p_property: AGENT_LISTING.id });
+    expect(String(sent?.body.p_body)).toContain(`/property/${AGENT_LISTING.id}`);
   });
 });

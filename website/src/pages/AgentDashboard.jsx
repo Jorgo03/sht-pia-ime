@@ -185,7 +185,10 @@ export default function AgentDashboard() {
                 <h2 id="wanted-title" className="panel-title">{t('agentDashboard.wantedFeed')}</h2>
                 <p className="muted small">{t('agentDashboard.wantedFeedSub')}</p>
               </div>
-              <Link to="/wanted" className="text-link small">{t('home.seeAll')}</Link>
+              <span className="panel-links">
+                <Link to="/matches" className="text-link small">{t('matches.titlePre')} {t('matches.titleEm')}</Link>
+                <Link to="/wanted" className="text-link small">{t('home.seeAll')}</Link>
+              </span>
             </div>
             {data.wanted.length === 0 ? (
               <p className="muted">{t('agentDashboard.wantedEmpty')}</p>

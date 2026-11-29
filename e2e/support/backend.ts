@@ -260,6 +260,24 @@ export async function mockBackend(page: Page, { signedIn = false, writes = [] as
         }
         return json(route, 200, []);
       }
+      if (url.pathname === '/rest/v1/rpc/my_wanted_leads') {
+        // One buyer request in the first listing's city that fits it (migration
+        // 20261129144210): never who asked.
+        if (!signedIn) return json(route, 200, []);
+        const mine = LISTINGS[0];
+        return json(route, 200, [{
+          wanted_id: 'e2e00000-0000-4000-c000-000000000001', city: mine.city, listing_type: mine.listing_type,
+          max_price: null, min_bedrooms: null, notes: 'Familje me dy fëmijë, pranë shkollës',
+          created_at: new Date(Date.now() - 3_600_000).toISOString(), property_ids: [mine.id],
+        }]);
+      }
+      if (url.pathname === '/rest/v1/rpc/offer_wanted_match') {
+        if (!signedIn) return json(route, 401, { code: '42501', message: 'sign in first' });
+        let body: Record<string, unknown> = {};
+        try { body = route.request().postDataJSON() ?? {}; } catch { /* no body */ }
+        writes.push({ table: 'rpc/offer_wanted_match', method, query: url.search, body });
+        return json(route, 200, CONVERSATIONS[0].id);
+      }
       if (url.pathname === '/rest/v1/rpc/my_performance_report') {
         // Like the database: agents only, and the arguments are recorded so a
         // test can check no agent id is ever sent.

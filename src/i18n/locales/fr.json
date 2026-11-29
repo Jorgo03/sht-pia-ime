@@ -926,10 +926,24 @@
       },
       "wanted_match": {
         "title": "Un bien pour votre demande",
-        "body": "Une nouvelle annonce correspond au bien que vous cherchez"
+        "body": "Une nouvelle annonce correspond au bien que vous cherchez",
+        "bodyMany": "{{total}} biens correspondent à ce que vous cherchez"
+      },
+      "wanted_lead": {
+        "title": "Un acheteur pour votre annonce",
+        "bodyRequest": "Une nouvelle demande à {{city}} correspond à votre annonce",
+        "bodyRequestMany": "Une nouvelle demande à {{city}} correspond à {{total}} de vos annonces",
+        "bodyRequestNoCity": "Une nouvelle demande correspond à votre annonce",
+        "bodyListing": "L’annonce que vous avez publiée correspond à une demande",
+        "bodyListingMany": "L’annonce que vous avez publiée correspond à {{total}} demandes"
       }
     },
-    "settings": "Réglages des notifications"
+    "settings": "Réglages des notifications",
+    "browser": {
+      "enable": "Notifications du navigateur",
+      "on": "Les notifications du navigateur sont activées",
+      "blocked": "Votre navigateur bloque les notifications. Autorisez-les dans les réglages du site."
+    }
   },
   "pricing": {
     "title": "Formules et prix",
@@ -1588,5 +1602,19 @@
         "help": "Je peux trouver des biens si vous me donnez le type, la ville et s’il s’agit d’une vente ou d’une location, par ex. « 2 pièces à louer à Tirana jusqu’à 600 € ». Je peux aussi expliquer comment publier, enregistrer ou contacter un agent."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Demandes pour",
+    "titleEm": "vos annonces",
+    "lead": "Des acheteurs et locataires qui cherchent quelque chose comme vos annonces. Envoyez-leur une annonce en un geste : elle arrive en message.",
+    "empty": "Aucune demande ne correspond encore à vos annonces.",
+    "emptyHint": "Dès qu’une demande correspond, nous vous prévenons.",
+    "fits": "Correspond à",
+    "send": "Envoyer cette annonce",
+    "sent": "Envoyée. Ouvrir la conversation",
+    "failed": "Non envoyée. Réessayez.",
+    "offer": "Bonjour ! J’ai un bien qui correspond à votre demande : {{title}}\n{{url}}",
+    "budget": "Budget jusqu’à {{price}}",
+    "beds": "{{n}}+ chambres"
   }
 }

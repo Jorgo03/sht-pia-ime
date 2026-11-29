@@ -47,14 +47,14 @@ export const PUBLIC_PAGES = [
 export const PRIVATE_PAGES = [
   'login', 'signup', 'forgot-password', 'account', 'favorites', 'messages', 'viewings', 'compare',
   'saved-searches', 'notifications', 'my-listings', 'listing/new', 'listing/import', 'agent-dashboard',
-  'leads', 'performance', 'blocked-users', 'moderation', 'assistant',
+  'leads', 'performance', 'blocked-users', 'moderation', 'assistant', 'matches',
 ];
 
 /** Prefixes robots.txt asks crawlers to skip (the private pages and their sub-pages). */
 export const ROBOTS_DISALLOW = [
   '/login', '/signup', '/forgot-password', '/account', '/favorites', '/messages', '/viewings', '/compare',
   '/saved-searches', '/notifications', '/my-listings', '/listing/', '/agent-dashboard', '/leads',
-  '/performance', '/blocked-users', '/moderation', '/assistant', '/api/', '/auth/',
+  '/performance', '/blocked-users', '/moderation', '/assistant', '/matches', '/api/', '/auth/',
 ];
 
 /** Head values for one listing: "<title> - <city> | Shtëpia.ime", its text and first photo. */

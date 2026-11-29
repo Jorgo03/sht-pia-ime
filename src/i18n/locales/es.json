@@ -926,10 +926,24 @@
       },
       "wanted_match": {
         "title": "Una vivienda para tu solicitud",
-        "body": "Un anuncio nuevo encaja con la vivienda que buscas"
+        "body": "Un anuncio nuevo encaja con la vivienda que buscas",
+        "bodyMany": "{{total}} viviendas encajan con lo que buscas"
+      },
+      "wanted_lead": {
+        "title": "Un comprador para tu anuncio",
+        "bodyRequest": "Una nueva solicitud en {{city}} encaja con tu anuncio",
+        "bodyRequestMany": "Una nueva solicitud en {{city}} encaja con {{total}} de tus anuncios",
+        "bodyRequestNoCity": "Una nueva solicitud encaja con tu anuncio",
+        "bodyListing": "El anuncio que publicaste encaja con una solicitud",
+        "bodyListingMany": "El anuncio que publicaste encaja con {{total}} solicitudes"
       }
     },
-    "settings": "Ajustes de notificaciones"
+    "settings": "Ajustes de notificaciones",
+    "browser": {
+      "enable": "Notificaciones del navegador",
+      "on": "Las notificaciones del navegador están activadas",
+      "blocked": "Tu navegador bloqueó las notificaciones. Permítelas en los ajustes del sitio."
+    }
   },
   "pricing": {
     "title": "Planes y precios",
@@ -1588,5 +1602,19 @@
         "help": "Puedo encontrarte inmuebles si me dices el tipo, la ciudad y si es venta o alquiler, p. ej. «piso de 2 habitaciones en alquiler en Tirana hasta 600 €». También puedo explicarte cómo publicar, guardar o contactar con un agente."
       }
     }
+  },
+  "matches": {
+    "titlePre": "Solicitudes para",
+    "titleEm": "tus anuncios",
+    "lead": "Compradores e inquilinos que buscan algo como tus anuncios. Envíales un anuncio con un toque: les llega como mensaje.",
+    "empty": "Todavía ninguna solicitud encaja con tus anuncios.",
+    "emptyHint": "Cuando alguien publique una solicitud que encaje, te avisamos enseguida.",
+    "fits": "Encaja con",
+    "send": "Enviar este anuncio",
+    "sent": "Enviado. Abrir la conversación",
+    "failed": "No se envió. Inténtalo de nuevo.",
+    "offer": "¡Hola! Tengo un inmueble que encaja con tu solicitud: {{title}}\n{{url}}",
+    "budget": "Presupuesto hasta {{price}}",
+    "beds": "{{n}}+ dormitorios"
   }
 }

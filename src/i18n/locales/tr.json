@@ -915,10 +915,24 @@
       },
       "wanted_match": {
         "title": "Talebiniz için bir ev",
-        "body": "Yeni bir ilan istediğiniz eve uyuyor"
+        "body": "Yeni bir ilan istediğiniz eve uyuyor",
+        "bodyMany": "{{total}} ilan aradığınıza uyuyor"
+      },
+      "wanted_lead": {
+        "title": "İlanınız için bir alıcı",
+        "bodyRequest": "{{city}} için yeni bir talep ilanınıza uyuyor",
+        "bodyRequestMany": "{{city}} için yeni bir talep {{total}} ilanınıza uyuyor",
+        "bodyRequestNoCity": "Yeni bir talep ilanınıza uyuyor",
+        "bodyListing": "Yayınladığınız ilan bir talebe uyuyor",
+        "bodyListingMany": "Yayınladığınız ilan {{total}} talebe uyuyor"
       }
     },
-    "settings": "Bildirim ayarları"
+    "settings": "Bildirim ayarları",
+    "browser": {
+      "enable": "Tarayıcı bildirimleri",
+      "on": "Tarayıcı bildirimleri açık",
+      "blocked": "Tarayıcınız bildirimleri engelledi. Site ayarlarından izin verin."
+    }
   },
   "pricing": {
     "title": "Paketler ve fiyatlar",
@@ -1568,5 +1582,19 @@
         "help": "Türü, şehri ve satılık mı kiralık mı olduğunu söylerseniz mülk bulabilirim, örneğin “Tiran’da 600 €’ya kadar kiralık 2+1”. İlan vermeyi, kaydetmeyi veya emlakçıyla iletişimi de anlatabilirim."
       }
     }
+  },
+  "matches": {
+    "titlePre": "İlanlarınız için",
+    "titleEm": "talepler",
+    "lead": "İlanlarınıza benzer bir şey arayan alıcılar ve kiracılar. Onlara tek dokunuşla bir ilan gönderin: mesaj olarak ulaşır.",
+    "empty": "Henüz ilanlarınıza uyan bir talep yok.",
+    "emptyHint": "Uyan bir talep yayınlandığında hemen haber veririz.",
+    "fits": "Uyan ilan",
+    "send": "Bu ilanı gönder",
+    "sent": "Gönderildi. Sohbeti aç",
+    "failed": "Gönderilemedi. Tekrar deneyin.",
+    "offer": "Merhaba! Talebinize uyan bir mülküm var: {{title}}\n{{url}}",
+    "budget": "{{price}} bütçeye kadar",
+    "beds": "{{n}}+ yatak odası"
   }
 }
