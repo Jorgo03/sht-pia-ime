@@ -965,3 +965,12 @@ button.stat { cursor: pointer; font: inherit; }
 .era-panel .card-place { font-size: 13px; }
 .era-panel .card-facts { gap: var(--s3); margin-top: var(--s1); padding-top: var(--s2); font-size: 13px; }
 .era-panel .grid-2 { gap: var(--s2); }
+
+/* Phones and tablets: every control at least 44px to tap (persona test
+   2026-11-29 found search fields at 27px, hearts at 40, small buttons at 36). */
+@media (pointer: coarse) {
+  .sp-field .sel-trigger { min-height: 44px; }
+  .fav-btn { width: 44px; height: 44px; }
+  .btn-sm, .tool { min-height: 44px; }
+  .leaflet-container.leaflet-touch .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+}

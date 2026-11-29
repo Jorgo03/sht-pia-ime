@@ -640,7 +640,9 @@
     "mapView": "Harita",
     "webUnavailableTitle": "Harita görünümü",
     "webUnavailableHint": "Etkileşimli harita mobil uygulamada kullanılabilir. İlanlara liste olarak göz atın.",
-    "gridView": "Izgara"
+    "gridView": "Izgara",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır"
   },
   "floorPlan": {
     "title": "3B kat planı",

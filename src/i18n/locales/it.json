@@ -597,7 +597,9 @@
     "mapView": "Mappa",
     "webUnavailableTitle": "Vista mappa",
     "webUnavailableHint": "La mappa interattiva è disponibile nell'app mobile. Sfoglia gli annunci come elenco.",
-    "gridView": "Griglia"
+    "gridView": "Griglia",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci"
   },
   "floorPlan": {
     "title": "Planimetria 3D",

@@ -597,7 +597,9 @@
     "mapView": "Carte",
     "webUnavailableTitle": "Vue carte",
     "webUnavailableHint": "La carte interactive est disponible dans l'application mobile. Parcourez les annonces sous forme de liste.",
-    "gridView": "Grille"
+    "gridView": "Grille",
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière"
   },
   "floorPlan": {
     "title": "Plan 3D",

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { MapContainer, Marker, Popup, TileLayer, useMapEvents } from 'react-leaflet'
+import { MapContainer, Marker, Popup, TileLayer, useMapEvents, ZoomControl } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
@@ -44,12 +44,14 @@ export default function SearchMap({ filters }) {
         <MapContainer
           center={ALBANIA}
           zoom={7}
+          zoomControl={false}
           style={{ height: '100%', width: '100%' }}
           ref={(map) => {
             if (map && bounds === null) setBounds(boundsOf(map))
           }}
         >
           <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          <ZoomControl key={i18n.resolvedLanguage} position="topleft" zoomInTitle={t('map.zoomIn')} zoomOutTitle={t('map.zoomOut')} />
           <Watch onBounds={setBounds} />
           {homes.map((p) => (
             <Marker key={p.id} position={[p.latitude, p.longitude]} icon={icon} alt={titleOf(p, i18n.resolvedLanguage)}>

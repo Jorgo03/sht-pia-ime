@@ -640,7 +640,9 @@
     "mapView": "Harta",
     "webUnavailableTitle": "Pamja e hartës",
     "webUnavailableHint": "Harta interaktive është e disponueshme në aplikacionin celular. Shfletoni listimet si listë.",
-    "gridView": "Rrjeta"
+    "gridView": "Rrjeta",
+    "zoomIn": "Zmadho",
+    "zoomOut": "Zvogëlo"
   },
   "floorPlan": {
     "title": "Plani 3D",

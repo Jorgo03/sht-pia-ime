@@ -640,7 +640,9 @@
     "mapView": "Map",
     "webUnavailableTitle": "Map view",
     "webUnavailableHint": "Interactive map is available in the mobile app. Browse listings as a list instead.",
-    "gridView": "Grid"
+    "gridView": "Grid",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "floorPlan": {
     "title": "3D Floor Plan",

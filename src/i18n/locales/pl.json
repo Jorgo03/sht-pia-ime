@@ -606,7 +606,9 @@
     "mapView": "Mapa",
     "webUnavailableTitle": "Widok mapy",
     "webUnavailableHint": "Interaktywna mapa jest dostępna w aplikacji mobilnej. Przeglądaj oferty jako listę.",
-    "gridView": "Siatka"
+    "gridView": "Siatka",
+    "zoomIn": "Powiększ",
+    "zoomOut": "Pomniejsz"
   },
   "floorPlan": {
     "title": "Plan 3D",

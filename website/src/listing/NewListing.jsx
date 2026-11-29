@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, useMapEvents, useMap, ZoomControl } from 'react-leaflet'
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, Film, Image as ImageIcon, MapPin, Move, Ruler, Upload, X } from 'lucide-react'
 import { useAuth } from '../auth/legacyAuth'
 import { supabase } from '../lib/supabase'
@@ -811,8 +811,10 @@ export default function NewListing() {
                   center={form.latitude != null && form.longitude != null ? [form.latitude, form.longitude] : TIRANA_CENTER}
                   zoom={form.latitude != null ? 15 : 12}
                   scrollWheelZoom={false}
+                  zoomControl={false}
                   style={{ height: '100%', width: '100%' }}
                 >
+                  <ZoomControl position="topleft" zoomInTitle={t('map.zoomIn')} zoomOutTitle={t('map.zoomOut')} />
                   <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

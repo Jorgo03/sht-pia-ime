@@ -298,7 +298,7 @@
     "publishedOn": "Опубликовано {{date}}"
   },
   "detail": {
-    "forSale": "Прод��жа",
+    "forSale": "Продажа",
     "forRent": "Аренда",
     "about": "Об этом доме",
     "whatsInside": "Что внутри",
@@ -606,7 +606,9 @@
     "mapView": "Карта",
     "webUnavailableTitle": "Карта",
     "webUnavailableHint": "Интерактивная карта доступна в мобильном приложении. Просматривайте объявления списком.",
-    "gridView": "Сетка"
+    "gridView": "Сетка",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить"
   },
   "floorPlan": {
     "title": "3D план этажа",

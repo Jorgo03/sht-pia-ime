@@ -597,7 +597,9 @@
     "mapView": "Mapa",
     "webUnavailableTitle": "Vista de mapa",
     "webUnavailableHint": "El mapa interactivo está disponible en la aplicación móvil. Explora los anuncios como lista.",
-    "gridView": "Cuadrícula"
+    "gridView": "Cuadrícula",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
   },
   "floorPlan": {
     "title": "Plano 3D",

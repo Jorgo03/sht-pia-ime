@@ -588,7 +588,9 @@
     "mapView": "Karte",
     "webUnavailableTitle": "Kartenansicht",
     "webUnavailableHint": "Die interaktive Karte ist in der mobilen App verfügbar. Durchsuchen Sie die Angebote stattdessen als Liste.",
-    "gridView": "Raster"
+    "gridView": "Raster",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern"
   },
   "floorPlan": {
     "title": "3D-Grundriss",
