@@ -89,7 +89,7 @@ function Cities() {
         <ul className="cities">
           {HIGHLIGHT_CITIES.map((city) => (
             <li key={city}>
-              <Link to={`/search?city=${encodeURIComponent(city)}`} className="city">
+              <Link to={`/city/${CITY_SLUGS[city]}`} className="city">
                 <img src={`/images/cities/${CITY_SLUGS[city]}.webp`} alt="" width="800" height="600" loading="lazy" decoding="async" />
                 <span className="city-name">{cityName(city, lang)}</span>
                 {counts.has(city) && <span className="city-count">{t('search.results', { count: counts.get(city) })}</span>}

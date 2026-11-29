@@ -1405,6 +1405,15 @@
     "cities": {
       "title": "Nach Stadt suchen"
     },
+    "city": {
+      "title": "Immobilien in {{city}}",
+      "lead": "Wohnungen, Häuser, Villen und Grundstücke zum Kauf und zur Miete in {{city}}, angeboten von Maklern und Eigentümern.",
+      "forSale": "Zum Kauf",
+      "forRent": "Zur Miete",
+      "moreFilters": "Mehr Filter",
+      "empty": "In {{city}} ist noch keine Immobilie inseriert.",
+      "emptyHint": "Beschreiben Sie, was Sie suchen, und Makler melden sich, sobald sie etwas haben."
+    },
     "agents": {
       "title": "Makler und Agenturen",
       "body": "Lokale Profis mit Immobilien, die gerade auf Shtëpia.ime inseriert sind.",

@@ -20,6 +20,7 @@ const Compare = lazy(() => import('./pages/Compare'))
 const SavedSearches = lazy(() => import('./pages/SavedSearches'))
 const Wanted = lazy(() => import('./pages/Wanted'))
 const Agents = lazy(() => import('./pages/Agents'))
+const City = lazy(() => import('./pages/City'))
 const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Guide = lazy(() => import('./pages/Guide'))
@@ -76,6 +77,7 @@ export default function App() {
           <Route path="/saved-searches" element={<SavedSearches />} />
           <Route path="/wanted" element={<Wanted />} />
           <Route path="/agents" element={<Agents />} />
+          <Route path="/city/:slug" element={<City />} />
           <Route path="/agent/:id" element={<PublicProfile />} />
           <Route path="/user/:id" element={<PublicProfile />} />
           <Route path="/notifications" element={<Notifications />} />

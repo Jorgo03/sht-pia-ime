@@ -19,6 +19,11 @@ export const CITY_SLUGS = {
   'Fier': 'fier',
 }
 
+/** The city a /city/<slug> address names, or null for an unknown one. */
+export function cityForSlug(slug) {
+  return HIGHLIGHT_CITIES.find((city) => CITY_SLUGS[city] === slug) ?? null
+}
+
 /** Live listings per agent, from `{ agent_id }` rows, most listings first. */
 export function tallyAgents(rows) {
   const counts = new Map()

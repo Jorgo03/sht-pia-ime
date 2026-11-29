@@ -107,7 +107,7 @@ const write = (rel, html) => {
   fs.writeFileSync(path.join(out, rel), html);
 };
 for (const p of PUBLIC_PAGES) {
-  write(p.file, applyHead(shell, { title: p.title(locale), description, // index.html is also the fallback for every address without its own file
+  write(p.file, applyHead(shell, { title: p.title(locale), description: p.description?.(locale) ?? description, // index.html is also the fallback for every address without its own file
   // (vercel.json rewrites), so it names no canonical address of its own.
   url: site && p.path !== '/' ? `${site}${p.path}` : null, image: site ? `${site}/og-image.png` : null }));
 }

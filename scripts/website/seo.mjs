@@ -2,6 +2,8 @@
 // and link previews read before the site's JavaScript runs. No I/O, so
 // tests/websiteSeo.test.mjs can check them.
 
+import { CITY_SLUGS, HIGHLIGHT_CITIES } from '../../src/features/properties/lib/discovery.js';
+
 export const SITE_NAME = 'Shtëpia.ime';
 
 const escapeAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -32,6 +34,13 @@ export const PUBLIC_PAGES = [
   { path: '/wanted', file: 'wanted.html', title: (sq) => `${lookup(sq, 'wanted.boardPre')} ${lookup(sq, 'wanted.boardEm')} | ${SITE_NAME}` },
   { path: '/guide', file: 'guide.html', title: (sq) => `${lookup(sq, 'legal.buyingGuide')} | ${SITE_NAME}` },
   { path: '/pricing', file: 'pricing.html', title: (sq) => `${lookup(sq, 'pricing.title')} | ${SITE_NAME}` },
+  // Each city's own page, with its own title and description for search results.
+  ...HIGHLIGHT_CITIES.map((city) => ({
+    path: `/city/${CITY_SLUGS[city]}`,
+    file: `city/${CITY_SLUGS[city]}.html`,
+    title: (sq) => `${lookup(sq, 'web.city.title').replace('{{city}}', city)} | ${SITE_NAME}`,
+    description: (sq) => lookup(sq, 'web.city.lead').replace('{{city}}', city),
+  })),
 ];
 
 /** Pages for a signed-in person, or sign-in itself: never listed by search engines. */

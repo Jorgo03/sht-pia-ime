@@ -5,7 +5,7 @@ import { AGENT_LISTING, CONVERSATIONS, MISSING_ID } from '../e2e/support/fixture
 // it opens without a page or console error (the shared guard), shows a main
 // heading, never scrolls sideways, and has no serious accessibility issue.
 
-const PUBLIC = ['/', '/search', '/search?deal=rent', '/agents', '/wanted', '/guide', '/pricing', '/compare',
+const PUBLIC = ['/', '/search', '/search?deal=rent', '/agents', '/city/tirane', '/city/fier', '/wanted', '/guide', '/pricing', '/compare',
   '/login', '/signup', '/forgot-password', `/property/${AGENT_LISTING.id}`, `/property/${MISSING_ID}`, '/property/not-a-uuid', '/no-such-page'];
 
 const SIGNED_IN = ['/account', '/favorites', '/messages', `/messages/${CONVERSATIONS[0].id}`, '/viewings', '/saved-searches',

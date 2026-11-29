@@ -1405,6 +1405,15 @@
     "cities": {
       "title": "Browse by city"
     },
+    "city": {
+      "title": "Property in {{city}}",
+      "lead": "Apartments, houses, villas and land for sale and for rent in {{city}}, listed by agents and owners.",
+      "forSale": "For sale",
+      "forRent": "For rent",
+      "moreFilters": "More filters",
+      "empty": "No property is listed in {{city}} yet.",
+      "emptyHint": "Post what you are looking for and agents will write to you when they have something."
+    },
     "agents": {
       "title": "Agents and agencies",
       "body": "Local professionals with homes listed on Shtëpia.ime right now.",

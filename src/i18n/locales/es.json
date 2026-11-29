@@ -1417,6 +1417,15 @@
     "cities": {
       "title": "Buscar por ciudad"
     },
+    "city": {
+      "title": "Inmuebles en {{city}}",
+      "lead": "Pisos, casas, villas y terrenos en venta y en alquiler en {{city}}, publicados por agentes y propietarios.",
+      "forSale": "En venta",
+      "forRent": "En alquiler",
+      "moreFilters": "Más filtros",
+      "empty": "Todavía no hay inmuebles publicados en {{city}}.",
+      "emptyHint": "Publica lo que buscas y los agentes te escribirán cuando tengan algo."
+    },
     "agents": {
       "title": "Agentes y agencias",
       "body": "Profesionales locales con viviendas publicadas ahora en Shtëpia.ime.",

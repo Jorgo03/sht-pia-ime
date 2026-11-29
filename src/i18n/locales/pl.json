@@ -1429,6 +1429,15 @@
     "cities": {
       "title": "Szukaj według miasta"
     },
+    "city": {
+      "title": "Nieruchomości: {{city}}",
+      "lead": "Mieszkania, domy, wille i działki na sprzedaż i wynajem – {{city}}, od agentów i właścicieli.",
+      "forSale": "Na sprzedaż",
+      "forRent": "Na wynajem",
+      "moreFilters": "Więcej filtrów",
+      "empty": "Brak jeszcze ogłoszeń – {{city}}.",
+      "emptyHint": "Opisz, czego szukasz, a agenci napiszą, gdy będą coś mieli."
+    },
     "agents": {
       "title": "Agenci i agencje",
       "body": "Lokalni profesjonaliści z nieruchomościami opublikowanymi teraz w Shtëpia.ime.",

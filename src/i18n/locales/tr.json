@@ -1405,6 +1405,15 @@
     "cities": {
       "title": "Şehre göre ara"
     },
+    "city": {
+      "title": "{{city}} emlak ilanları",
+      "lead": "{{city}} için satılık ve kiralık daireler, evler, villalar ve arsalar; emlakçılar ve mülk sahiplerinden.",
+      "forSale": "Satılık",
+      "forRent": "Kiralık",
+      "moreFilters": "Daha fazla filtre",
+      "empty": "{{city}} için henüz ilan yok.",
+      "emptyHint": "Ne aradığınızı yazın, emlakçılar bir şey bulduğunda size yazsın."
+    },
     "agents": {
       "title": "Emlakçılar ve ofisler",
       "body": "Şu anda Shtëpia.ime'de ilanı olan yerel profesyoneller.",

@@ -59,3 +59,16 @@ test('robots.txt hides private pages and names the sitemap', () => {
   assert.match(txt, /Sitemap: https:\/\/a.al\/sitemap.xml/);
   assert.doesNotMatch(robotsTxt(null), /Sitemap/);
 });
+
+test('each city has its own page in the sitemap, with an Albanian title and description', async () => {
+  const { PUBLIC_PAGES } = await import('../scripts/website/seo.mjs');
+  const { readFileSync } = await import('node:fs');
+  const sq = JSON.parse(readFileSync(new URL('../src/i18n/locales/sq.json', import.meta.url), 'utf8'));
+  const durres = PUBLIC_PAGES.find((p) => p.path === '/city/durres');
+  assert.equal(durres.file, 'city/durres.html');
+  assert.equal(durres.title(sq), 'Prona në Durrës | Shtëpia.ime');
+  assert.match(durres.description(sq), /në Durrës/);
+  assert.doesNotMatch(durres.description(sq), /\{\{/);
+  assert.equal(PUBLIC_PAGES.filter((p) => p.path.startsWith('/city/')).length, 8);
+  assert.match(sitemapXml('https://a.al', []), /<loc>https:\/\/a.al\/city\/tirane<\/loc>/);
+});

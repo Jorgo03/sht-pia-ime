@@ -215,3 +215,11 @@ test('every required column has a name, and rows go in small groups', () => {
   for (const c of REQUIRED_COLUMNS) assert.ok(COLUMN_NAMES[c], c)
   assert.deepEqual(batches([1, 2, 3], 2), [[1, 2], [3]])
 })
+
+test('a city page address names its city, and an unknown one names none', async () => {
+  const { cityForSlug } = await import('../src/features/properties/lib/discovery.js')
+  assert.equal(cityForSlug('durres'), 'Durrës')
+  assert.equal(cityForSlug('korce'), 'Korçë')
+  assert.equal(cityForSlug('nowhere'), null)
+  assert.equal(cityForSlug(undefined), null)
+})

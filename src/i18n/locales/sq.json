@@ -1405,6 +1405,15 @@
     "cities": {
       "title": "Kërko sipas qytetit"
     },
+    "city": {
+      "title": "Prona në {{city}}",
+      "lead": "Apartamente, shtëpi, vila dhe toka në shitje dhe me qira në {{city}}, të publikuara nga agjentët dhe pronarët.",
+      "forSale": "Në shitje",
+      "forRent": "Me qira",
+      "moreFilters": "Më shumë filtra",
+      "empty": "Ende s’ka prona të shpallura në {{city}}.",
+      "emptyHint": "Posto çfarë kërkon dhe agjentët do të të shkruajnë kur të kenë diçka."
+    },
     "agents": {
       "title": "Agjentë dhe agjenci",
       "body": "Profesionistë vendas me shtëpi të publikuara tani në Shtëpia.ime.",
