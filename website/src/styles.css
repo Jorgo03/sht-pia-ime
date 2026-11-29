@@ -288,7 +288,7 @@ main:focus { outline: none; }
 .card-facts svg { color: var(--muted); }
 
 /* Skeletons */
-.is-skeleton .card-media, .sk, .city.is-skeleton, .agent.is-skeleton, .property.is-skeleton .gallery-main { background: var(--stone); animation: pulse 1.4s ease-in-out infinite; }
+.is-skeleton .card-media, .sk, .agent.is-skeleton, .property.is-skeleton .gallery-main { background: var(--stone); animation: pulse 1.4s ease-in-out infinite; }
 .sk { display: block; height: 14px; border-radius: var(--r-s); }
 .sk-price { height: 22px; width: 45%; }
 .sk-line.short { width: 60%; }
@@ -300,22 +300,20 @@ main:focus { outline: none; }
 .state .btn { margin-top: var(--s2); }
 
 /* Cities */
-/* Only cities with homes are shown, so the tiles share the row whatever their number. */
-.cities { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); list-style: none; margin: 0; padding: 0; }
-@media (min-width: 900px) { .cities { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); } }
+/* The eight cities, each with its landmark photo: 2 across on a phone, 4 on a wide screen. */
+.cities { display: grid; gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 900px) { .cities { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .city {
   position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: end; gap: 2px;
   aspect-ratio: 4 / 3; padding: var(--s4); border-radius: var(--r-m); overflow: hidden; text-decoration: none;
-  background: var(--paper); border: 1px solid var(--line); transition: border-color 160ms var(--ease);
+  color: #fff; background: var(--line);
 }
-.city:hover { border-color: var(--ink); }
 .city img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 400ms var(--ease); }
 .city:hover img { transform: scale(1.04); }
-.city.has-photo { color: #fff; border: 0; }
-.city.has-photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 0.65)); }
-.city-name { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; }
-.city-count { font-size: 13.5px; font-weight: 600; opacity: 0.85; }
-.city:not(.has-photo) .city-count { color: var(--muted); opacity: 1; }
+.city::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 0.7)); }
+.city-name { font-family: var(--font-display); font-size: clamp(18px, 2.2vw, 26px); font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
+.city-count { font-size: 13.5px; font-weight: 600; opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .city img { transition: none; } .city:hover img { transform: none; } }
 
 /* Agents */
 .agents { display: grid; gap: var(--s6); }

@@ -1377,7 +1377,8 @@
       "legal": "Ligjore",
       "tagline": "Tregu i pronave në Shqipëri, në gjuhën tuaj.",
       "copyright": "© {{year}} Jorgji Dhaskali. Të gjitha të drejtat e rezervuara.",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "photoCredits": "Burimet e fotove"
     },
     "agentsOnly": "Kjo faqe është vetëm për agjentët."
   },

@@ -2,7 +2,6 @@ import { supabase } from '@/lib/supabase';
 import {
   HIGHLIGHT_CITIES,
   joinAgents,
-  rankCityTiles,
   tallyAgents,
   type AgentEntry,
   type CityTile,
@@ -128,24 +127,19 @@ export async function getPropertiesCount(
 
 /**
  * One small query per city, through the same filter as Explore, so a tile's
- * count is exactly what tapping it shows. The newest listing lends its photo.
+ * count is exactly what tapping it shows. Each city's photo is its landmark (CITY_SLUGS).
  */
 export async function getCityTiles(): Promise<CityTile[]> {
-  const tiles = await Promise.all(
+  return Promise.all(
     HIGHLIGHT_CITIES.map(async (city) => {
-      const { data, count, error } = await applyFilters(
-        supabase
-          .from('properties')
-          .select('image_urls', { count: 'exact' })
-          .eq('status', 'active')
-          .order('created_at', { ascending: false }),
+      const { count, error } = await applyFilters(
+        supabase.from('properties').select('id', { count: 'exact', head: true }).eq('status', 'active'),
         { city },
-      ).limit(1);
+      );
       if (error) throw error;
-      return { city, count: count ?? 0, photo: (data?.[0]?.image_urls?.[0] as string | undefined) ?? null };
+      return { city, count: count ?? 0 };
     }),
   );
-  return rankCityTiles(tiles);
 }
 
 /** Bounds the scan behind the directory, and the profiles asked for after it. */

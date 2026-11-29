@@ -1377,7 +1377,8 @@
       "legal": "Legal",
       "tagline": "Albania's property marketplace, in your language.",
       "copyright": "© {{year}} Jorgji Dhaskali. All rights reserved.",
-      "contact": "Contact"
+      "contact": "Contact",
+      "photoCredits": "Photo credits"
     },
     "agentsOnly": "This page is for agents only."
   },

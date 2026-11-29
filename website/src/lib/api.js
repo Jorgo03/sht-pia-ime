@@ -2,7 +2,7 @@
 // the phone app (data/properties.ts), through the same shared helpers, so a
 // search here and in the app return the same homes.
 import { supabase } from './supabase'
-import { HIGHLIGHT_CITIES, joinAgents, rankCityTiles, tallyAgents } from '@/src/features/properties/lib/discovery.js'
+import { HIGHLIGHT_CITIES, joinAgents, tallyAgents } from '@/src/features/properties/lib/discovery.js'
 import { applyPriceRange } from '@/src/features/properties/lib/priceRange.js'
 import { applyFreeText, applyZoneAndRef } from '@/src/features/properties/lib/searchFilters.js'
 import { AMENITIES } from '@/src/features/properties/lib/amenities.js'
@@ -86,24 +86,18 @@ export async function getPropertiesCount(f = {}) {
   return count ?? 0
 }
 
-/** Every highlighted city with its live count and newest photo, in the list's order. */
-// Like the app's Home: only cities that have homes, the busiest first.
+/** The eight highlighted cities, in the list's order, each with its live count. */
 export async function getCityTiles() {
-  const tiles = await Promise.all(
+  return Promise.all(
     HIGHLIGHT_CITIES.map(async (city) => {
-      const { data, count, error } = await applyFreeText(
-        supabase
-          .from('properties')
-          .select('image_urls', { count: 'exact' })
-          .eq('status', 'active')
-          .order('created_at', { ascending: false }),
+      const { count, error } = await applyFreeText(
+        supabase.from('properties').select('id', { count: 'exact', head: true }).eq('status', 'active'),
         city,
-      ).limit(1)
+      )
       if (error) throw error
-      return { city, count: count ?? 0, photo: data?.[0]?.image_urls?.[0] ?? null }
+      return { city, count: count ?? 0 }
     }),
   )
-  return rankCityTiles(tiles)
 }
 
 /** Agents and agencies with live listings (profiles.role is not public). */

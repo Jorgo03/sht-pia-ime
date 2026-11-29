@@ -4,13 +4,19 @@
 /** The cities offered as tiles. Each is one small query, so the list is short. */
 export const HIGHLIGHT_CITIES = ['Tiranë', 'Durrës', 'Vlorë', 'Sarandë', 'Shkodër', 'Korçë', 'Elbasan', 'Fier']
 
-/** Only cities with homes, the fullest first; ties keep the list's own order. */
-export function rankCityTiles(tiles) {
-  return tiles
-    .map((tile, order) => ({ tile, order }))
-    .filter(({ tile }) => tile.count > 0)
-    .sort((a, b) => b.tile.count - a.tile.count || a.order - b.order)
-    .map(({ tile }) => tile)
+/**
+ * Each city's landmark photo, by file name: website/public/images/cities/<slug>.webp
+ * and assets/images/cities/<slug>.webp (sources in website/public/images/CREDITS.md).
+ */
+export const CITY_SLUGS = {
+  'Tiranë': 'tirane',
+  'Durrës': 'durres',
+  'Vlorë': 'vlore',
+  'Sarandë': 'sarande',
+  'Shkodër': 'shkoder',
+  'Korçë': 'korce',
+  'Elbasan': 'elbasan',
+  'Fier': 'fier',
 }
 
 /** Live listings per agent, from `{ agent_id }` rows, most listings first. */

@@ -7,7 +7,7 @@ import {
   HIGHLIGHT_CITIES,
   initialsOf,
   joinAgents,
-  rankCityTiles,
+  CITY_SLUGS,
   tallyAgents,
 } from '../src/features/properties/lib/discovery.js'
 import { AMENITIES, toggleAmenity } from '../src/features/properties/lib/amenities.js'
@@ -31,12 +31,15 @@ test('every highlighted city is one the search knows', () => {
   for (const city of HIGHLIGHT_CITIES) assert.ok(known.includes(city), city)
 })
 
-test('city tiles: empty cities are hidden, the fullest come first', () => {
-  const tile = (city, count) => ({ city, count, photo: null })
-  assert.deepEqual(
-    rankCityTiles([tile('A', 0), tile('B', 2), tile('C', 9), tile('D', 2)]).map((t) => t.city),
-    ['C', 'B', 'D'],
-  )
+test('every highlighted city has its landmark photo on the website and in the app', async () => {
+  const { existsSync } = await import('node:fs')
+  assert.equal(HIGHLIGHT_CITIES.length, 8)
+  for (const city of HIGHLIGHT_CITIES) {
+    const slug = CITY_SLUGS[city]
+    assert.ok(slug, city)
+    assert.ok(existsSync(new URL(`../website/public/images/cities/${slug}.webp`, import.meta.url)), slug)
+    assert.ok(existsSync(new URL(`../assets/images/cities/${slug}.webp`, import.meta.url)), slug)
+  }
 })
 
 test('the directory counts live listings and leads with the agency', () => {

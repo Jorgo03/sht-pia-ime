@@ -1377,7 +1377,8 @@
       "legal": "Yasal",
       "tagline": "Arnavutluk'un emlak pazarı, kendi dilinizde.",
       "copyright": "© {{year}} Jorgji Dhaskali. Tüm hakları saklıdır.",
-      "contact": "İletişim"
+      "contact": "İletişim",
+      "photoCredits": "Fotoğraf kaynakları"
     },
     "agentsOnly": "Bu sayfa yalnızca emlakçılar içindir."
   },

@@ -9,11 +9,22 @@ import Animated from 'react-native-reanimated';
 import { RiseIn, usePressScale } from '@/components/ui/motion';
 import { Fonts, type AtticoPalette } from '@/constants/theme';
 import { useTheme } from '@/contexts/theme-context';
-import { cardImageUrl } from '@/lib/image';
-import type { CityTile } from '@/src/features/properties/lib/discovery';
+import { CITY_SLUGS, type CityTile } from '@/src/features/properties/lib/discovery';
 
 const TILE_WIDTH = 148;
 const TILE_HEIGHT = 188;
+
+/** Each city's landmark (sources in website/public/images/CREDITS.md), keyed by CITY_SLUGS. */
+const LANDMARKS: Record<string, number> = {
+  tirane: require('@/assets/images/cities/tirane.webp'),
+  durres: require('@/assets/images/cities/durres.webp'),
+  vlore: require('@/assets/images/cities/vlore.webp'),
+  sarande: require('@/assets/images/cities/sarande.webp'),
+  shkoder: require('@/assets/images/cities/shkoder.webp'),
+  korce: require('@/assets/images/cities/korce.webp'),
+  elbasan: require('@/assets/images/cities/elbasan.webp'),
+  fier: require('@/assets/images/cities/fier.webp'),
+};
 
 function Tile({ tile, onPress }: { tile: CityTile; onPress: (city: string) => void }) {
   const { t } = useTranslation();
@@ -21,6 +32,7 @@ function Tile({ tile, onPress }: { tile: CityTile; onPress: (city: string) => vo
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { pressStyle, onPressIn, onPressOut } = usePressScale();
   const homes = t('search.results', { count: tile.count });
+  const photo = LANDMARKS[CITY_SLUGS[tile.city]];
 
   return (
     <Animated.View style={pressStyle}>
@@ -31,8 +43,8 @@ function Tile({ tile, onPress }: { tile: CityTile; onPress: (city: string) => vo
         onPressOut={onPressOut}
         accessibilityRole="button"
         accessibilityLabel={`${tile.city}, ${homes}`}>
-        {tile.photo ? (
-          <Image accessibilityLabel={tile.city} source={{ uri: cardImageUrl(tile.photo, TILE_WIDTH) }} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} />
+        {photo ? (
+          <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} accessible={false} />
         ) : (
           <LinearGradient colors={[colors.accent, colors.accentEnd]} style={[StyleSheet.absoluteFill, styles.noPhoto]}>
             <MaterialIcons name="location-city" size={44} color="rgba(255,255,255,0.55)" />
@@ -48,7 +60,7 @@ function Tile({ tile, onPress }: { tile: CityTile; onPress: (city: string) => vo
   );
 }
 
-/** Home's "by city" rail: real photos, live counts, one tap to those homes. */
+/** Home's "by city" rail: each city's landmark, its live count, one tap to those homes. */
 function CityRailBase({
   tiles,
   loading,

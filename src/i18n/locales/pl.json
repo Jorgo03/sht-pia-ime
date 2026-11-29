@@ -1401,7 +1401,8 @@
       "legal": "Informacje prawne",
       "tagline": "Rynek nieruchomości w Albanii, w Twoim języku.",
       "copyright": "© {{year}} Jorgji Dhaskali. Wszelkie prawa zastrzeżone.",
-      "contact": "Kontakt"
+      "contact": "Kontakt",
+      "photoCredits": "Źródła zdjęć"
     },
     "agentsOnly": "Ta strona jest tylko dla agentów."
   },

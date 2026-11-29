@@ -1,7 +1,6 @@
 export interface CityTile {
   city: string;
   count: number;
-  photo: string | null;
 }
 
 export interface AgentEntry {
@@ -13,7 +12,7 @@ export interface AgentEntry {
 }
 
 export declare const HIGHLIGHT_CITIES: string[];
-export declare function rankCityTiles(tiles: CityTile[]): CityTile[];
+export declare const CITY_SLUGS: Record<string, string>;
 export declare function tallyAgents(rows: { agent_id: string | null }[] | null): { id: string; listings: number }[];
 export declare function joinAgents(
   tally: { id: string; listings: number }[],

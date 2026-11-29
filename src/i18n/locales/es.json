@@ -1389,7 +1389,8 @@
       "legal": "Legal",
       "tagline": "El mercado inmobiliario de Albania, en tu idioma.",
       "copyright": "© {{year}} Jorgji Dhaskali. Todos los derechos reservados.",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "photoCredits": "Créditos de las fotos"
     },
     "agentsOnly": "Esta página es solo para agentes."
   },

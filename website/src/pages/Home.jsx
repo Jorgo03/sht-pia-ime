@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { initialsOf } from '@/src/features/properties/lib/discovery.js'
+import { CITY_SLUGS, HIGHLIGHT_CITIES, initialsOf } from '@/src/features/properties/lib/discovery.js'
 import SearchPanel from '../components/SearchPanel'
 import HeroTypewriter from '../components/HeroTypewriter'
 import PropertyCard, { CardSkeleton } from '../components/PropertyCard'
@@ -79,32 +79,24 @@ function Latest() {
 function Cities() {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage
+  // The tiles and their photos show at once; each count fills in when it arrives.
   const q = useQuery({ queryKey: ['cities'], queryFn: getCityTiles })
-  // No city has homes yet: no section of empty tiles.
-  if (q.isSuccess && q.data.length === 0) return null
+  const counts = new Map((q.data ?? []).map((c) => [c.city, c.count]))
   return (
     <section className="section is-stone" aria-labelledby="cities-title">
       <div className="container">
         <SectionHead id="cities-title" title={t('web.cities.title')} />
-        {q.isError ? (
-          <ErrorState onRetry={() => q.refetch()} />
-        ) : (
-          <ul className="cities">
-            {(q.data ?? Array.from({ length: 8 }, (_, i) => ({ city: String(i), pending: true }))).map((c) => (
-              <li key={c.city}>
-                {c.pending ? (
-                  <span className="city is-skeleton" aria-hidden="true" />
-                ) : (
-                  <Link to={`/search?city=${encodeURIComponent(c.city)}`} className={`city ${c.photo ? 'has-photo' : ''}`}>
-                    {c.photo && <img src={c.photo} alt="" loading="lazy" decoding="async" />}
-                    <span className="city-name">{cityName(c.city, lang)}</span>
-                    <span className="city-count">{t('search.results', { count: c.count })}</span>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="cities">
+          {HIGHLIGHT_CITIES.map((city) => (
+            <li key={city}>
+              <Link to={`/search?city=${encodeURIComponent(city)}`} className="city">
+                <img src={`/images/cities/${CITY_SLUGS[city]}.webp`} alt="" width="800" height="600" loading="lazy" decoding="async" />
+                <span className="city-name">{cityName(city, lang)}</span>
+                {counts.has(city) && <span className="city-count">{t('search.results', { count: counts.get(city) })}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
