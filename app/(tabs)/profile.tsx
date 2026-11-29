@@ -64,6 +64,7 @@ import { PROFILE_LIMITS, type ProfileFields } from '@/src/features/auth/lib/prof
 import { useUnreadMessages } from '@/hooks/use-unread-messages';
 import { useReadableColumn } from '@/hooks/use-responsive';
 import { APPLE_SIGN_IN_ENABLED } from '@/src/features/auth/lib/oauthOptions';
+import { EMAIL_SENDING_ENABLED } from '@/constants/features';
 import { EraButton } from '@/components/era/era-button';
 
 type Role = 'buyer' | 'agent';
@@ -1602,7 +1603,7 @@ export default function ProfileScreen() {
                   </Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
+                {EMAIL_SENDING_ENABLED && <TouchableOpacity
                   accessibilityRole="button"
                   style={[styles.socialButton, socialOneColumn && styles.socialButtonFull]}
                   onPress={
@@ -1624,7 +1625,7 @@ export default function ProfileScreen() {
                   <Text style={styles.socialLabel} numberOfLines={1}>
                     {emailFirst ? t('auth.usePassword') : otpSending ? t('common.loading') : t('auth.emailCode')}
                   </Text>
-                </TouchableOpacity>
+                </TouchableOpacity>}
               </View>
 
               {/* Reachable before signing up too: this is where people

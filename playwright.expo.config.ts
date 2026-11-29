@@ -57,6 +57,8 @@ export default defineConfig({
       EXPO_PUBLIC_SUPABASE_URL: 'https://e2e.supabase.co',
       EXPO_PUBLIC_SUPABASE_ANON_KEY: 'e2e-anon-key',
       EXPO_PUBLIC_SITE_URL: '',
+      // The fake backend "sends" codes, so the email-code tests can run.
+      EXPO_PUBLIC_EMAIL_SENDING_ENABLED: 'true',
     },
   },
 });

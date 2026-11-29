@@ -9,6 +9,7 @@ import { providerEnabled } from '@/src/features/auth/lib/authLinks.js'
 import { blockedCodeKey, codeExpiry, formatCountdown, rejectedCodeKey, RESEND_WAIT_S, secondsLeft } from '@/src/features/auth/lib/signupCode.js'
 import { supabase } from '../lib/supabase'
 import { useAuth } from './AuthContext'
+import { EMAIL_SENDING_ENABLED } from '../lib/features'
 import { GoogleLogo, Icon, LinkedInLogo } from './icons'
 
 // The website's sign-in, sign-up and password reset: the phone app's signed-out
@@ -685,7 +686,7 @@ export default function AuthScreen({ start = 'signin' }) {
               <span>{t('auth.continueWithLinkedIn')}</span>
             </button>
           )}
-          <button
+          {EMAIL_SENDING_ENABLED && <button
             type="button"
             className="is-full"
             aria-label={emailFirst ? t('auth.usePassword') : t('auth.signInWithEmail')}
@@ -701,7 +702,7 @@ export default function AuthScreen({ start = 'signin' }) {
           >
             <Icon name={emailFirst ? 'lock' : 'mail'} />
             <span>{emailFirst ? t('auth.usePassword') : t('auth.emailCode')}</span>
-          </button>
+          </button>}
         </div>
         <p className="a-legal">
           <a href="/privacy">{t('legal.privacyPolicy')}</a>

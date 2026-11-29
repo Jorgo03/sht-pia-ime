@@ -6,3 +6,7 @@
 // and the chat on each listing. Set this to false to hide all of it again;
 // /assistant then sends people home, and the AI chat tests read this switch.
 export const AI_CHAT_ENABLED = true;
+
+// "Email code" sign-in needs an email provider (website/src/lib/features.js says
+// why). Set EXPO_PUBLIC_EMAIL_SENDING_ENABLED=true once a stranger receives a code.
+export const EMAIL_SENDING_ENABLED = process.env.EXPO_PUBLIC_EMAIL_SENDING_ENABLED === 'true';
