@@ -100,7 +100,10 @@ Dashboard → Storage (or skip for now and say so; it is noted as a gap).
 
 Tell Claude: "M0.3 done" (and whether storage files were copied too).
 
-### M0.4 Git rule conflict: WAITING (decision)
+### M0.4 Git rule conflict: DONE 2026-11-30, owner chose "commit only, no push"
+
+The Stop hook now only requires changes to be committed; nothing is pushed
+without the owner's explicit approval. The original question is kept below.
 
 Two rules clash:
 

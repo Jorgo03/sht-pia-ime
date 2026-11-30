@@ -35,5 +35,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | 0.9 | Production schema vs repo migrations: drift listed | DONE (object-name level) 2026-11-30; column-level diff after the backup | `AUDIT.md` Pass 42 |
 | 0.10 | App switchable to staging: `.env.staging` (ignored) + `.env.staging.example` + `npm run expo:staging` | DONE 2026-11-30 (code); run against staging BLOCKED by 0.5 | `scripts/with-env-file.cjs` |
 
+| 0.11 | Git rule: Stop hook changed to commit-only (owner decision M0.4) | DONE 2026-11-30 | `.claude/hooks/require-pushed.sh` |
+
 Done when: backup exists, staging mirrors the production schema, the app runs
 against staging.
