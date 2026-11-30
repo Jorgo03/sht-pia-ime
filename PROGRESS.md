@@ -9,7 +9,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 
 | Phase | Name | Branch | Status | Started | Finished | Commits |
 |---|---|---|---|---|---|---|
-| 0 | Safety setup | `phase-0-safety-setup` | IN PROGRESS: blocked on owner (M0.2, M0.3) | 2026-11-30 | | see below |
+| 0 | Safety setup | `phase-0-safety-setup` | IN PROGRESS: blocked on owner (M0.2, M0.3) | 2026-11-30 | | f339299, b931eff (local, not pushed) |
 | 1 | Full read-only audit | | not started | | | |
 | 2 | Critical security fixes | | not started | | | |
 | 3 | Crash fixes | | not started | | | |
