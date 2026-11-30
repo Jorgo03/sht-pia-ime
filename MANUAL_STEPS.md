@@ -59,7 +59,14 @@ staging goes quiet, it will need restoring again.
 
 Tell Claude: "M0.2 done".
 
-### M0.3 Take a production backup: WAITING
+### M0.3 Take a production backup: REPORTED DONE 2026-11-30, location not confirmed
+
+The owner replied "Backup done". Claude found no `backups/` folder in the repo and
+no `roles.sql` / `schema.sql` / `data.sql` from the last two days under the user
+folder. Tell Claude where the files are (or the dashboard backup time) before
+any production change in Phase 2.
+
+#### (original)
 
 Why: before any later phase changes production, a copy must exist. On the
 Free plan Supabase keeps **no** backups for you, and no plan backs up the
