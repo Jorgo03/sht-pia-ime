@@ -10,7 +10,7 @@ export { LANGUAGES }
 // Each language's own name, for the switcher.
 export const LANGUAGE_NAMES = {
   sq: 'Shqip', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español',
-  pl: 'Polski', ru: 'Русский', fr: 'Français', el: 'Ελληνικά', tr: 'Türkçe',
+  pl: 'Polski', ru: 'Русский', fr: 'Français',
 }
 
 const loaders = import.meta.glob(['../../src/i18n/locales/*.json', '!../../src/i18n/locales/sq.json'])

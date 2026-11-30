@@ -1255,3 +1255,16 @@ Same request, applied live as migration `20261114154750_chat_safety`
   listing. The block checks answer only about the caller, so nobody can learn
   whether two others blocked each other.
 - Blocked people are listed under Profile → Blocked users, with Unblock.
+
+## 22. Greek and Turkish removed; 8 languages — 2026-11-30 (owner)
+
+- The owner removed Greek (el) and Turkish (tr) after the Phase 1 audit found
+  them half-supported (AUDIT.md Pass 43, P1-02): the database, the listing
+  translator and push texts accept 8 languages, so choosing Greek or Turkish
+  silently failed to save to the account and listings never translated.
+- The apps and the website offer sq, en, de, it, es, pl, ru, fr again.
+  `tests/languagesMatchDatabase.test.mjs` fails if a language is offered that
+  the database or `translate-property` does not accept.
+- Anyone who had Greek or Turkish saved on a device falls back to Albanian;
+  a `?lang=el` / `?lang=tr` link is ignored. No database change was needed:
+  the database never accepted el/tr, so no account holds them.

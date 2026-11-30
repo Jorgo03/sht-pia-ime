@@ -7,7 +7,7 @@ import { HEADLINE_FONT_FILES, headlineFont, needsHeadlineFallback } from '../src
 // (which has it) instead of each phone's system font.
 
 test('Russian headlines use Manrope; every other language keeps Newsreader', () => {
-  for (const lang of ['ru', 'ru-RU', 'RU', 'ru_RU', 'el', 'el-GR']) {
+  for (const lang of ['ru', 'ru-RU', 'RU', 'ru_RU']) {
     assert.equal(needsHeadlineFallback(lang), true, lang)
     // The same weight as the Newsreader file it replaces, never heavier:
     // one step heavier made all Russian text look bold (2026-11-12).
@@ -28,8 +28,8 @@ test('every headline font file is loaded by the app', () => {
   for (const family of HEADLINE_FONT_FILES) assert.match(layout, new RegExp(`\\b${family}\\b`), family)
 })
 
-test('the languages that need the headline fallback are exactly Greek and Russian', () => {
+test('the only language that needs the headline fallback is Russian', () => {
   // If a Cyrillic or other non-Latin locale is added, decide its headline font.
   const locales = fs.readdirSync(new URL('../src/i18n/locales/', import.meta.url)).map((f) => f.replace(/\.json$/, ''))
-  assert.deepEqual(locales.filter((l) => needsHeadlineFallback(l)), ['el', 'ru'])
+  assert.deepEqual(locales.filter((l) => needsHeadlineFallback(l)), ['ru'])
 })

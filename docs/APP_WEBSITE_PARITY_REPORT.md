@@ -45,7 +45,7 @@ Mobile and website share one file unless the Website column says otherwise.
 | Client dashboard | Profile, Favourites, Saved searches, Viewings | same | none | — | ✅ |
 | Agent dashboard | `app/agent-dashboard/index.tsx` | same | shown to clients | fixed: agents-only notice | ✅ |
 | Agent private reports | `app/performance/index.tsx`, RPC `my_performance_report` (auth.uid only) | same | — | proven by `supabase/tests/agent_report_privacy.sql` | ✅ |
-| Language switching | `i18n/index.ts`, 10 languages | same + `?lang=` links (hreflang) | el, tr machine-translated | human review | ✅ |
+| Language switching | `i18n/index.ts`, 8 languages (el/tr removed 2026-11-30) | same + `?lang=` links (hreflang) | — | — | ✅ |
 | Empty / error / loading | rule in CLAUDE.md, per screen | same | none | — | ✅ |
 | Currency, price history | `contexts/currency-context.tsx`, `components/property/price-history.tsx` | same | none | — | ✅ |
 
