@@ -10,7 +10,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | Phase | Name | Branch | Status | Started | Finished | Commits |
 |---|---|---|---|---|---|---|
 | 0 | Safety setup | `phase-0-safety-setup` | DONE: owner wrote "approve phase 0" | 2026-11-30 | 2026-11-30 | f339299, b931eff, c432823, 77af92b + this pass (local, not pushed) |
-| 1 | Full read-only audit | | not started | | | |
+| 1 | Full read-only audit | `phase-1-audit` | DONE, waiting for "approve phase 1" | 2026-11-30 | 2026-11-30 | see git log; AUDIT.md Pass 43 |
 | 2 | Critical security fixes | | not started | | | |
 | 3 | Crash fixes | | not started | | | |
 | 4 | Finish auth | | not started | | | |
@@ -38,3 +38,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 
 Done when: backup exists, staging mirrors the production schema, the app runs
 against staging.
+
+## Phase 1 summary (2026-11-30)
+
+Read-only. AUDIT.md Pass 43: 0 Critical; 1 High (P1-01 Confirm email off, owner/SMTP); 4 Medium (P1-02 Greek/Turkish not accepted by the database, P1-03 Expo web build crashes, P1-05 Expo 58.1 patch level, P1-07 no moderators); 3 Low (P1-04, P1-06, P1-08); 2 Info. Checks: lint 0 errors, tsc clean, unit 670/670, website build ok, website e2e 92/92, expo-doctor 19/20, npm audit 4 moderate (0 high).

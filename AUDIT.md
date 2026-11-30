@@ -1,5 +1,47 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 43 — 2026-11-30: PHASE 1, FULL READ-ONLY AUDIT ═══
+
+Branch `phase-1-audit`. **Nothing was changed** in either Supabase project or in app code. Production was only read: advisors, catalog, aggregate counts, cron history, and the public auth settings endpoint. The two reproductions ran on **staging** with a fake account. Baseline: the 13–14 Nov audit (`docs/audit/AUDIT_REPORT.md`, 31 findings, 20 fixed) and Pass 42.
+
+**Checks run now**
+
+| Check | Result |
+|---|---|
+| Lint | 0 errors, 34 warnings (same as 14 Nov; AUDIT-018 deferred) |
+| `tsc --noEmit` | clean |
+| Unit tests (`npm test`) | 670/670 |
+| Website build (`website:build`) | passes (no SITE_URL locally, so listing pages and sitemap skipped, as designed) |
+| Website e2e (`test:e2e:website`, phone + desktop, axe) | **92/92 passed** |
+| `expo-doctor` | **19/20** (was 20/20 on 14 Nov): see P1-05 |
+| `npm audit` (production deps) | 4 moderate, 0 high/critical: see P1-06 |
+| Tracked secrets | none (only test fixtures and a doc example match key patterns) |
+| `console.log` in shipped code | none |
+| Locale files | 10 languages (sq en de it es pl ru fr el tr), 1277 keys each, 0 missing, 0 empty |
+| Live website (Vercel) | all public routes 200, unknown route 404; HSTS, CSP frame-ancestors, X-Frame-Options, nosniff and Referrer-Policy present |
+| Production cron (7 days) | push-dispatch-retry 5040 runs, saved-search-alerts 672, exchange-rates 7: **0 failures**; rates updated 2026-11-30 06:15 |
+| Production data (counts only) | 18 accounts (7 agents, 11 clients), 7 active in 30 days, 4 active listings (all with photos and a location), 17 storage files, DB 21 MB, 0 open reports, 0 stale viewings |
+| Not run | Expo-app e2e (`test:e2e:expo`, the parked Expo web build); legacy `test:e2e` (`src/`, not deployed); live RLS matrix (last 51/51 on 13 Nov; schema unchanged since, except P0-D7..D9); any physical device |
+
+**Findings** (severity for launch; CONFIRMED = reproduced or read from live state; SUSPECTED = not proven)
+
+| ID | Sev | Finding | Evidence | Class / next phase |
+|---|---|---|---|---|
+| P1-01 | High | **Confirm email is off** in production: `mailer_autoconfirm: true`, and 0 of 18 accounts are unconfirmed. A sign-up proves nothing about the address. Carried from AUDIT-002; blocked on SMTP. | `GET /auth/v1/settings` (public), `auth.users` count | CONFIRMED, owner (SMTP) → Phase 4 |
+| P1-02 | Medium | **Greek and Turkish are half-supported.** The apps offer 10 languages (`i18n/languages.js`, commit 4363338), but the database allows 8. Choosing Ελληνικά or Türkçe makes `components/ui/app-header.tsx:389` write `preferred_language: 'el'`, which fails `profiles_preferred_language_check` (23514). The error is ignored, so the choice silently never reaches the account. `translate-property` refuses el/tr (`unsupported_target_language`), so listings never translate for these readers, and push texts fall back to English. | Staging repro: PATCH profile `el` → 400 23514, `de` → 204; translate sq→el → 400 | CONFIRMED → Phase 6 (a migration widening the checks plus the functions' language lists, or drop el/tr) |
+| P1-03 | Medium | **The Expo web build crashes** with `Requiring unknown module "N"` (Metro). 314 crash reports in 14 days, all this one error. About 2/3 came from a production export served at `localhost:5190`; the rest came from a Vercel preview deployment (`real-estate-7puqin710-…vercel.app`). The live site (`website/`, Vite) is not affected. Same family as P0-D11 (dev server). | `client_errors` grouped by message and stack (no personal data; ids redacted) | CONFIRMED → Phase 3 (fix, or retire the Expo web build per W10) |
+| P1-04 | Low | Production builds report crashes into **production** `client_errors` wherever they run, including local exports and previews, so local testing pollutes the production crash log. | Stack URLs above; `lib/report-error.ts:20` gates only on `__DEV__` | CONFIRMED → Phase 3 (report only from the production host) |
+| P1-05 | Medium | **Expo SDK 58.1 is out and 9 packages are behind:** expo 58.0.25 → ~58.1.0, expo-web-browser → ~58.1.0, plus 7 patch bumps. CLAUDE.md treats an Expo Go release as a deadline. | `npx expo-doctor` | CONFIRMED → Phase 3 |
+| P1-06 | Low | npm audit (production deps): i18next < 26.3.4 (GHSA-6jcc-5g8w-32mx, prototype-walk DoS; patch available). minimatch via `@expo/fingerprint`: build-time tooling, and npm's only "fix" is a downgrade to Expo 52, which is not usable. | `npm audit --omit=dev` | CONFIRMED → Phase 2 (i18next patch) |
+| P1-07 | Medium | **No moderators**: `public.moderators` has 0 rows, so nobody can act on content reports, hide a listing or send announcements. App Store Guideline 1.2 (user content) needs a working report → action path. | count query | CONFIRMED; needs "approve prod" for one insert → Phase 5 |
+| P1-08 | Low | `.env.local.backup` (old Clerk secret, AUDIT-013) is still on disk (git-ignored, not tracked). | `ls -a` | CONFIRMED; owner: delete the file and rotate the Clerk secret |
+| P1-09 | Info | Security advisor: the 2 + 18 WARN "security definer callable" findings are by design. Each function checks the caller inside (e.g. `is_moderator()` in moderate_listing, resolve_report and send_announcement; `claim_role` has a 5-minute window). The 7 INFO "RLS, no policy" findings are service-role-only tables. Leaked-password protection is M0.1 (Pro). Performance advisor: 27 unused indexes, which means nothing with 4 listings. | `get_advisors` | NO ACTION REQUIRED now |
+| P1-10 | Info | App-link files return 404 (`/.well-known/assetlinks.json`, `apple-app-site-association`): by design until `APP_LINK_DOMAIN` is set (AUDIT-008). | curl | CONFIGURATION REQUIRED (domain) → Phase 7 |
+
+Still open from Pass 42: P0-D2 (`ai_take_quota` version mismatch), P0-D10 (production ref hard-coded in 4 functions), P0-D11 (now covered by P1-03). Still-open owner items: Apple sign-in provider (off), LinkedIn untested, Anthropic key returning 401 (Pass 41), Supabase Pro (backups, leaked-password protection), SMTP, payments (Paysera), domain, Google Maps billing.
+
+**Verdict:** no Critical, 1 High (P1-01, owner-blocked). Code health is unchanged since 14 Nov: lint, types, 670 unit tests, website e2e 92/92. The new problems are configuration and consistency gaps: half-added languages, a crashing parked build that still reports into production, the SDK patch level, and no moderator. None of them needs a production change before Phase 2 is approved.
+
 ## ═══ PASS 42 — 2026-11-30: PHASE 0, SAFETY SETUP (10-phase launch plan) ═══
 
 Branch `phase-0-safety-setup`. Tracking: `PROGRESS.md`, owner steps: `MANUAL_STEPS.md`. All production access in this pass was **read-only** (`list_projects`, `list_migrations`, `list_edge_functions`, one catalog `SELECT`). Nothing was written to either Supabase project.
