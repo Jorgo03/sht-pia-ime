@@ -65,22 +65,6 @@
       "autoPort": false
     },
     {
-      "name": "expo-web-staging",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "scripts/with-env-file.cjs",
-        ".env.staging",
-        "node",
-        "node_modules/expo/bin/cli",
-        "start",
-        "--web",
-        "--port",
-        "8083"
-      ],
-      "port": 8083,
-      "autoPort": false
-    },
-    {
       "name": "website-staging",
       "runtimeExecutable": "node",
       "runtimeArgs": [
