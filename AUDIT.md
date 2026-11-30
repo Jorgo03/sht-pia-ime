@@ -1,5 +1,16 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 45 — 2026-11-30: PRODUCTION APPLY (owner wrote "approve prod") ═══
+
+Applied to production `xzzzhlwmzotibrxdqmcm` in one transaction, both already tested on staging. Each was recorded under its repo version, so history and repo match: 77 migrations, the same as staging.
+
+| Migration | Effect on production | Evidence |
+|---|---|---|
+| `20261130230000_capture_dashboard_only_storage_and_indexes` | none: the avatars bucket, property-images limits and both indexes already existed with identical values (checked first); now recorded | pre-check query: same bucket values, both indexes present |
+| `20261201000000_project_url_from_vault` | the 4 functions now use `public.project_url()`; production has no `project_url` vault secret, so it returns production's own address and behaviour is unchanged | `project_url()` = production address; 0 functions with a hard-coded address; `rls_profile_avatar.sql` **9/9 on production** (rolled back); cron after the change: push-dispatch-retry and saved-search-alerts succeeded; all 56 public functions identical to staging (one md5 over body, security definer and grants) |
+
+No data changed. Not done: a moderator (P1-07) was not part of this approval. Backup: the owner reported it done; its location is still unconfirmed by Claude.
+
 ## ═══ PASS 44 — 2026-11-30/12-01: PHASES 2, 3 AND 5 (owner: "do every step yourself, then tell me") ═══
 
 Branches, each built on the one before: `fix-remove-greek-turkish` → `phase-2-security` → `phase-3-crashes` → `phase-5-workflows`. Commits are local and **not pushed**. **Production was not changed**: every database change went to staging only. Production needs "approve prod" plus the backup location (M0.3) first.
