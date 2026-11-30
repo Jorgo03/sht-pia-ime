@@ -1,6 +1,8 @@
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
+import { oldWebRedirectScript } from '@/lib/old-web-redirect';
+
 // The HTML around every page of the website (the app's web build). Web only:
 // expo-router uses it at export time and native builds never see it.
 //
@@ -79,6 +81,14 @@ input, textarea, select { min-width: 0; }
 // than pointing at a relative path crawlers cannot use.
 const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? '').trim().replace(/\/+$/, '');
 
+// This build is the OLD website; the live one is website/ (DECISIONS.md W10).
+// Anyone who still opens it is sent to the same page there (lib/old-web-redirect.js).
+// Its own e2e suite sets EXPO_PUBLIC_OLD_WEB_REDIRECT=false to keep testing it.
+const OLD_WEB_REDIRECT = oldWebRedirectScript(
+  SITE_URL || 'https://real-estate-app-hazel-seven.vercel.app',
+  process.env.EXPO_PUBLIC_OLD_WEB_REDIRECT !== 'false',
+);
+
 export default function Root({ children }: PropsWithChildren) {
   const { htmlAttributes, headNodes, bodyAttributes, bodyNodes } = useServerDocumentContext();
   return (
@@ -103,6 +113,7 @@ export default function Root({ children }: PropsWithChildren) {
         ) : null}
         <meta name="twitter:card" content="summary_large_image" />
         <script dangerouslySetInnerHTML={{ __html: OAUTH_RELAY }} />
+        {OLD_WEB_REDIRECT ? <script dangerouslySetInnerHTML={{ __html: OLD_WEB_REDIRECT }} /> : null}
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: BASE_CSS }} />
         {headNodes}

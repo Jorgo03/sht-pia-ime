@@ -59,6 +59,9 @@ export default defineConfig({
       EXPO_PUBLIC_SITE_URL: '',
       // The fake backend "sends" codes, so the email-code tests can run.
       EXPO_PUBLIC_EMAIL_SENDING_ENABLED: 'true',
+      // This suite tests the old Expo web build itself, so it must not be sent
+      // on to the new website (lib/old-web-redirect.js).
+      EXPO_PUBLIC_OLD_WEB_REDIRECT: 'false',
     },
   },
 });

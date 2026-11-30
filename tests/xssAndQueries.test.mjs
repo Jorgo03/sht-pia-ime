@@ -38,7 +38,9 @@ test('no code turns a string into live HTML or code, apart from the static page 
   assert.deepEqual(found, [])
   // The page shell injects only its own constants.
   const shell = fs.readFileSync('app/+html.tsx', 'utf8')
-  assert.deepEqual([...shell.matchAll(/__html:\s*([A-Za-z_]+)/g)].map((m) => m[1]).sort(), ['BASE_CSS', 'OAUTH_RELAY'])
+  // OLD_WEB_REDIRECT: built by lib/old-web-redirect.js from its own code and the
+  // build-time site address, JSON-encoded with "<" escaped (tests/oldWebRedirect.test.mjs).
+  assert.deepEqual([...shell.matchAll(/__html:\s*([A-Za-z_]+)/g)].map((m) => m[1]).sort(), ['BASE_CSS', 'OAUTH_RELAY', 'OLD_WEB_REDIRECT'])
   assert.ok(/const OAUTH_RELAY = `/.test(shell) && !/OAUTH_RELAY = `[^`]*\$\{/.test(shell), 'OAUTH_RELAY has no interpolation')
 })
 
