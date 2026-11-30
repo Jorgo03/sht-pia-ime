@@ -20,6 +20,13 @@ const { requireFromExpo } = require('./require-from-expo.cjs');
 
 /** Production project — see CLAUDE.md "Supabase project ref". */
 const EXPECTED_REF = 'xzzzhlwmzotibrxdqmcm';
+/**
+ * Staging project (Phase 0, 2026-11-30). This is the same project the comment
+ * above calls the integration-created one: the owner adopted it as staging.
+ * Pointing at it on purpose (`npm run expo:staging`) gets a plain notice, not
+ * the "listings never load" warning.
+ */
+const STAGING_REF = 'ronznvwqnamlygqghybu';
 
 function projectRef(url) {
   const match = /^https:\/\/([a-z0-9]+)\.supabase\.co\/?$/i.exec(url ?? '');
@@ -72,7 +79,12 @@ function checkSupabaseEnv(projectRoot = path.resolve(__dirname, '..')) {
   const source = sourceOf('EXPO_PUBLIC_SUPABASE_URL', files, expoEnv);
   console.log(`[supabase] Phone app uses project ${ref ?? url} (from ${source}).`);
 
-  if (ref !== EXPECTED_REF) {
+  if (ref === STAGING_REF) {
+    console.log(
+      `[supabase] This is the STAGING project. Fake data only; production (${EXPECTED_REF}) ` +
+        'is untouched. Run plain `npm start` to go back to production.',
+    );
+  } else if (ref !== EXPECTED_REF) {
     console.warn(
       `[supabase] WARNING: that is not the production project (${EXPECTED_REF}). ` +
         'If listings never load, this is why: the app is reading a different — possibly ' +
@@ -123,4 +135,4 @@ function checkSupabaseEnv(projectRoot = path.resolve(__dirname, '..')) {
   }
 }
 
-module.exports = { checkSupabaseEnv, projectRef, jwtClaims, EXPECTED_REF };
+module.exports = { checkSupabaseEnv, projectRef, jwtClaims, EXPECTED_REF, STAGING_REF };

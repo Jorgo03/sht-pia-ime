@@ -55,3 +55,9 @@ qa-screens/
 dist-e2e-website/
 playwright-report-website/
 test-results-website/
+
+# Phase 0 (2026-11-30): production database dumps (supabase db dump). They hold
+# real user data: never commit them, never upload them anywhere public.
+backups/
+# The staging env file is ignored by `.env*` above; only its example is committed.
+!.env.staging.example

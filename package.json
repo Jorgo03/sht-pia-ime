@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node scripts/expo-go-qr.cjs",
+    "expo:staging": "node scripts/with-env-file.cjs .env.staging node scripts/expo-go-qr.cjs",
+    "expo:staging:tunnel": "node scripts/with-env-file.cjs .env.staging node scripts/expo-tunnel-qr.cjs",
     "fix:supabase-key": "node scripts/fix-supabase-key.cjs",
     "dev": "vite",
     "build": "vite build --mode production",
