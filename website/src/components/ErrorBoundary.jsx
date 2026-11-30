@@ -1,6 +1,7 @@
 import { Component } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { reportError } from '../lib/reportError'
 
 // After a deploy, a tab opened earlier asks for page files that no longer
 // exist; the import fails with one of these messages (Chrome, Firefox, Safari).
@@ -40,6 +41,11 @@ export default class ErrorBoundary extends Component {
 
   static getDerivedStateFromError(error) {
     return { error }
+  }
+
+  componentDidCatch(error) {
+    // A stale page file after a deploy is expected and handled by a reload; not a crash.
+    if (!isChunkError(error)) reportError('render', error, window.location.pathname)
   }
 
   static getDerivedStateFromProps(props, state) {

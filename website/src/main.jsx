@@ -8,6 +8,9 @@ import App from './App'
 import { AuthProvider } from './auth/AuthContext'
 import { FavoritesProvider } from './features/favorites'
 import { CurrencyProvider } from './features/currency'
+import { installGlobalErrorReporting } from './lib/reportError'
+
+installGlobalErrorReporting()
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1, refetchOnWindowFocus: false } },
