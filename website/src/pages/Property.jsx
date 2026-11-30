@@ -8,13 +8,13 @@ import { formatRef } from '@/src/features/properties/lib/searchFilters.js'
 import { ErrorState } from '../components/States'
 import NotFound from './NotFound'
 import ListingAssistant from '../components/ListingAssistant'
-import { AI_CHAT_ENABLED } from '../lib/features'
+import { AI_CHAT_ENABLED, GOOGLE_MAPS_KEY } from '../lib/features'
 import { getProperty } from '../lib/api'
 import { addRecentlyViewed, ContactPanel, logActivity, PriceHistory, SimilarHomes } from '../features/listing'
 import { cityName, getLocalizedText, listingBadgeKey, priceSuffixKey, titleOf } from '../lib/format'
 import { useCurrency } from '../features/currency'
 
-const LocationMap = lazy(() => import('../components/LocationMap'))
+const LocationMap = lazy(() => (GOOGLE_MAPS_KEY ? import('../components/GoogleLocationMap') : import('../components/LocationMap')))
 
 function Gallery({ photos, title, id }) {
   const { t } = useTranslation()

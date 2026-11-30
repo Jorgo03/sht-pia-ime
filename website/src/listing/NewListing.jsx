@@ -7,6 +7,8 @@ import { useAuth } from '../auth/legacyAuth'
 import { supabase } from '../lib/supabase'
 import { isEnabled } from '@/src/lib/flags.js'
 import { getMarkerIcon } from './MapMarker'
+import GooglePinMap from './GooglePinMap'
+import { GOOGLE_MAPS_KEY } from '../lib/features'
 import { RoadField } from './RoadField'
 import { TranslationBar } from './TranslationBar'
 import { useListingTranslation } from '@/src/features/listings/hooks/useListingTranslation'
@@ -807,38 +809,52 @@ export default function NewListing() {
             <div className="nl-field">
               <span className="nl-label">{t('listing.pinLocation')}</span>
               <div className="map-wrapper" style={{ height: 260 }}>
-                <MapContainer
-                  center={form.latitude != null && form.longitude != null ? [form.latitude, form.longitude] : TIRANA_CENTER}
-                  zoom={form.latitude != null ? 15 : 12}
-                  scrollWheelZoom={false}
-                  zoomControl={false}
-                  style={{ height: '100%', width: '100%' }}
-                >
-                  <ZoomControl position="topleft" zoomInTitle={t('map.zoomIn')} zoomOutTitle={t('map.zoomOut')} />
-                  <TileLayer
-                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                {GOOGLE_MAPS_KEY ? (
+                  <GooglePinMap
+                    center={form.latitude != null && form.longitude != null ? [form.latitude, form.longitude] : TIRANA_CENTER}
+                    zoom={form.latitude != null ? 15 : 12}
+                    focus={mapFocus}
+                    focusZoom={STREET_ZOOM}
+                    position={form.latitude != null && form.longitude != null ? [form.latitude, form.longitude] : null}
+                    onPick={({ lat, lng }) => {
+                      update('latitude', lat)
+                      update('longitude', lng)
+                    }}
                   />
-                  <MapFocus focus={mapFocus} />
-                  <MapClickPicker onPick={({ lat, lng }) => {
-                    update('latitude', Number(lat.toFixed(6)))
-                    update('longitude', Number(lng.toFixed(6)))
-                  }} />
-                  {form.latitude != null && form.longitude != null && (
-                    <Marker
-                      position={[form.latitude, form.longitude]}
-                      icon={getMarkerIcon(form.listing_type)}
-                      draggable
-                      eventHandlers={{
-                        dragend: (e) => {
-                          const { lat, lng } = e.target.getLatLng()
-                          update('latitude', Number(lat.toFixed(6)))
-                          update('longitude', Number(lng.toFixed(6)))
-                        },
-                      }}
+                ) : (
+                  <MapContainer
+                    center={form.latitude != null && form.longitude != null ? [form.latitude, form.longitude] : TIRANA_CENTER}
+                    zoom={form.latitude != null ? 15 : 12}
+                    scrollWheelZoom={false}
+                    zoomControl={false}
+                    style={{ height: '100%', width: '100%' }}
+                  >
+                    <ZoomControl position="topleft" zoomInTitle={t('map.zoomIn')} zoomOutTitle={t('map.zoomOut')} />
+                    <TileLayer
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
-                  )}
-                </MapContainer>
+                    <MapFocus focus={mapFocus} />
+                    <MapClickPicker onPick={({ lat, lng }) => {
+                      update('latitude', Number(lat.toFixed(6)))
+                      update('longitude', Number(lng.toFixed(6)))
+                    }} />
+                    {form.latitude != null && form.longitude != null && (
+                      <Marker
+                        position={[form.latitude, form.longitude]}
+                        icon={getMarkerIcon(form.listing_type)}
+                        draggable
+                        eventHandlers={{
+                          dragend: (e) => {
+                            const { lat, lng } = e.target.getLatLng()
+                            update('latitude', Number(lat.toFixed(6)))
+                            update('longitude', Number(lng.toFixed(6)))
+                          },
+                        }}
+                      />
+                    )}
+                  </MapContainer>
+                )}
 
                 {/* The drag affordance. A pin that happens to be draggable
                     looks exactly like one that is not, and an agent who never

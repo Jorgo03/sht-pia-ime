@@ -16,3 +16,13 @@ export const CHECKOUT_ENABLED = import.meta.env.EXPO_PUBLIC_CHECKOUT_ENABLED ===
  * stranger receives a code.
  */
 export const EMAIL_SENDING_ENABLED = import.meta.env.EXPO_PUBLIC_EMAIL_SENDING_ENABLED === 'true'
+
+/**
+ * Google Maps for the website's maps (listing page, search map, pin picker).
+ * Set EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY in Vercel: a browser key restricted to
+ * the site's addresses and the Maps JavaScript API. Unset: the maps stay on
+ * OpenStreetMap (Leaflet), so a missing key never leaves a blank map.
+ */
+export const GOOGLE_MAPS_KEY = (import.meta.env.EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY ?? '').trim()
+/** Markers need a map ID; Google's demo ID works until the owner makes one. */
+export const GOOGLE_MAP_ID = (import.meta.env.EXPO_PUBLIC_GOOGLE_MAPS_MAP_ID ?? '').trim() || 'DEMO_MAP_ID'

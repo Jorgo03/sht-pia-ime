@@ -10,9 +10,10 @@ import MoreFilters from '../components/MoreFilters'
 import SaveSearchButton from '../components/SaveSearchButton'
 import { filtersFromParams, getProperties, getPropertiesCount, PAGE_SIZE } from '../lib/api'
 import Select from '../components/Select'
+import { GOOGLE_MAPS_KEY } from '../lib/features'
 
-// Leaflet only loads when someone opens the map.
-const SearchMap = lazy(() => import('../components/SearchMap'))
+// The map (Google, or Leaflet without a key) only loads when someone opens it.
+const SearchMap = lazy(() => (GOOGLE_MAPS_KEY ? import('../components/GoogleSearchMap') : import('../components/SearchMap')))
 const EXTRA = ['zone', 'min', 'max', 'beds', 'baths', 'area', 'maxArea', 'features', 'ref']
 
 export default function Search() {

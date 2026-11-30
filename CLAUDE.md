@@ -81,7 +81,7 @@ Shared:
 | Typography | `@import` Newsreader/Manrope/JetBrains Mono in `src/styles/theme.css` | Same three families via `@expo-google-fonts/*`, loaded in `app/_layout.tsx`'s `useFonts()` and gated behind the splash screen; family-name strings live in `constants/theme.ts`'s `Fonts` export. These are static per-weight font files, not variable fonts — pick the matching weight constant (`Fonts.sansBold`, etc.) rather than layering a `fontWeight` override on top |
 | Backend | Supabase — Postgres, Auth, Storage, Edge Functions (shared by both apps) | same |
 | i18n | i18next, JSONB per-listing translations, locale files shared with mobile | i18next, device-language detection, same shared locale files |
-| Maps | Leaflet — not Google Maps, already decided | `react-native-maps` |
+| Maps | `website/`: Google Maps (`@vis.gl/react-google-maps`) when `EXPO_PUBLIC_GOOGLE_MAPS_WEB_KEY` is set, Leaflet/OpenStreetMap without it (owner request 2026-11-30); legacy `src/` stays Leaflet | `react-native-maps` (Google on Android: `GOOGLE_MAPS_ANDROID_API_KEY`) |
 | Native gesture/motion | — | `react-native-gesture-handler` + `react-native-reanimated` (already installed; `GestureHandlerRootView` wraps the app in `app/_layout.tsx`) |
 | AI | Anthropic API, always via Supabase Edge Functions, never client-side | same Edge Functions |
 
