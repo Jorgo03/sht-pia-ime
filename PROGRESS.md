@@ -11,11 +11,11 @@ evidence: `AUDIT.md` (Pass 42 onward).
 |---|---|---|---|---|---|---|
 | 0 | Safety setup | `phase-0-safety-setup` | DONE: owner wrote "approve phase 0" | 2026-11-30 | 2026-11-30 | f339299, b931eff, c432823, 77af92b + this pass (local, not pushed) |
 | 1 | Full read-only audit | `phase-1-audit` | DONE, waiting for "approve phase 1" | 2026-11-30 | 2026-11-30 | see git log; AUDIT.md Pass 43 |
-| 2 | Critical security fixes | | not started | | | |
-| 3 | Crash fixes | | not started | | | |
-| 4 | Finish auth | | not started | | | |
-| 5 | Workflows end to end | | not started | | | |
-| 6 | Website/app parity + i18n | | not started | | | |
+| 2 | Critical security fixes | `phase-2-security` | DONE on staging + repo; production apply waits for "approve prod" | 2026-11-30 | 2026-12-01 | 001ee5d |
+| 3 | Crash fixes | `phase-3-crashes` | DONE (P1-04, P1-05); P1-03 = owner decision | 2026-12-01 | 2026-12-01 | 194bcd5, e3daa66 |
+| 4 | Finish auth | | BLOCKED on owner: SMTP (Confirm email), Apple Developer account, LinkedIn test | | | |
+| 5 | Workflows end to end | `phase-5-workflows` | DONE on staging: RLS matrix 51/51, avatar 9/9, lifecycle 17/17; on-device run still open | 2026-12-01 | 2026-12-01 | this commit |
+| 6 | Website/app parity + i18n | `fix-remove-greek-turkish` | PARTLY: Greek/Turkish removed (owner), 8 languages consistent; parity review not started | 2026-11-30 | | ebd23ae |
 | 7 | Launch prerequisites | | not started | | | |
 | 8 | Store submission prep | | not started | | | |
 | 9 | After launch | | not started | | | |

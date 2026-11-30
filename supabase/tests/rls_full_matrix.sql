@@ -74,7 +74,7 @@ begin
     delete from public.favorites where user_id = a and property_id = prop;
     insert into public.favorites(user_id, property_id) values (a, prop) returning id into fav;
     insert into public.saved_searches(user_id, name, filters) values (a, 'audit', '{}'::jsonb) returning id into ss;
-    insert into public.wanted_homes(client_id, city, listing_type) values (a, 'Tirane', 'sale') returning id into wh;
+    insert into public.wanted_homes(client_id, city, listing_type) values (a, 'Tiranë', 'sale') returning id into wh;
     insert into public.viewings(property_id, client_id, agent_id, scheduled_at)
       values (prop, a, agent, date_trunc('hour', now()) + interval '3 days') returning id into vid;
     passed := passed + 1;  -- O1: owner can create own rows
@@ -93,7 +93,7 @@ begin
   begin insert into public.saved_searches(user_id, name, filters) values (a, 'x', '{}');
     log := log || 'N2:FAIL '; exception when others then passed := passed + 1; end;
   total := total + 1;
-  begin insert into public.wanted_homes(client_id, city, listing_type) values (a, 'Tirane', 'sale');
+  begin insert into public.wanted_homes(client_id, city, listing_type) values (a, 'Tiranë', 'sale');
     log := log || 'N3:FAIL '; exception when others then passed := passed + 1; end;
   total := total + 1;
   begin insert into public.leads(agent_id, name) values (a, 'x');

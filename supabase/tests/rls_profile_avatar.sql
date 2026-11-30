@@ -4,7 +4,7 @@
 do $$
 declare
   me uuid; other uuid; got text; n int;
-  base text := 'https://xzzzhlwmzotibrxdqmcm.supabase.co/storage/v1/object/public/avatars/';
+  base text := public.project_url() || '/storage/v1/object/public/avatars/';  -- this project's own address (20261201000000)
   names text[] := '{}'; expected text[] := '{}'; actual text[] := '{}';
   report text := ''; passed int := 0;
 begin

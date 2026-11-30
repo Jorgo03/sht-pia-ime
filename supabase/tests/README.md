@@ -58,3 +58,8 @@ checkout SQL is checked the same way in `supabase/tests_prepaid_checkout.test.mj
 after, signed-out helper calls refused. That check is recorded in the pending
 file's header rather than here because it compares counts, not fixed
 expectations.
+
+2026-12-01, staging (`ronznvwqnamlygqghybu`, rebuilt from the repo): `rls_full_matrix.sql` 51/51
+(city fixed to 'Tiranë': the location check rejects 'Tirane'), `rls_profile_avatar.sql` 9/9 (now uses
+`public.project_url()`, so it runs on any project), `client_agent_lifecycle.sql` 17/17 (needs two client
+accounts).

@@ -1,5 +1,43 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 44 — 2026-11-30/12-01: PHASES 2, 3 AND 5 (owner: "do every step yourself, then tell me") ═══
+
+Branches, each built on the one before: `fix-remove-greek-turkish` → `phase-2-security` → `phase-3-crashes` → `phase-5-workflows`. Commits are local and **not pushed**. **Production was not changed**: every database change went to staging only. Production needs "approve prod" plus the backup location (M0.3) first.
+
+**Phase 2: security**
+
+| Finding | Fix | Evidence |
+|---|---|---|
+| P1-06 i18next < 26.3.4 (GHSA-6jcc-5g8w-32mx) | i18next 26.7.2 | `npm audit --omit=dev`: the advisory is gone. 3 moderate remain, all Expo build tooling (minimatch via @expo/fingerprint); npm's only "fix" is a downgrade to Expo 52 |
+| P0-D10 production address hard-coded in 4 functions | migration `20261201000000_project_url_from_vault.sql`: new `public.project_url()` reads the vault secret `project_url` and falls back to production's address, so production behaves exactly as before with no setup. The 3 scheduler calls and the avatar guard use it | Staging (vault secret set to its own address): 0 functions with a hard-coded address; `request_exchange_rates()` → pg_net → staging's exchange-rates function → 200, 4 rates stored; avatar guard as a fake client: own folder 204, production address / other user's folder / outside link 403 (42501); `rls_profile_avatar.sql` 9/9 |
+| P0-D2 `ai_take_quota` version mismatch | file renamed to production's version `20261117202820`; staging's history row updated | `tests/migrationVersions.test.mjs`: new checks for the live version, no name used twice, and no new migration hard-coding a project address (detects the 5 known files) |
+
+**Phase 3: crashes**
+
+| Finding | Fix | Evidence |
+|---|---|---|
+| P1-04 local builds and previews filled production's crash log | `reportsFromHost()` in `src/lib/errorReport.js`: web reports only from the real site (never localhost or private addresses, `.local`/`.test`, or Vercel previews; only the configured site host when `EXPO_PUBLIC_SITE_URL` is set). Used by the Expo app on the web (`lib/report-error.ts`) and the legacy Vite site. Phone apps unchanged | `tests/errorReportHost.test.mjs` 4/4 (failed before the fix) |
+| P1-05 Expo SDK 58.1 out, 9 packages behind | expo ~58.1.0 plus `expo install --fix`; expo-router 58.0.33 by hand (CLAUDE.md) | `expo-doctor` 20/20 (was 19/20); production Android and iOS bundles export; tsc clean; unit tests pass |
+| P1-03 Expo web build crashes ("Requiring unknown module") | Not fixed in code. The build is parked and the live site does not use it; with P1-04 its local copies and previews no longer report into production | **Owner decision:** retire the separate Vercel project for the Expo web build (`deploy/expo-web`), or keep it and fix it |
+| — the live website (`website/`) has no crash reporting at all | Not changed (a new feature, not a fix) | Owner decision: add the shared reporter to `website/` |
+
+**Phase 5: workflows end to end (staging)**
+
+| Check | Result |
+|---|---|
+| `rls_full_matrix.sql` (every table: signed-out visitor, owner, another account; double booking, moving a confirmed viewing, moving into the past) | **51/51**. The repo file used the city `'Tirane'`, which the location check (14 Nov) rejects, so it could no longer pass on any database; fixed to `'Tiranë'` |
+| `rls_profile_avatar.sql` | **9/9**; the file now uses `public.project_url()` instead of production's address |
+| `client_agent_lifecycle.sql` (agent creates, edits and publishes; client sees it, favourites it, messages, requests a viewing; agent confirms and deletes; every refusal along the way) | **17/17**; a 4th fake account (buyer2@local.test) was added to staging for it |
+| Nothing left behind | staging counts unchanged after the runs (12 listings, 5 favourites, 0 conversations, 0 viewings) |
+
+**Checks after all three phases:** unit 680/680, tsc clean, lint 0 errors (34 warnings, unchanged), expo-doctor 20/20, website e2e 92/92 (before the Expo bump; the website does not use Expo).
+
+**Blocked on the owner (cannot be done by Claude):**
+- P1-01 Confirm email needs SMTP.
+- P1-07 a moderator needs one production insert ("approve prod").
+- Applying `20261130230000` and `20261201000000` to production needs "approve prod" plus the backup location.
+- Apple sign-in, the domain (app links), Supabase Pro, the AI key, Paysera, Google Maps billing, the device test, `.env.local.backup` with the Clerk secret.
+
 ## ═══ PASS 43 — 2026-11-30: PHASE 1, FULL READ-ONLY AUDIT ═══
 
 Branch `phase-1-audit`. **Nothing was changed** in either Supabase project or in app code. Production was only read: advisors, catalog, aggregate counts, cron history, and the public auth settings endpoint. The two reproductions ran on **staging** with a fake account. Baseline: the 13–14 Nov audit (`docs/audit/AUDIT_REPORT.md`, 31 findings, 20 fixed) and Pass 42.
