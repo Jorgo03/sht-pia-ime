@@ -1,5 +1,26 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 42 — 2026-11-30: PHASE 0, SAFETY SETUP (10-phase launch plan) ═══
+
+Branch `phase-0-safety-setup`. Tracking: `PROGRESS.md`, owner steps: `MANUAL_STEPS.md`. All production access in this pass was **read-only** (`list_projects`, `list_migrations`, `list_edge_functions`, one catalog `SELECT`). Nothing was written to either Supabase project.
+
+**Project state (list_projects, 2026-11-30):** production `xzzzhlwmzotibrxdqmcm` ACTIVE_HEALTHY, Postgres 17.6.1.155, eu-central-1. Staging `ronznvwqnamlygqghybu` **INACTIVE (paused)**, Postgres 17.6.1.166, eu-west-1. Staging work (migrations, edge functions, seed) is blocked until the owner restores it (MANUAL_STEPS M0.2).
+
+**Drift: production vs `supabase/migrations/` (75 files) and `supabase/functions/` (12 folders)**
+
+| ID | Finding | Evidence | Class |
+|---|---|---|---|
+| P0-D1 | `20260702000000_recreate_tables_missing_from_history` is in the repo but not in production's migration history. Expected: the 7 tables were made by hand in the dashboard; the file's header says to run `supabase migration repair --status applied 20260702000000` before the first `db push`. On staging (fresh) it must run, not be marked applied. | prod `list_migrations` has no `20260702000000`; file header lines 1–30 | CONFIRMED, documented drift |
+| P0-D2 | `ai_take_quota` has different versions: repo `20261117200000`, production `20261117202820`. A `supabase db push` to production would see the repo file as un-applied and try to run it again; the remote version would also show as missing locally. Fix later (needs "approve prod" only if repaired on prod): either rename the repo file to `20261117202820_ai_take_quota.sql` or run `migration repair`. | prod `list_migrations`; `ls supabase/migrations` | CONFIRMED |
+| P0-D3 | Edge functions `checkout-start` and `paysera-callback` exist in the repo but are not deployed to production. Intentional per `docs/ACCOUNT_AND_RELEASE_HANDOFF.md` (payments wait for a Paysera account and the pending SQL). | prod `list_edge_functions` (10 functions) | CONFIRMED, intentional |
+| P0-D4 | Retired `ai-generate-listing` is still deployed (version 6, `verify_jwt` on). Repo keeps it as a `410 Gone` stub, so behaviour matches. | prod `list_edge_functions` | NO ACTION REQUIRED |
+| P0-D5 | Every production public table (33), public function (55), RLS policy (public + storage), trigger, storage bucket (3) and cron job (3) is named somewhere in the repo migrations: **no dashboard-only object found at name level**. Column/constraint/grant-level drift is **not yet checked**: it needs the schema dump from M0.3 diffed against a staging database built from the migrations. | catalog `SELECT` over information_schema/pg_policies/pg_proc/storage.buckets/cron.job, each name grepped in `supabase/migrations/*.sql` | PARTIAL, rest pending |
+| P0-D6 | `supabase/config.toml` seeds `./seed.sql`, which does not exist; the only seed is `seed_local.sql`, which writes `auth.users` rows with a shared weak password and is marked local-only. A separate staging seed (fake data, no published shared password) is still to write once staging is up. | `config.toml` line 71; `seed_local.sql` header | CONFIRMED |
+
+**Changes (code):** `scripts/with-env-file.cjs` loads one env file for one run (Expo's loader never overrides variables already in the process, so it beats `.env.local`/`.env` without touching them); `npm run expo:staging` / `expo:staging:tunnel`; `scripts/check-supabase-env.cjs` names the staging project instead of warning "listings never load"; `.env.staging.example` committed, `.env.staging` and `backups/` ignored. Checked: loader passes quoted values through and returns the child's exit code; a missing file exits 1 with instructions; the checker prints the staging notice.
+
+**Not done (blocked on owner):** production backup (M0.3), staging restore (M0.2) and therefore migrations/functions/seed on staging and an app run against staging; leaked-password protection needs Pro (M0.1). Git: committed locally, **not pushed**, because the new plan forbids pushing to master without approval while the Stop hook demands it (M0.4).
+
 ## ═══ PASS 41 — 2026-11-28: WEBSITE (website/) GAPS, FOUND AND FIXED ═══
 
 Live crawl of every route at 1440 and 390 (`scripts/qa/crawl-site.mjs`: page/console errors, failed requests, raw i18n keys, sideways scroll, unnamed controls, broken images, h1, links), live walks of search → listing → home → agents at 1440/768/390, and three read-only code reviews of `website/src`. About 50 findings, all FIXED (commits fedd71a..5afcd8f) except where noted:
