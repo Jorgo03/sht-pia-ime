@@ -9,15 +9,22 @@ import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { supabase } from '@/lib/supabase';
-import { createReporter, type Platform as ReportPlatform } from '@/src/lib/errorReport';
+import { createReporter, reportsFromHost, type Platform as ReportPlatform } from '@/src/lib/errorReport';
 
 const platform: ReportPlatform = Platform.OS === 'ios' ? 'ios' : Platform.OS === 'android' ? 'android' : 'web';
+
+// On the web a production build can run anywhere (a local export, a Vercel
+// preview); only the real site reports (AUDIT.md Pass 43, P1-04). The phone
+// apps always report.
+const hostAllowed =
+  platform !== 'web' ||
+  (typeof window !== 'undefined' && reportsFromHost(window.location?.hostname, process.env.EXPO_PUBLIC_SITE_URL));
 
 export const reportError = createReporter({
   client: supabase,
   platform,
   appVersion: Constants.expoConfig?.version ?? null,
-  enabled: !__DEV__ && process.env.EXPO_PUBLIC_ERROR_REPORTING !== 'false',
+  enabled: !__DEV__ && process.env.EXPO_PUBLIC_ERROR_REPORTING !== 'false' && hostAllowed,
 });
 
 type GlobalHandler = (error: unknown, isFatal?: boolean) => void;

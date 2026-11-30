@@ -29,6 +29,30 @@ export const MAX_MESSAGE = 500
 export const MAX_STACK = 4000
 export const MAX_REPORTS_PER_SESSION = 10
 
+const PRIVATE_HOST = /^(localhost|0\.0\.0\.0|\[?::1\]?|127(\.\d{1,3}){3}|10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})$|\.(localhost|local|test)$/
+// <project>-<9-character hash>-<team>.vercel.app and <project>-git-<branch>-<team>.vercel.app
+const VERCEL_PREVIEW = /(-git-|-[a-z0-9]{9}-)[a-z0-9-]*\.vercel\.app$/
+
+/**
+ * May a web page on this host send crash reports? Only the real site: never a
+ * local or private address, never a Vercel preview, and, when the site address
+ * is configured (EXPO_PUBLIC_SITE_URL / VITE_SITE_URL), only that host or its
+ * www. (AUDIT.md Pass 43, P1-04: local exports and previews were filling the
+ * production crash log.)
+ */
+export function reportsFromHost(hostname, siteUrl) {
+  const host = String(hostname ?? '').toLowerCase().trim()
+  if (!host || PRIVATE_HOST.test(host) || VERCEL_PREVIEW.test(host)) return false
+  let site = ''
+  try {
+    if (siteUrl) site = new URL(siteUrl).hostname.toLowerCase()
+  } catch {
+    site = ''
+  }
+  if (!site) return true
+  return host === site || host === `www.${site}` || `www.${host}` === site
+}
+
 /** Replace anything that could identify a person or unlock an account. */
 export function redact(text) {
   let out = String(text ?? '')

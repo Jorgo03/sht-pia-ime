@@ -15,6 +15,7 @@ export interface ErrorReportRow {
 export const MAX_MESSAGE: number;
 export const MAX_STACK: number;
 export const MAX_REPORTS_PER_SESSION: number;
+export function reportsFromHost(hostname: string | null | undefined, siteUrl?: string | null): boolean;
 export function redact(text: unknown): string;
 export function cleanRoute(route: unknown): string | null;
 export function fingerprint(kind: string, message: string, stack?: string | null): string;

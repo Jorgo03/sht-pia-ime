@@ -2,13 +2,18 @@
 // in errorReport.js, bound to this app's Supabase client. Off in development
 // (import.meta.env.DEV) and when VITE_ERROR_REPORTING=false.
 import { supabase } from './supabase'
-import { createReporter } from './errorReport'
+import { createReporter, reportsFromHost } from './errorReport'
 
 export const reportError = createReporter({
   client: supabase,
   platform: 'web',
   appVersion: import.meta.env.VITE_APP_VERSION ?? null,
-  enabled: !import.meta.env.DEV && import.meta.env.VITE_ERROR_REPORTING !== 'false',
+  // Never from a local build or a Vercel preview (AUDIT.md Pass 43, P1-04).
+  enabled:
+    !import.meta.env.DEV &&
+    import.meta.env.VITE_ERROR_REPORTING !== 'false' &&
+    typeof window !== 'undefined' &&
+    reportsFromHost(window.location.hostname, ''),
 })
 
 /** Uncaught errors and unhandled promise rejections, page-wide. */
