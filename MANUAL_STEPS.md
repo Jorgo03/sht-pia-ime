@@ -28,7 +28,16 @@ How, once on Pro:
 
 Tell Claude: "M0.1 done" or "M0.1 staying on Free for now".
 
-### M0.2 Restore the paused staging project: WAITING
+### M0.2 Restore the paused staging project: DONE 2026-11-30
+
+The owner said "Yes, restore it"; Claude started the restore through the Supabase
+connector. `.env.staging` now exists (git-ignored) with the staging URL, its
+public anon key, and `STAGING_TEST_PASSWORD` for the three fake logins
+(`demo@local.test`, `agent@local.test` = agents, `buyer@local.test` = client).
+Run the app against staging with `npm run expo:staging`. The original
+instructions are kept below.
+
+#### (original)
 
 Staging = `ronznvwqnamlygqghybu` (named `@jorgo03/real-estate-app-ed500f91`,
 region eu-west-1). Checked 2026-11-30: status **INACTIVE** (paused). Nothing in
@@ -139,6 +148,14 @@ key into the EAS dashboard yourself). Say "M0.5 repoint development" or
 "M0.5 leave it".
 
 ---
+
+### M0.6 Staging secrets (optional, only to test AI / push / email on staging): WAITING
+
+Staging has no Edge Function secrets, so the AI functions answer `ai_unavailable`,
+push and email stay off, and payments are off. That is the safe default. To test
+them on staging, add the secrets in Dashboard → `ronznvwqnamlygqghybu` → Edge
+Functions → Secrets (for example a separate, low-limit `ANTHROPIC_API_KEY`).
+Claude never enters keys.
 
 ## Still open from earlier sessions (not Phase 0)
 

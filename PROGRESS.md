@@ -9,7 +9,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 
 | Phase | Name | Branch | Status | Started | Finished | Commits |
 |---|---|---|---|---|---|---|
-| 0 | Safety setup | `phase-0-safety-setup` | IN PROGRESS: blocked on owner (M0.2, M0.3) | 2026-11-30 | | f339299, b931eff (local, not pushed) |
+| 0 | Safety setup | `phase-0-safety-setup` | IN PROGRESS: only the production backup (M0.3) is left | 2026-11-30 | | f339299, b931eff, c432823, 77af92b + this pass (local, not pushed) |
 | 1 | Full read-only audit | | not started | | | |
 | 2 | Critical security fixes | | not started | | | |
 | 3 | Crash fixes | | not started | | | |
@@ -28,13 +28,12 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | 0.2 | Owner steps listed: leaked-password protection, restore staging, prod backup | DONE (listed); owner action WAITING | `MANUAL_STEPS.md` M0.1–M0.3 |
 | 0.3 | `backups/` git-ignored | DONE 2026-11-30 | `.gitignore`; `git check-ignore backups/x` matches |
 | 0.4 | Production backup exists in `backups/YYYY-MM-DD/` | WAITING on owner (M0.3) | |
-| 0.5 | Staging restored | WAITING on owner (M0.2) | `list_projects` 2026-11-30: staging `INACTIVE` |
-| 0.6 | All repo migrations applied to staging (failures logged as findings) | BLOCKED by 0.5 | |
-| 0.7 | All edge functions deployed to staging | BLOCKED by 0.5 | |
-| 0.8 | Safe fake data seeded on staging | BLOCKED by 0.5 | |
-| 0.9 | Production schema vs repo migrations: drift listed | DONE (object-name level) 2026-11-30; column-level diff after the backup | `AUDIT.md` Pass 42 |
-| 0.10 | App switchable to staging: `.env.staging` (ignored) + `.env.staging.example` + `npm run expo:staging` | DONE 2026-11-30 (code); run against staging BLOCKED by 0.5 | `scripts/with-env-file.cjs` |
-
+| 0.5 | Staging restored | DONE 2026-11-30 (restored through the Supabase connector at the owner's request) | `get_project`: ACTIVE after COMING_UP |
+| 0.6 | All repo migrations applied to staging (failures logged as findings) | DONE 2026-11-30: 76/76 applied, 0 failed, recorded under their repo versions; plus the new 20261130230000 (P0-D7..D9) = 77 | `supabase_migrations.schema_migrations` count 77 |
+| 0.7 | All edge functions deployed to staging | DONE 2026-11-30: 12/12, each answered a smoke call as designed | AUDIT.md Pass 42 table |
+| 0.8 | Safe fake data seeded on staging | DONE 2026-11-30: 3 fake logins (`@local.test`), 12 listings, favourites, activity; 61 cities (73 location rows). Password in `.env.staging` only | SQL counts in AUDIT.md |
+| 0.9 | Production schema vs repo migrations: drift listed | DONE 2026-11-30, catalog level: columns, constraints, indexes, policies, function bodies, grants, triggers, buckets, cron, realtime compared staging vs production | `AUDIT.md` Pass 42 |
+| 0.10 | App switchable to staging: `.env.staging` (ignored) + `.env.staging.example` + `npm run expo:staging` | DONE 2026-11-30: API checked (anon read, RLS, sign-in, user reads); website run against staging shows the 12 fake listings; phone-app env check names staging; on-device run not done (no device) | `scripts/with-env-file.cjs` |
 | 0.11 | Git rule: Stop hook changed to commit-only (owner decision M0.4) | DONE 2026-11-30 | `.claude/hooks/require-pushed.sh` |
 
 Done when: backup exists, staging mirrors the production schema, the app runs
