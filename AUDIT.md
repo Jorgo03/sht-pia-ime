@@ -1,5 +1,17 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 46 — 2026-12-01: THE NEW WEBSITE CHECKED PAGE BY PAGE (owner: "that was the old one") ═══
+
+The owner pointed out that the crash check in Pass 44 ran on `localhost:5191`, the **old** Expo web build (`app/*.web.tsx`, parked since W10). The live site is the **new** website in `website/`: Vercel project `real-estate-app` (the only project in the team), production deployment from master bea0c98, address `real-estate-app-hazel-seven.vercel.app`. The same check was redone on the new website.
+
+| Check | Result |
+|---|---|
+| Production build of `website/` against staging (`scripts/build-website.mjs`), served like Vercel (`scripts/website/serve.cjs`) | builds |
+| Every route in `website/src/App.jsx` (38, plus the legal pages and an unknown address), signed out, at 390 px and 1440 px, in Chromium: page errors and console errors | **0 of 80 page loads with an error**. Private pages show the sign-in screen; the unknown address returns 404 "Page not found" |
+| Signed in as the fake staging agent (demo@local.test): the 20 private pages (account, favourites, messages, viewings, saved searches, notifications, matches, my listings, new/edit listing, analytics, import, dashboard, leads, performance, blocked users, moderation, wanted, compare, home) | **0 of 20 with an error**; each shows its own heading |
+
+From here on, web checks mean `website/` (`npm run test:e2e:website`, `.claude/launch.json` → `website` / `website-staging`), not the Expo web build.
+
 ## ═══ PASS 45 — 2026-11-30: PRODUCTION APPLY (owner wrote "approve prod") ═══
 
 Applied to production `xzzzhlwmzotibrxdqmcm` in one transaction, both already tested on staging. Each was recorded under its repo version, so history and repo match: 77 migrations, the same as staging.
