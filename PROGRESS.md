@@ -15,7 +15,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | 3 | Crash fixes | `phase-3-crashes` | DONE (P1-04, P1-05); P1-03 = owner decision | 2026-12-01 | 2026-12-01 | 194bcd5, e3daa66 |
 | 4 | Finish auth | | BLOCKED on owner: SMTP (Confirm email), Apple Developer account, LinkedIn test | | | |
 | 5 | Workflows end to end | `phase-5-workflows` | DONE on staging: RLS matrix 51/51, avatar 9/9, lifecycle 17/17; on-device run still open | 2026-12-01 | 2026-12-01 | this commit |
-| 6 | Website/app parity + i18n | `fix-remove-greek-turkish` | DONE: Greek/Turkish removed; website/ ↔ app parity checked feature by feature, no gaps (AUDIT Pass 48); waiting for "approve phase 6" | 2026-11-30 | | ebd23ae |
+| 6 | Website/app parity + i18n | `fix-remove-greek-turkish` | DONE: Greek/Turkish removed; website/ ↔ app parity checked feature by feature, no gaps (AUDIT Pass 48); approved by the owner 2026-12-01 | 2026-11-30 | | ebd23ae |
 | 7 | Launch prerequisites | | not started | | | |
 | 8 | Store submission prep | | not started | | | |
 | 9 | After launch | | not started | | | |
