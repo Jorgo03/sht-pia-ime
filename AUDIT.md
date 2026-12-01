@@ -1,5 +1,21 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 48 — 2026-12-01: PHASE 6, WEBSITE ↔ APP PARITY AND LANGUAGES ═══
+
+Owner wrote "approve phase 1". Read-only review on branch `phase-6-parity`; the result is in `docs/APP_WEBSITE_PARITY_REPORT.md` (new top section). That report's 16 Nov table described the Expo web build, which is no longer the website.
+
+- **Screens:** every app screen has a website page.
+- **Features:** the website and the app match. Checked by tracing the database call or function behind each feature, in both codebases and the shared `src/` code they import. No feature exists in one and not the other, apart from the by-design differences: push notifications (phone only) and Sign in with Apple (phone only, provider off).
+- **Missing in both, not a parity gap:**
+  - moving a booked viewing to another time (the database allows it since `20261113194202`; no screen offers it);
+  - AI search by description (`ai-parse-search` is deployed, no screen calls it).
+
+  Both are product decisions for later.
+- **Languages:** 8 in both. No untranslated interface text in `website/src` or in the app: the only literals are the OpenStreetMap credit, brand and place names, and two format examples.
+- **Earlier in this phase:** Greek and Turkish removed (P1-02, Pass 43).
+
+**Phase 6 verdict:** parity holds; no code change needed.
+
 ## ═══ PASS 47 — 2026-12-01: OLD WEB BUILD FORWARDS TO THE NEW WEBSITE; ITS SUITE RE-RUN ═══
 
 - **Change (owner: "change that web, that was the old one"):** the Expo web build (old website) now sends every visitor to the same page on the new website (`lib/old-web-redirect.js`, inlined by `app/+html.tsx`; e73ca2d). /explore → /search, /profile → /account, other paths unchanged; the phone sign-in relay (/auth/...) stays. Checked in Chromium on a real export: /, /explore, /property/…, /profile, /favorites land on `real-estate-app-hazel-seven.vercel.app`; /auth/callback stays. First version failed silently because production minification renamed the function whose source it embedded; now fixed browser code, tested against the pure function (`tests/oldWebRedirect.test.mjs`, 7/7). Its own e2e suite switches it off (`EXPO_PUBLIC_OLD_WEB_REDIRECT=false`).

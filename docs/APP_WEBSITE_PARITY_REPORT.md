@@ -2,6 +2,19 @@
 
 2026-11-16, branch `web-parity`. The mobile app is the source of truth.
 
+## 2026-12-01 update: the website is now separate code (`website/`)
+
+**The table below (16 Nov) is out of date.** It describes the website when it was the Expo app's own web build. Since DECISIONS.md W10/W11 (24 Nov) the live site is a separate Vite + React project in `website/`, on the same Supabase backend, the same shared locale files (`src/i18n/locales`) and the same shared logic in `src/features` and `src/lib`. The Expo web build is the old website: it now forwards visitors to the new one (AUDIT.md Pass 47). Phase 6 (AUDIT.md Pass 48) re-checked parity against `website/`:
+
+| Check | Result |
+|---|---|
+| Screens | Every app screen has a website page (37 app routes, 36 website routes plus sign-in pages and city pages). |
+| Features, traced by the database call or function each one uses | Same in both: favourites, saved searches and their alerts, wanted homes (post, agent offers, matches), viewings, messages with realtime, chat attachments, report, block, listing publisher card, public profile, listing translation, Era assistant, per-listing assistant, price history, currency, map, compare, notifications and their settings, performance report and baselines, leads, listing statistics, moderation, delete account, change password, password reset, email code, Google and LinkedIn sign-in, avatar and photo upload, import, crash reports, city and zone pickers, recently viewed, share, WhatsApp, download my data. |
+| Missing in both (not a parity gap) | Moving a booked viewing to another time (the database allows it, no screen offers it); AI search by description (`ai-parse-search` is deployed, no screen calls it). |
+| Different by design | Push notifications (phone only; browsers have none); Sign in with Apple (phone only, and the provider is off until the Apple Developer account exists). |
+| Untranslated text | None. The only literal strings are the OpenStreetMap credit (must stay as is), brand and place names, and two format examples (`SH-1A2B3C4D`, an example email address). |
+| Languages | 8 in both (sq, en, de, it, es, pl, ru, fr); the database, the translator and `tests/languagesMatchDatabase.test.mjs` agree. |
+
 ## Architecture (Phase 0)
 
 One codebase. The website is the Expo app's web export (`expo export -p web`),
