@@ -13,7 +13,7 @@ const root = path.resolve(process.argv[2] || 'dist-website');
 const port = Number(process.argv[3] || 4175);
 const config = JSON.parse(fs.readFileSync(path.join(__dirname, '../../vercel.json'), 'utf8'));
 const rewrites = (config.rewrites || []).filter((r) => !r.has).map((r) => ({
-  re: new RegExp(`^${r.source.replace(/:[a-zA-Z]+/g, '[^/]+')}$`),
+  re: new RegExp(`^${r.source.replace(/:([a-zA-Z]+)/g, '(?<$1>[^/]+)')}$`),
   to: r.destination,
 }));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -37,6 +37,18 @@ http.createServer((req, res) => {
   let status = 200;
   if (!found) {
     const hit = rewrites.find((r) => r.re.test(url.pathname));
+    // A function (api/meta.js): run it like Vercel would, with the address's
+    // :params filled in and the visitor's own query kept.
+    if (hit && hit.to.startsWith('/api/')) {
+      const params = url.pathname.match(hit.re).groups || {};
+      const target = new URL(hit.to.replace(/:([a-zA-Z]+)/g, (_, k) => encodeURIComponent(params[k] ?? '')), 'http://localhost');
+      for (const [k, v] of url.searchParams) if (!target.searchParams.has(k)) target.searchParams.set(k, v);
+      const fn = path.join(__dirname, '../..', `${target.pathname}.js`);
+      req.url = target.pathname + target.search;
+      return import(require('url').pathToFileURL(fn).href)
+        .then((m) => m.default(req, res))
+        .catch((e) => { res.writeHead(500); res.end(String(e)); });
+    }
     if (hit) found = resolve(hit.to);
   }
   if (!found) { found = file('404.html'); status = 404; }

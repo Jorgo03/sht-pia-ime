@@ -22,7 +22,7 @@
     },
     {
       "source": "/property/:id",
-      "destination": "/"
+      "destination": "/api/meta?kind=property&id=:id"
     },
     {
       "source": "/login",
@@ -74,11 +74,11 @@
     },
     {
       "source": "/agent/:id",
-      "destination": "/"
+      "destination": "/api/meta?kind=agent&id=:id"
     },
     {
       "source": "/user/:id",
-      "destination": "/"
+      "destination": "/api/meta?kind=user&id=:id"
     },
     {
       "source": "/notifications",

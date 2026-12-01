@@ -14,6 +14,7 @@ and the spec is a new phase, parity first; agency/admin roles wait for the rest 
 | Auth redirect URLs | Exact list written; production dashboard change is the owner's | OWNER, MANUAL_STEPS M10.2 |
 | SEO | Listing heads only at build time; no profile heads, JSON-LD, hreflang or slugs. Lightest fix proposed in PARITY.md, not built | DECISION |
 | Not checked | Firefox and Safari (WebKit) browsers, 375/414/1280px, Lighthouse scores, sign-in on production | OPEN |
+| SEO step 1+2 (owner approved) | `api/meta.js`: per-request heads, hreflang, RealEstateListing / RealEstateAgent JSON-LD for `/property`, `/agent`, `/user`; build no longer writes per-listing files. Unit tests 695/695, website e2e 276/276 at six widths, checked live against staging data | DONE, not deployed |
 
 ## ═══ PASS 49 — 2026-12-01: PHASE 7, LAUNCH PREREQUISITES (what Claude can check and fix) ═══
 

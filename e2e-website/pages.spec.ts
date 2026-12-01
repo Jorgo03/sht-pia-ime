@@ -6,7 +6,7 @@ import { AGENT_LISTING, CONVERSATIONS, MISSING_ID } from '../e2e/support/fixture
 // heading, never scrolls sideways, and has no serious accessibility issue.
 
 const PUBLIC = ['/', '/search', '/search?deal=rent', '/agents', '/city/tirane', '/city/fier', '/wanted', '/guide', '/pricing', '/compare',
-  '/login', '/signup', '/forgot-password', `/property/${AGENT_LISTING.id}`, `/property/${MISSING_ID}`, '/property/not-a-uuid', '/no-such-page'];
+  '/login', '/signup', '/forgot-password', `/property/${AGENT_LISTING.id}`, `/property/${MISSING_ID}`, '/no-such-page'];
 
 const SIGNED_IN = ['/account', '/favorites', '/messages', `/messages/${CONVERSATIONS[0].id}`, '/viewings', '/saved-searches',
   '/notifications', '/my-listings', '/listing/new', `/listing/${AGENT_LISTING.id}/edit`, `/listing/${AGENT_LISTING.id}/analytics`,
@@ -39,6 +39,13 @@ test.describe('an address that does not exist', () => {
     const res = await page.goto('/no-such-page');
     expect(res?.status()).toBe(404);
     await checkPage(page, '/no-such-page');
+  });  // A listing address that cannot be a listing: api/meta.js answers 404 with
+  // "noindex", and the page still shows its own not-found screen.
+  test('a malformed listing address is a 404 that still renders', async ({ page }) => {
+    const res = await page.goto('/property/not-a-uuid');
+    expect(res?.status()).toBe(404);
+    expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
+    await checkPage(page, '/property/not-a-uuid');
   });
 });
 

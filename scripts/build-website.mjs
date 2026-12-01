@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRIVATE_PAGES, PUBLIC_PAGES, applyHead, isUuid, listingHead, robotsTxt, siteUrl, sitemapXml } from './website/seo.mjs';
+import { PRIVATE_PAGES, PUBLIC_PAGES, applyHead, isUuid, robotsTxt, siteUrl, sitemapXml } from './website/seo.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, process.argv[2] || 'dist');
@@ -109,7 +109,7 @@ const write = (rel, html) => {
 for (const p of PUBLIC_PAGES) {
   write(p.file, applyHead(shell, { title: p.title(locale), description: p.description?.(locale) ?? description, // index.html is also the fallback for every address without its own file
   // (vercel.json rewrites), so it names no canonical address of its own.
-  url: site && p.path !== '/' ? `${site}${p.path}` : null, image: site ? `${site}/og-image.png` : null }));
+  url: site && p.path !== '/' ? `${site}${p.path}` : null, image: site ? `${site}/og-image.png` : null, hreflang: true }));
 }
 for (const p of PRIVATE_PAGES) write(`${p}.html`, applyHead(shell, { title: locale.seo.siteTitle, description, noindex: true }));
 write('404.html', applyHead(shell, { title: locale.seo.siteTitle, description, noindex: true }));
@@ -139,10 +139,11 @@ if (site) {
   } catch (e) {
     console.warn(`build-website: listing pages skipped (${e.message})`);
   }
-  for (const row of listings) write(`property/${row.id}.html`, applyHead(shell, listingHead(row, { site, fallbackDescription: description })));
+  // No file per listing: /property/:id goes to api/meta.js, which writes the
+  // head on request, so a listing posted after this deploy is not generic.
   fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemapXml(site, listings));
 } else {
   console.warn('build-website: no site address (SITE_URL / VERCEL_PROJECT_PRODUCTION_URL); listing pages and sitemap skipped');
 }
 fs.writeFileSync(path.join(out, 'robots.txt'), robotsTxt(site));
-console.log(`build-website: wrote ${path.relative(root, out)} (site + ${PAGES.map((p) => p.slug).join(', ')}, ${PUBLIC_PAGES.length} public and ${PRIVATE_PAGES.length} private heads, ${listings.length} listing pages, 404, robots${site ? ', sitemap' : ''})`);
+console.log(`build-website: wrote ${path.relative(root, out)} (site + ${PAGES.map((p) => p.slug).join(', ')}, ${PUBLIC_PAGES.length} public and ${PRIVATE_PAGES.length} private heads, ${listings.length} listings in the sitemap, 404, robots${site ? ', sitemap' : ''})`);

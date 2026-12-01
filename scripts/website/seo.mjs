@@ -1,8 +1,9 @@
-// Pure helpers for scripts/build-website.mjs: the HTML that search engines
-// and link previews read before the site's JavaScript runs. No I/O, so
-// tests/websiteSeo.test.mjs can check them.
+// Pure helpers for scripts/build-website.mjs and api/meta.js: the HTML that
+// search engines and link previews read before the site's JavaScript runs.
+// No I/O, so tests/websiteSeo.test.mjs can check them.
 
 import { CITY_SLUGS, HIGHLIGHT_CITIES } from '../../src/features/properties/lib/discovery.js';
+import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '../../i18n/languages.js';
 
 export const SITE_NAME = 'Shtëpia.ime';
 
@@ -57,14 +58,92 @@ export const ROBOTS_DISALLOW = [
   '/performance', '/blocked-users', '/moderation', '/assistant', '/matches', '/api/', '/auth/',
 ];
 
-/** Head values for one listing: "<title> - <city> | Shtëpia.ime", its text and first photo. */
-export function listingHead(row, { site, fallbackDescription }) {
-  const title = clean(row.title_i18n?.sq || row.title);
+/** Open Graph locale per language. */
+export const OG_LOCALES = { sq: 'sq_AL', en: 'en_GB', de: 'de_DE', it: 'it_IT', es: 'es_ES', pl: 'pl_PL', ru: 'ru_RU', fr: 'fr_FR' };
+
+/** A page's address in one language: Albanian is the plain address, the others add ?lang= (website/src/i18n.js reads it). */
+export const langUrl = (url, lang) => (!isLanguage(lang) || lang === DEFAULT_LANGUAGE ? url : `${url}?lang=${lang}`);
+
+/** The hreflang set for a page: one link per language plus x-default (the Albanian page). */
+export const alternates = (url) => [
+  ...LANGUAGES.map((lang) => ({ hreflang: lang, href: langUrl(url, lang) })),
+  { hreflang: 'x-default', href: url },
+];
+
+const httpsImages = (urls) => (Array.isArray(urls) ? urls.filter((u) => typeof u === 'string' && u.startsWith('https://')) : []);
+const pick = (i18n, lang, plain) => clean(i18n?.[lang] || i18n?.[DEFAULT_LANGUAGE] || plain);
+
+/** Head values for one listing: "<title> - <city> | Shtëpia.ime", its text and first photo, in `lang` when translated. */
+export function listingHead(row, { site, fallbackDescription, lang = DEFAULT_LANGUAGE }) {
+  const title = pick(row.title_i18n, lang, row.title);
   const city = clean(row.city);
   const full = `${title ? (city ? `${title} - ${city}` : title) : SITE_NAME} | ${SITE_NAME}`;
-  const description = clean(row.description_i18n?.sq || row.description).slice(0, 160) || fallbackDescription;
-  const image = Array.isArray(row.image_urls) ? row.image_urls.find((u) => typeof u === 'string' && u.startsWith('https://')) : null;
-  return { title: full, description, url: `${site}/property/${row.id}`, image: image || null, type: 'article' };
+  const description = pick(row.description_i18n, lang, row.description).slice(0, 160) || fallbackDescription;
+  const image = httpsImages(row.image_urls)[0] ?? null;
+  return { title: full, description, url: `${site}/property/${row.id}`, image, type: 'article' };
+}
+
+/** schema.org RealEstateListing for a listing page (search engines' rich results). */
+export function listingJsonLd(row, head, lang = DEFAULT_LANGUAGE) {
+  const price = Number(row.price);
+  const images = httpsImages(row.image_urls).slice(0, 5);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateListing',
+    name: head.title.replace(` | ${SITE_NAME}`, ''),
+    description: head.description,
+    url: langUrl(head.url, lang),
+    inLanguage: lang,
+    ...(images.length ? { image: images } : {}),
+    ...(row.created_at ? { datePosted: String(row.created_at).slice(0, 10) } : {}),
+    ...(row.city
+      ? { contentLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: clean(row.city), addressCountry: 'AL' } } }
+      : {}),
+    ...(Number.isFinite(price) && price > 0
+      ? { offers: { '@type': 'Offer', price, priceCurrency: row.currency || 'EUR', availability: 'https://schema.org/InStock' } }
+      : {}),
+  };
+}
+
+/**
+ * Head values for a public profile (a public_profile() row). `strings` are the
+ * page language's publicProfile.agent and publicProfile.published texts.
+ */
+export function profileHead(row, { site, path, strings, fallbackDescription }) {
+  const name = clean(row.full_name) || SITE_NAME;
+  const agency = row.kind === 'agent' ? clean(row.agency_name) : '';
+  const count = Number(row.listing_count) || 0;
+  const parts = [
+    row.kind === 'agent' ? strings.agent : '',
+    agency,
+    count > 0 ? String(strings.published).replace('{{n}}', String(count)) : '',
+  ].filter(Boolean);
+  // The photo only for agents: public_profile() shows a client's photo only
+  // to people they talk to, so a link preview must not either.
+  const image = row.kind === 'agent' && typeof row.avatar_url === 'string' && row.avatar_url.startsWith('https://') ? row.avatar_url : null;
+  return {
+    title: `${agency ? `${name} - ${agency}` : name} | ${SITE_NAME}`,
+    description: parts.join(' · ') || fallbackDescription,
+    url: `${site}${path}`,
+    image,
+    type: 'profile',
+  };
+}
+
+/** schema.org RealEstateAgent for an agent's page; clients get none (they are people, not businesses). */
+export function profileJsonLd(row, head, lang = DEFAULT_LANGUAGE) {
+  if (row.kind !== 'agent') return null;
+  const agency = clean(row.agency_name);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: clean(row.full_name) || SITE_NAME,
+    url: langUrl(head.url, lang),
+    ...(head.image ? { image: head.image } : {}),
+    ...(clean(row.phone) ? { telephone: clean(row.phone) } : {}),
+    ...(agency ? { parentOrganization: { '@type': 'Organization', name: agency } } : {}),
+    areaServed: { '@type': 'Country', name: 'Albania' },
+  };
 }
 
 /**
@@ -74,20 +153,34 @@ export function listingHead(row, { site, fallbackDescription }) {
  * or "$'" in a listing's text stays literal.
  */
 export function applyHead(html, head) {
+  const lang = isLanguage(head.lang) ? head.lang : DEFAULT_LANGUAGE;
+  // The page's own address in the language served: canonical and og:url
+  // name that variant, as hreflang requires.
+  const self = head.url ? langUrl(head.url, lang) : null;
   let out = html
     .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeText(head.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/?>/, () => `<meta name="description" content="${escapeAttr(head.description)}" />`)
-    .replace(/\s*<meta property="og:image" content="[^"]*"\s*\/?>/, '');
+    // Anything an earlier applyHead wrote: api/meta.js starts from a built page.
+    .replace(/\s*<meta property="og:(?:image|type|title|description|url|locale)" content="[^"]*"\s*\/?>/g, '')
+    .replace(/\s*<meta name="(?:robots|twitter:card)" content="[^"]*"\s*\/?>/g, '')
+    .replace(/\s*<link rel="(?:canonical|alternate)"[^>]*>/g, '')
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  if (lang !== DEFAULT_LANGUAGE) out = out.replace(/<html lang="[^"]*"/, () => `<html lang="${lang}"`);
   const tags = [
     head.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '',
-    head.url && !head.noindex ? `<link rel="canonical" href="${escapeAttr(head.url)}" />` : '',
+    self && !head.noindex ? `<link rel="canonical" href="${escapeAttr(self)}" />` : '',
+    ...(head.url && !head.noindex && head.hreflang
+      ? alternates(head.url).map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeAttr(a.href)}" />`)
+      : []),
     `<meta property="og:type" content="${head.type || 'website'}" />`,
     `<meta property="og:title" content="${escapeAttr(head.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(head.description)}" />`,
-    head.url ? `<meta property="og:url" content="${escapeAttr(head.url)}" />` : '',
+    self ? `<meta property="og:url" content="${escapeAttr(self)}" />` : '',
     head.image ? `<meta property="og:image" content="${escapeAttr(head.image)}" />` : '',
-    '<meta property="og:locale" content="sq_AL" />',
+    `<meta property="og:locale" content="${OG_LOCALES[lang]}" />`,
     `<meta name="twitter:card" content="${head.image ? 'summary_large_image' : 'summary'}" />`,
+    // "<" escaped so text from a listing can never close the script tag.
+    head.jsonLd ? `<script type="application/ld+json">${JSON.stringify(head.jsonLd).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n    ');
   return out.replace('</head>', () => `    ${tags}\n  </head>`);
 }

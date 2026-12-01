@@ -101,6 +101,15 @@ Proposed lightest fix, in this order (each its own small step, staging first):
 
 Full server rendering (Next.js or similar) is not proposed: it would mean a third copy of the pages.
 
+**Step 1 and 2 built 2026-12-01** (owner: "Yes, build it"): `api/meta.js` + rewrites in `vercel.json`;
+the per-listing files at build time are gone. Every listing, agent and client page now gets its own
+title, description, photo (agents and listings only), canonical, 9 `hreflang` links and, for listings
+and agents, schema.org data, in the language of `?lang=`. A missing or malformed listing answers 404
+with noindex. Public pages built at deploy time also carry `hreflang`. Checked against the **staging**
+database through the local server (real listing in English, real agent, missing listing); unit tests
+in `tests/apiMeta.test.mjs`. Not yet deployed: production needs the owner's OK. Still open: step 3
+(slug URLs), Lighthouse scores, and a live link-preview check (WhatsApp/Facebook) after deploy.
+
 ## Runs
 
 | Date | What | Result |
