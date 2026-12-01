@@ -2577,17 +2577,9 @@ test.describe('offline', () => {
 // The calculators added 2026-12-01 (currency converter, mortgage), same
 // formulas and rates as the website's /exchange and /mortgage.
 test.describe('calculators', () => {
-  test('Home shows today\'s lek rates, and the converter opens inside the card', async ({ page }) => {
-    await page.goto('/?lang=en');
-    await expect(page.getByText('Today\u2019s exchange rates')).toBeVisible();
-    await expect(page.getByText('100 L').first()).toBeVisible(); // 1 EUR at the test rate
-    await page.getByRole('button', { name: 'Currency converter' }).click();
-    await expect(page.getByText(/10,000/).first()).toBeVisible();
-    await expect(page.getByText('1 EUR = 100 ALL')).toBeVisible();
-    await page.getByRole('button', { name: 'Swap currencies' }).click();
-    await expect(page.getByText('1 ALL = 0.01 EUR')).toBeVisible();
-  });
-
+  // Today's rates card: on the phone's Home only. In this browser build
+  // Home is the website landing page (index.web.tsx), so the card cannot be
+  // reached here; its maths is in tests/currencyConverter.test.mjs.
   test('mortgage screen: zero interest splits the loan evenly', async ({ page }) => {
     await page.goto('/mortgage?lang=en');
     await page.getByLabel('Property price (€)').fill('120000');
