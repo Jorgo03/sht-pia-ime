@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { convertAmount, ratesAsOf, ratesMap } from '../lib/currency.js';
+
+const rates = ratesMap([
+  { currency: 'ALL', per_eur: 98.5 },
+  { currency: 'USD', per_eur: 1.08 },
+  { currency: 'GBP', per_eur: 0.85 },
+]);
+
+test('the converter goes through EUR between any two currencies', () => {
+  assert.equal(convertAmount(100, 'EUR', 'ALL', rates), 9850);
+  assert.ok(Math.abs(convertAmount(9850, 'ALL', 'USD', rates) - 108) < 1e-9);
+  assert.ok(Math.abs(convertAmount(convertAmount(250, 'GBP', 'ALL', rates), 'ALL', 'GBP', rates) - 250) < 1e-9, 'swapping back gives the amount back');
+});
+
+test('no rate, no number: the converter shows a message instead of a wrong amount', () => {
+  assert.equal(convertAmount(100, 'EUR', 'USD', {}), null);
+  assert.equal(convertAmount('', 'EUR', 'ALL', rates), 0);
+});
+
+test('ratesAsOf names the newest update and its source', () => {
+  assert.deepEqual(
+    ratesAsOf([
+      { currency: 'ALL', updated_at: '2026-12-01T06:15:00Z', source: 'ECB' },
+      { currency: 'USD', updated_at: '2026-11-30T06:15:00Z', source: 'old' },
+    ]),
+    { at: '2026-12-01T06:15:00Z', source: 'ECB' },
+  );
+  assert.equal(ratesAsOf([]), null);
+  assert.equal(ratesAsOf([{ updated_at: 'not a date' }]), null);
+});

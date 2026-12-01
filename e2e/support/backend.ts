@@ -309,6 +309,14 @@ export async function mockBackend(page: Page, { signedIn = false, writes = [] as
           return json(route, 200, rows);
         }
         if (table === 'saved_searches' && signedIn) return json(route, 200, SAVED_SEARCHES);
+        // Fixed daily rates (units per 1 EUR), so the currency converter has numbers to check.
+        if (table === 'exchange_rates') {
+          return json(route, 200, [
+            { currency: 'ALL', per_eur: 100, source: 'test', updated_at: '2026-12-01T06:15:00+00:00' },
+            { currency: 'USD', per_eur: 1.25, source: 'test', updated_at: '2026-12-01T06:15:00+00:00' },
+            { currency: 'GBP', per_eur: 0.8, source: 'test', updated_at: '2026-12-01T06:15:00+00:00' },
+          ]);
+        }
         return json(route, 200, []);
       }
       // Signed out: there is no session, and every sign-in attempt fails.

@@ -1623,5 +1623,25 @@
     "title": "Property in {{beach}}",
     "lead": "Homes and apartments for sale and rent in {{beach}}, {{city}}.",
     "empty": "No listings in {{beach}} yet."
+  },
+  "exchange": {
+    "title": "Currency converter",
+    "lead": "Convert lek, euros, dollars and pounds at today’s rate.",
+    "amount": "Amount",
+    "fromLabel": "From",
+    "toLabel": "To",
+    "swap": "Swap currencies",
+    "result": "Result",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Rate of {{date}} · source: {{source}}",
+    "note": "A daily reference rate, not a bank’s rate. Banks and exchange offices set their own buying and selling rates.",
+    "failed": "The exchange rates could not be loaded.",
+    "invalid": "Enter an amount.",
+    "names": {
+      "ALL": "Albanian lek",
+      "EUR": "Euro",
+      "USD": "US dollar",
+      "GBP": "British pound"
+    }
   }
 }

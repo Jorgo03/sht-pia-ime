@@ -1663,5 +1663,25 @@
     "title": "Nieruchomości: {{beach}}",
     "lead": "Domy i mieszkania na sprzedaż i wynajem: {{beach}}, {{city}}.",
     "empty": "Brak ogłoszeń: {{beach}}."
+  },
+  "exchange": {
+    "title": "Przelicznik walut",
+    "lead": "Przeliczaj leki, euro, dolary i funty po dzisiejszym kursie.",
+    "amount": "Kwota",
+    "fromLabel": "Z",
+    "toLabel": "Na",
+    "swap": "Zamień waluty",
+    "result": "Wynik",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Kurs z {{date}} · źródło: {{source}}",
+    "note": "Dzienny kurs orientacyjny, nie kurs banku. Banki i kantory stosują własne kursy kupna i sprzedaży.",
+    "failed": "Nie udało się wczytać kursów walut.",
+    "invalid": "Wpisz kwotę.",
+    "names": {
+      "ALL": "Lek albański",
+      "EUR": "Euro",
+      "USD": "Dolar amerykański",
+      "GBP": "Funt brytyjski"
+    }
   }
 }

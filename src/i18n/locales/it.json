@@ -1643,5 +1643,25 @@
     "title": "Immobili a {{beach}}",
     "lead": "Case e appartamenti in vendita e in affitto a {{beach}}, {{city}}.",
     "empty": "Ancora nessun annuncio a {{beach}}."
+  },
+  "exchange": {
+    "title": "Convertitore di valuta",
+    "lead": "Converti lek, euro, dollari e sterline al cambio del giorno.",
+    "amount": "Importo",
+    "fromLabel": "Da",
+    "toLabel": "A",
+    "swap": "Inverti le valute",
+    "result": "Risultato",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Cambio del {{date}} · fonte: {{source}}",
+    "note": "Un cambio di riferimento giornaliero, non quello di una banca. Banche e cambiavalute applicano i propri tassi di acquisto e vendita.",
+    "failed": "Impossibile caricare i tassi di cambio.",
+    "invalid": "Inserisci un importo.",
+    "names": {
+      "ALL": "Lek albanese",
+      "EUR": "Euro",
+      "USD": "Dollaro USA",
+      "GBP": "Sterlina britannica"
+    }
   }
 }

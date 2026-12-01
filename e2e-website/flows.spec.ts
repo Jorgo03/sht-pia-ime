@@ -104,7 +104,7 @@ test.describe('F05 mortgage calculator', () => {
     // 0% over 10 years with 20% down: the loan split into 120 equal payments.
     await calc.getByLabel('Yearly interest (%)').fill('0');
     await calc.getByLabel('Term (years)').fill('10');
-    const monthly = Math.round((sale.price * 0.8) / 120);
+    const monthly = Math.round((Number(sale.price) * 0.8) / 120);
     await expect.poll(async () => Number((await calc.locator('.mortgage-monthly strong').innerText()).replace(/\D/g, ''))).toBe(monthly);
     await calc.getByLabel('Term (years)').fill('');
     await expect(calc.getByText('Fill in the fields with valid values.')).toBeVisible();
@@ -130,6 +130,21 @@ test.describe('F06 beach pages', () => {
     await page.goto('/beach/golem?lang=sq');
     await expect(page.getByText('Ende nuk ka prona në Golem.')).toBeVisible();
     await expect(page.getByRole('link', { name: /kërkesë|Posto|Shto/i }).first()).toBeVisible();
+  });
+});
+
+test.describe('F07 currency converter', () => {
+  test('F07-H1 100 EUR is 10 000 lek at the daily rate; swap and empty amount behave', async ({ page }) => {
+    await page.goto('/exchange?lang=en');
+    const result = page.locator('.mortgage-monthly strong');
+    await expect(result).toContainText('10,000');
+    await expect(page.getByText('1 EUR = 100 ALL')).toBeVisible();
+    await page.getByRole('button', { name: 'Swap currencies' }).click();
+    await page.getByLabel('Amount').fill('500');
+    await expect(result).toContainText('5.00');
+    await page.getByLabel('Amount').fill('');
+    await expect(page.getByText('Enter an amount.')).toBeVisible();
+    await expect(page.getByText(/source: test/)).toBeVisible();
   });
 });
 

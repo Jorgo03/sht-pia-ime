@@ -43,6 +43,7 @@ export const PUBLIC_PAGES = [
     description: (sq) => lookup(sq, 'web.city.lead').replace('{{city}}', city),
   })),
   { path: '/mortgage', file: 'mortgage.html', title: (sq) => `${lookup(sq, 'mortgage.title')} | ${SITE_NAME}`, description: (sq) => lookup(sq, 'mortgage.lead') },
+  { path: '/exchange', file: 'exchange.html', title: (sq) => `${lookup(sq, 'exchange.title')} | ${SITE_NAME}`, description: (sq) => lookup(sq, 'exchange.lead') },
   { path: '/beaches', file: 'beaches.html', title: (sq) => `${lookup(sq, 'beach.indexTitle')} | ${SITE_NAME}`, description: (sq) => lookup(sq, 'beach.indexLead') },
   // Each beach's own page: the sea is what people search for.
   ...BEACHES.map((b) => ({

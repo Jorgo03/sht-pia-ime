@@ -99,6 +99,10 @@ button, select, input { font: inherit; color: inherit; }
 .mortgage-facts dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 .mortgage-empty { margin: 0; color: var(--muted); }
 .mortgage-note { margin: 0; color: var(--muted); font-size: 13px; }
+/* Currency converter (/exchange): amount, from, swap, to. */
+.exchange-fields { display: grid; grid-template-columns: 1fr 1fr auto 1fr; align-items: end; gap: var(--s3); }
+.exchange-swap { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+@media (max-width: 640px) { .exchange-fields { grid-template-columns: 1fr auto 1fr; } .exchange-fields > :first-child { grid-column: 1 / -1; } }
 /* Beach index (/beaches). */
 .beach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s3); margin: var(--s5) 0 0; padding: 0; list-style: none; }
 .beach-list a { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper); color: var(--ink); text-decoration: none; }

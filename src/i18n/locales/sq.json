@@ -1623,5 +1623,25 @@
     "title": "Prona në {{beach}}",
     "lead": "Shtëpi dhe apartamente në shitje dhe me qira në {{beach}}, {{city}}.",
     "empty": "Ende nuk ka prona në {{beach}}."
+  },
+  "exchange": {
+    "title": "Këmbimi valutor",
+    "lead": "Konverto lekë, euro, dollarë dhe paund me kursin e ditës.",
+    "amount": "Shuma",
+    "fromLabel": "Nga",
+    "toLabel": "Në",
+    "swap": "Ndërro monedhat",
+    "result": "Rezultati",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Kursi i {{date}} · burimi: {{source}}",
+    "note": "Kurs orientues ditor, jo kursi i bankës. Bankat dhe këmbimoret kanë kursin e tyre të blerjes dhe të shitjes.",
+    "failed": "Kursi i këmbimit nuk u ngarkua.",
+    "invalid": "Shkruani një shumë.",
+    "names": {
+      "ALL": "Lek shqiptar",
+      "EUR": "Euro",
+      "USD": "Dollar amerikan",
+      "GBP": "Paund britanik"
+    }
   }
 }

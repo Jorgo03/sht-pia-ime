@@ -1623,5 +1623,25 @@
     "title": "Immobilien in {{beach}}",
     "lead": "Häuser und Wohnungen zum Kauf und zur Miete in {{beach}}, {{city}}.",
     "empty": "Noch keine Angebote in {{beach}}."
+  },
+  "exchange": {
+    "title": "Währungsrechner",
+    "lead": "Lek, Euro, Dollar und Pfund zum Tageskurs umrechnen.",
+    "amount": "Betrag",
+    "fromLabel": "Von",
+    "toLabel": "In",
+    "swap": "Währungen tauschen",
+    "result": "Ergebnis",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Kurs vom {{date}} · Quelle: {{source}}",
+    "note": "Ein täglicher Referenzkurs, nicht der Kurs einer Bank. Banken und Wechselstuben haben eigene An- und Verkaufskurse.",
+    "failed": "Die Wechselkurse konnten nicht geladen werden.",
+    "invalid": "Betrag eingeben.",
+    "names": {
+      "ALL": "Albanischer Lek",
+      "EUR": "Euro",
+      "USD": "US-Dollar",
+      "GBP": "Britisches Pfund"
+    }
   }
 }

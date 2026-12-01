@@ -25,6 +25,7 @@ export default function Footer() {
           <Link to="/compare">{t('compare.headlinePre')} {t('compare.headlineEm')}</Link>
           <Link to="/beaches">{t('beach.indexTitle')}</Link>
           <Link to="/mortgage">{t('mortgage.title')}</Link>
+          <Link to="/exchange">{t('exchange.title')}</Link>
           <Link to="/guide">{t('legal.buyingGuide')}</Link>
           <Link to="/assistant">{t('aiAssistant.title')}</Link>
           <Link to="/pricing">{t('pricing.title')}</Link>

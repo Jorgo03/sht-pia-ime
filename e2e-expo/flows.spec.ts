@@ -2573,3 +2573,24 @@ test.describe('offline', () => {
     expect(external).toEqual([]);
   });
 });
+
+// The calculators added 2026-12-01 (currency converter, mortgage), same
+// formulas and rates as the website's /exchange and /mortgage.
+test.describe('calculators', () => {
+  test('currency converter: 100 EUR is 10 000 lek at the test rate, and swaps', async ({ page }) => {
+    await page.goto('/exchange?lang=en');
+    await expect(page.getByText(/10,000/).first()).toBeVisible();
+    await expect(page.getByText('1 EUR = 100 ALL')).toBeVisible();
+    await page.getByRole('button', { name: 'Swap currencies' }).click();
+    await expect(page.getByText('1 ALL = 0.01 EUR')).toBeVisible();
+  });
+
+  test('mortgage screen: zero interest splits the loan evenly', async ({ page }) => {
+    await page.goto('/mortgage?lang=en');
+    await page.getByLabel('Property price (€)').fill('120000');
+    await page.getByLabel('Yearly interest (%)').fill('0');
+    await page.getByLabel('Term (years)').fill('10');
+    // 20% down: 96 000 over 120 months.
+    await expect(page.getByText(/€800|800\s?€/).first()).toBeVisible();
+  });
+});

@@ -1643,5 +1643,25 @@
     "title": "Biens à {{beach}}",
     "lead": "Maisons et appartements à vendre et à louer à {{beach}}, {{city}}.",
     "empty": "Pas encore d’annonces à {{beach}}."
+  },
+  "exchange": {
+    "title": "Convertisseur de devises",
+    "lead": "Convertissez leks, euros, dollars et livres au cours du jour.",
+    "amount": "Montant",
+    "fromLabel": "De",
+    "toLabel": "Vers",
+    "swap": "Inverser les devises",
+    "result": "Résultat",
+    "rate": "1 {{from}} = {{rate}} {{to}}",
+    "updated": "Cours du {{date}} · source : {{source}}",
+    "note": "Un cours de référence quotidien, pas celui d’une banque. Banques et bureaux de change fixent leurs propres cours d’achat et de vente.",
+    "failed": "Les taux de change n’ont pas pu être chargés.",
+    "invalid": "Saisissez un montant.",
+    "names": {
+      "ALL": "Lek albanais",
+      "EUR": "Euro",
+      "USD": "Dollar américain",
+      "GBP": "Livre sterling"
+    }
   }
 }
