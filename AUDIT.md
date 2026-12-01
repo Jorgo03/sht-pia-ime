@@ -1,5 +1,12 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 47 — 2026-12-01: OLD WEB BUILD FORWARDS TO THE NEW WEBSITE; ITS SUITE RE-RUN ═══
+
+- **Change (owner: "change that web, that was the old one"):** the Expo web build (old website) now sends every visitor to the same page on the new website (`lib/old-web-redirect.js`, inlined by `app/+html.tsx`; e73ca2d). /explore → /search, /profile → /account, other paths unchanged; the phone sign-in relay (/auth/...) stays. Checked in Chromium on a real export: /, /explore, /property/…, /profile, /favorites land on `real-estate-app-hazel-seven.vercel.app`; /auth/callback stays. First version failed silently because production minification renamed the function whose source it embedded; now fixed browser code, tested against the pure function (`tests/oldWebRedirect.test.mjs`, 7/7). Its own e2e suite switches it off (`EXPO_PUBLIC_OLD_WEB_REDIRECT=false`).
+- **Old build e2e (`test:e2e:expo`), full run:** 455 passed, 5 failed, 130 skipped.
+  - 4 × axe `image-alt` on the home page city tiles: expo-image 58.0.19 (Expo 58.1 bump, P1-05) draws the tile photo as an `<img>` without alt. On the web expo-image maps `accessibilityLabel` to alt, so the decorative photo now has `accessibilityLabel=""` (alt=""; the button already names the city). **FIXED**: `e2e-expo/a11y.spec.ts` 64/64.
+  - 1 × X64 (Russian/Albanian bold-text count, desktop): passed on re-run without a change; timing (counts depend on content still loading). **FLAKY**, not a bug.
+
 ## ═══ PASS 46 — 2026-12-01: THE NEW WEBSITE CHECKED PAGE BY PAGE (owner: "that was the old one") ═══
 
 The owner pointed out that the crash check in Pass 44 ran on `localhost:5191`, the **old** Expo web build (`app/*.web.tsx`, parked since W10). The live site is the **new** website in `website/`: Vercel project `real-estate-app` (the only project in the team), production deployment from master bea0c98, address `real-estate-app-hazel-seven.vercel.app`. The same check was redone on the new website.

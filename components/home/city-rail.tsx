@@ -44,7 +44,7 @@ function Tile({ tile, onPress }: { tile: CityTile; onPress: (city: string) => vo
         accessibilityRole="button"
         accessibilityLabel={`${tile.city}, ${homes}`}>
         {photo ? (
-          <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} accessible={false} alt="" />
+          <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" transition={250} accessible={false} accessibilityLabel="" />
         ) : (
           <LinearGradient colors={[colors.accent, colors.accentEnd]} style={[StyleSheet.absoluteFill, styles.noPhoto]}>
             <MaterialIcons name="location-city" size={44} color="rgba(255,255,255,0.55)" />
