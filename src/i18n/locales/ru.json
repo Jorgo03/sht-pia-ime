@@ -1438,7 +1438,11 @@
       "roomsMin": "{{n}}+",
       "priceUpTo": "До {{price}}",
       "submit": "Найти",
-      "all": "Все"
+      "all": "Все",
+      "popularCities": "Популярные города",
+      "otherCities": "Другие города",
+      "findCity": "Найти город…",
+      "noCity": "Нет города с таким названием"
     },
     "seeAll": "Смотреть все объекты",
     "cities": {

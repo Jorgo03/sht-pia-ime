@@ -85,6 +85,14 @@ button, select, input { font: inherit; color: inherit; }
 .sel-option.is-selected { color: var(--door-text); font-weight: 700; }
 .sel-option svg { flex: none; }
 .sel-option[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.sel-options { margin: 0; padding: 0; list-style: none; }
+/* With a search box the box stays put and only the options scroll. */
+.sel-list.has-search { display: flex; flex-direction: column; overflow: hidden; }
+.sel-list.has-search .sel-options { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.sel-search { flex: none; width: 100%; height: 42px; margin: 0 0 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--stone); color: var(--ink); font: 500 15px/1 var(--font-ui); }
+.sel-search:focus-visible { outline: 2px solid var(--door); outline-offset: 0; }
+.sel-heading { padding: 10px 12px 4px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.sel-empty { padding: 10px 12px; color: var(--muted); }
 @keyframes sel-in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .sel-list { animation: none; } .sel-chevron { transition: none; } }
 button { cursor: pointer; }

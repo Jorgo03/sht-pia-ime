@@ -1426,7 +1426,11 @@
       "roomsMin": "{{n}}+",
       "priceUpTo": "Hasta {{price}}",
       "submit": "Buscar",
-      "all": "Todos"
+      "all": "Todos",
+      "popularCities": "Ciudades principales",
+      "otherCities": "Otras ciudades",
+      "findCity": "Busca una ciudad…",
+      "noCity": "Ninguna ciudad con ese nombre"
     },
     "seeAll": "Ver todas las viviendas",
     "cities": {

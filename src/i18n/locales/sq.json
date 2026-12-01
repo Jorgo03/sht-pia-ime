@@ -1414,7 +1414,11 @@
       "roomsMin": "{{n}}+",
       "priceUpTo": "Deri në {{price}}",
       "submit": "Kërko",
-      "all": "Të gjitha"
+      "all": "Të gjitha",
+      "popularCities": "Qytetet kryesore",
+      "otherCities": "Qytete të tjera",
+      "findCity": "Kërko qytetin…",
+      "noCity": "Asnjë qytet me këtë emër"
     },
     "seeAll": "Shiko të gjitha shtëpitë",
     "cities": {

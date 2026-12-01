@@ -112,3 +112,23 @@ test.describe('matching', () => {
     expect(String(sent?.body.p_body)).toContain(`/property/${AGENT_LISTING.id}`);
   });
 });
+
+test.describe('home search: location', () => {
+  test('the main cities come first, and typing without accents finds a city', async ({ page }) => {
+    await page.goto('/?lang=sq');
+    await page.locator('.sp-field').first().locator('.sel-trigger').click();
+    const box = page.getByRole('combobox', { name: 'Kërko qytetin…' });
+    await expect(box).toBeFocused();
+    const options = page.getByRole('option');
+    await expect(options.nth(1)).toHaveText('Tiranë');
+    await expect(options.nth(2)).toHaveText('Durrës');
+    await expect(page.locator('.sel-heading').first()).toHaveText('Qytetet kryesore');
+    expect(await axeViolations(page)).toEqual([]);
+    await box.fill('korce');
+    await expect(options).toHaveCount(1);
+    await box.press('Enter');
+    await expect(page.locator('.sp-field').first().locator('.sel-value')).toHaveText('Korçë');
+    await page.getByRole('button', { name: 'Kërko', exact: true }).click();
+    await expect(page).toHaveURL(/\/search\?city=Kor%C3%A7%C3%AB/);
+  });
+});

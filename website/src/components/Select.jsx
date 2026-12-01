@@ -8,26 +8,37 @@ import { Check, ChevronDown } from 'lucide-react'
 // <select> becomes a <Select> with nothing else changed. Works with the
 // keyboard like a native select (arrows, Home/End, typing a letter, Enter,
 // Escape) and announces itself to screen readers as a listbox.
+// <optgroup label> draws a section heading. `searchable` adds a box at the top
+// of the list that filters the options as you type, ignoring accents (korce
+// finds Korçë); `searchLabel` and `noMatch` are its placeholder and empty text.
 
-function readOptions(children) {
+function readOptions(children, group = null) {
   const out = []
   Children.forEach(children, (child) => {
     if (!isValidElement(child)) return
     if (child.type === 'option') {
       const label = Children.toArray(child.props.children).join('')
-      out.push({ value: String(child.props.value ?? label), label, disabled: !!child.props.disabled, lang: child.props.lang })
+      out.push({ value: String(child.props.value ?? label), label, disabled: !!child.props.disabled, lang: child.props.lang, group })
     } else if (child.props?.children) {
-      out.push(...readOptions(child.props.children))
+      out.push(...readOptions(child.props.children, child.type === 'optgroup' ? child.props.label : group))
     }
   })
   return out
 }
 
+/** Lower case without accents, so a search needs no ë or ç. */
+export const fold = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
 const GAP = 6
 const MAX_HEIGHT = 320
 
-export default function Select({ value, onChange, children, className = '', id, disabled, 'aria-label': ariaLabel, 'aria-describedby': describedBy }) {
+export default function Select({ value, onChange, children, className = '', id, disabled, searchable = false, searchLabel, noMatch, 'aria-label': ariaLabel, 'aria-describedby': describedBy }) {
   const options = readOptions(children)
+  const [query, setQuery] = useState('')
+  const searchRef = useRef(null)
+  const q = fold(query.trim())
+  // The options shown, as their indexes in `options`.
+  const shown = options.map((o, i) => i).filter((i) => !q || fold(options[i].label).includes(q) || fold(options[i].value).includes(q))
   const current = String(value ?? '')
   const selectedIndex = Math.max(0, options.findIndex((o) => o.value === current))
   const selected = options[selectedIndex]
@@ -48,7 +59,8 @@ export default function Select({ value, onChange, children, className = '', id, 
     const below = window.innerHeight - r.bottom - GAP - 8
     const above = r.top - GAP - 8
     const up = below < Math.min(MAX_HEIGHT, 200) && above > below
-    const width = Math.min(Math.max(r.width, 200), window.innerWidth - 16)
+    // Wider with a search box, so it and long names fit on one line.
+    const width = Math.min(Math.max(r.width, searchable ? 280 : 200), window.innerWidth - 16)
     const left = Math.min(Math.max(8, r.left), window.innerWidth - width - 8)
     setPos({ left, width, maxHeight: Math.min(MAX_HEIGHT, up ? above : below), ...(up ? { bottom: window.innerHeight - r.top + GAP } : { top: r.bottom + GAP }) })
   }
@@ -78,7 +90,13 @@ export default function Select({ value, onChange, children, className = '', id, 
     if (open && pos) listRef.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' })
   }, [open, active, pos])
 
+  // The search box takes the typing as soon as the list is open.
+  useEffect(() => {
+    if (open && pos && searchable) searchRef.current?.focus()
+  }, [open, pos, searchable])
+
   const show = () => {
+    setQuery('')
     setActive(selectedIndex)
     setOpen(true)
   }
@@ -89,9 +107,19 @@ export default function Select({ value, onChange, children, className = '', id, 
     if (!o || o.disabled || o.value === current) return
     onChange?.({ target: { value: o.value }, currentTarget: { value: o.value } })
   }
+  // Moves through the options on screen only (a search hides the others).
   const step = (from, dir) => {
-    for (let i = from + dir; i >= 0 && i < options.length; i += dir) if (!options[i].disabled) return i
-    return from
+    const at = shown.indexOf(from)
+    for (let j = (at < 0 ? (dir > 0 ? -1 : shown.length) : at) + dir; j >= 0 && j < shown.length; j += dir) {
+      if (!options[shown[j]].disabled) return shown[j]
+    }
+    return at < 0 ? (shown.find((i) => !options[i].disabled) ?? from) : from
+  }
+  const onSearch = (text) => {
+    setQuery(text)
+    const f = fold(text.trim())
+    const first = options.findIndex((o) => !o.disabled && (!f || fold(o.label).includes(f) || fold(o.value).includes(f)))
+    if (first >= 0) setActive(first)
   }
 
   const onKeyDown = (e) => {
@@ -107,17 +135,25 @@ export default function Select({ value, onChange, children, className = '', id, 
       e.preventDefault()
       e.stopPropagation() // closes only the list, not a dialog around it
       setOpen(false)
+      triggerRef.current?.focus()
     } else if (k === 'Tab') setOpen(false)
     else if (k === 'ArrowDown' || k === 'ArrowUp') {
       e.preventDefault()
       setActive((a) => step(a, k === 'ArrowDown' ? 1 : -1))
     } else if (k === 'Home' || k === 'End' || k === 'PageUp' || k === 'PageDown') {
       e.preventDefault()
-      setActive(k === 'Home' ? step(-1, 1) : k === 'End' ? step(options.length, -1) : (a) => step(Math.max(-1, Math.min(options.length, a + (k === 'PageDown' ? 8 : -8))), k === 'PageDown' ? -1 : 1))
-    } else if (k === 'Enter' || k === ' ') {
+      const first = shown.find((i) => !options[i].disabled)
+      const last = [...shown].reverse().find((i) => !options[i].disabled)
+      setActive((a) => {
+        if (k === 'Home') return first ?? a
+        if (k === 'End') return last ?? a
+        const at = Math.max(0, shown.indexOf(a))
+        return shown[Math.max(0, Math.min(shown.length - 1, at + (k === 'PageDown' ? 8 : -8)))] ?? a
+      })
+    } else if (k === 'Enter' || (k === ' ' && !searchable)) {
       e.preventDefault()
-      choose(active)
-    } else if (k.length === 1 && /\S/.test(k)) {
+      if (shown.includes(active)) choose(active)
+    } else if (!searchable && k.length === 1 && /\S/.test(k)) {
       // Typing jumps to the first option that starts with what was typed.
       const now = Date.now()
       const text = (now - typed.current.at < 700 ? typed.current.text : '') + k.toLowerCase()
@@ -135,10 +171,14 @@ export default function Select({ value, onChange, children, className = '', id, 
         id={id}
         className={`sel-trigger ${className}`}
         disabled={disabled}
+        // The select-only combobox pattern (WAI-ARIA APG): a combobox may
+        // point at the highlighted option, a plain button may not. With a
+        // search box, that box is the combobox and this stays a button.
+        role={searchable ? undefined : 'combobox'}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
-        aria-activedescendant={open ? `${uid}-${active}` : undefined}
+        aria-activedescendant={open && !searchable ? `${uid}-${active}` : undefined}
         aria-label={ariaLabel ? `${ariaLabel}: ${selected?.label ?? ''}` : undefined}
         aria-describedby={describedBy}
         onClick={(e) => {
@@ -152,17 +192,40 @@ export default function Select({ value, onChange, children, className = '', id, 
         <ChevronDown className="sel-chevron" size={16} aria-hidden="true" />
       </button>
       {open && pos && createPortal(
-        <ul
+        <div
           ref={listRef}
-          id={listId}
-          role="listbox"
-          aria-label={ariaLabel}
-          className="sel-list"
+          className={`sel-list${searchable ? ' has-search' : ''}`}
           style={pos}
-          // Keeps focus on the trigger while choosing.
-          onMouseDown={(e) => e.preventDefault()}
+          // Keeps focus where it is while choosing (the trigger, or the search box).
+          onMouseDown={(e) => e.target !== searchRef.current && e.preventDefault()}
         >
-          {options.map((o, i) => (
+          {searchable && (
+            <input
+              ref={searchRef}
+              type="search"
+              className="sel-search"
+              value={query}
+              placeholder={searchLabel}
+              aria-label={searchLabel}
+              role="combobox"
+              aria-expanded="true"
+              aria-controls={listId}
+              aria-activedescendant={shown.includes(active) ? `${uid}-${active}` : undefined}
+              autoComplete="off"
+              spellCheck={false}
+              onChange={(e) => onSearch(e.target.value)}
+              onKeyDown={onKeyDown}
+            />
+          )}
+          <ul id={listId} role="listbox" aria-label={ariaLabel} className="sel-options">
+            {shown.length === 0 && <li className="sel-empty" role="presentation">{noMatch}</li>}
+            {shown.map((i, n) => {
+              const o = options[i]
+              // A heading where a section starts; not while searching, when
+              // the matches read as one list.
+              const heading = !q && o.group && options[shown[n - 1]]?.group !== o.group ? o.group : null
+              return [
+                heading && <li key={`h-${o.group}`} className="sel-heading" role="presentation">{heading}</li>,
             <li
               key={`${o.value}-${i}`}
               id={`${uid}-${i}`}
@@ -177,9 +240,11 @@ export default function Select({ value, onChange, children, className = '', id, 
             >
               <span>{o.label}</span>
               {i === selectedIndex && <Check size={16} aria-hidden="true" />}
-            </li>
-          ))}
-        </ul>,
+            </li>,
+              ]
+            })}
+          </ul>
+        </div>,
         // A modal dialog sits above everything else, so a list opened in one stays in it.
         triggerRef.current?.closest('dialog') ?? document.body,
       )}

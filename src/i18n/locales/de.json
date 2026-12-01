@@ -1414,7 +1414,11 @@
       "roomsMin": "{{n}}+",
       "priceUpTo": "Bis {{price}}",
       "submit": "Suchen",
-      "all": "Alle"
+      "all": "Alle",
+      "popularCities": "Beliebte Städte",
+      "otherCities": "Weitere Städte",
+      "findCity": "Stadt suchen…",
+      "noCity": "Keine Stadt mit diesem Namen"
     },
     "seeAll": "Alle Immobilien ansehen",
     "cities": {
