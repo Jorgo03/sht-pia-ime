@@ -164,6 +164,52 @@ them on staging, add the secrets in Dashboard → `ronznvwqnamlygqghybu` → Edg
 Functions → Secrets (for example a separate, low-limit `ANTHROPIC_API_KEY`).
 Claude never enters keys.
 
+## Phase 10: platform parity (opened 2026-12-01)
+
+### M10.1 Make shared links open the app: WAITING (needs the domain, the Apple account and the Play app)
+
+The code is already in place: `app.config.js` (`withAppLinks`) adds the iOS associated domains and the
+Android verified link filters, `scripts/write-app-links.cjs` writes the two files the website must
+serve, and `vercel.json` serves the iOS one with the right content type. Links that open the app:
+`/property/…`, `/agent/…`, `/user/…`. Everything else (sign-in, reset, invites later) opens the
+website, which continues in the browser.
+
+1. Own the real domain and add it in Vercel → Settings → Domains (see
+   `docs/ACCOUNT_AND_RELEASE_HANDOFF.md`, "Domain + DNS").
+2. Find two values (neither is a secret):
+   - Apple Team ID: developer.apple.com → Membership (10 letters/digits).
+   - Android signing fingerprint: Play Console → Test and release → App integrity → App signing key
+     certificate → SHA-256.
+3. Run, in PowerShell, from the project folder:
+   `$env:APPLE_TEAM_ID='XXXXXXXXXX'; $env:ANDROID_CERT_SHA256='AA:BB:…'; node scripts/write-app-links.cjs`
+   It writes `public/.well-known/apple-app-site-association` and `public/.well-known/assetlinks.json`.
+   Tell Claude, which commits them.
+4. In expo.dev → the project → Environment variables, add `APP_LINK_DOMAIN` = the bare domain (for
+   example `shtepia.al`, no https) to the **production** environment, then rebuild the store apps.
+5. Check: open `https://<domain>/.well-known/assetlinks.json` in a browser (it must show the JSON),
+   then on each phone tap a listing link in WhatsApp; it should open the app.
+
+Until then: links open the website, which works on every phone.
+
+### M10.2 Supabase sign-in redirect addresses: WAITING (dashboard only, production)
+
+Supabase only sends people back to addresses on its allow-list. Production: dashboard → Authentication
+→ URL Configuration → Redirect URLs. It should contain exactly these (add what is missing, remove
+nothing without telling Claude):
+
+| Address | Used by |
+|---|---|
+| `shtepia-ime://auth/callback` | Store and development builds of the app |
+| `https://<production domain>/**` | The website (Google/LinkedIn return to `/account`) and the Expo Go relay (`/auth/callback?rt=…`) |
+| `https://real-estate-app-hazel-seven.vercel.app/**` | The current Vercel address, until the domain replaces it |
+| `https://*-<your Vercel team slug>.vercel.app/**` | Vercel preview deployments |
+| `http://localhost:5173/**` | The website on your computer (`npm run website:dev`) |
+| `http://localhost:8081/**` | The Expo dev server in a browser |
+
+Site URL stays the production website address. Then sign in once with each method (email code,
+Google, LinkedIn) on the website and in the app, and tell Claude what happened; Claude cannot test
+sign-in on production with a real account.
+
 ## Still open from earlier sessions (not Phase 0)
 
 - Google Maps keys: blocked because the Google Cloud project has no billing

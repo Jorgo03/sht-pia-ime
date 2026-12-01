@@ -1,5 +1,20 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 50 — 2026-12-01: PHASE 10, PLATFORM PARITY (first step) ═══
+
+Owner pasted a parity spec. Decisions asked and answered: the website stays `website/` (W10 stands),
+and the spec is a new phase, parity first; agency/admin roles wait for the rest of the spec.
+
+| Item | Result | Status |
+|---|---|---|
+| `PARITY.md` | Every existing screen × iOS / Android / web mobile / web desktop, with evidence | DONE |
+| Website at 320/390/768/1024/1440/1920 | `npm run test:e2e:website`: 92 + 184 passed, 0 failed (Chromium only); four widths added to `playwright.website.config.ts` | DONE |
+| iOS / Android cells | Not run on a device by Claude: all "unverified"; owner checklist at the end of PARITY.md | OWNER |
+| Universal / App Links | Already built (`app.config.js` `withAppLinks`, `scripts/write-app-links.cjs`, `vercel.json`); needs domain, Team ID, signing fingerprint | OWNER, MANUAL_STEPS M10.1 |
+| Auth redirect URLs | Exact list written; production dashboard change is the owner's | OWNER, MANUAL_STEPS M10.2 |
+| SEO | Listing heads only at build time; no profile heads, JSON-LD, hreflang or slugs. Lightest fix proposed in PARITY.md, not built | DECISION |
+| Not checked | Firefox and Safari (WebKit) browsers, 375/414/1280px, Lighthouse scores, sign-in on production | OPEN |
+
 ## ═══ PASS 49 — 2026-12-01: PHASE 7, LAUNCH PREREQUISITES (what Claude can check and fix) ═══
 
 Owner wrote "approve phase 6". Branch `phase-7-launch`.

@@ -17,6 +17,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | 5 | Workflows end to end | `phase-5-workflows` | DONE on staging: RLS matrix 51/51, avatar 9/9, lifecycle 17/17; on-device run still open | 2026-12-01 | 2026-12-01 | this commit |
 | 6 | Website/app parity + i18n | `fix-remove-greek-turkish` | DONE: Greek/Turkish removed; website/ ↔ app parity checked feature by feature, no gaps (AUDIT Pass 48); approved by the owner 2026-12-01 | 2026-11-30 | | ebd23ae |
 | 7 | Launch prerequisites | `phase-7-launch` | DONE (Claude part): config, icons, permissions, deletion checked; privacy policy corrected; retention clean-up scheduled on staging and production (approved); store privacy-form drafts. Owner items listed in AUDIT Pass 49 | 2026-12-01 | 2026-12-01 | this commit |
+| 10 | Platform parity (owner spec 2026-12-01) | `phase-10-parity` | IN PROGRESS: PARITY.md, web widths tested, app links + redirect URLs written up (owner steps M10.1, M10.2), SEO fix proposed and waiting for a decision; phone cells need the owner's devices | 2026-12-01 | | this commit |
 | 8 | Store submission prep | | not started | | | |
 | 9 | After launch | | not started | | | |
 
