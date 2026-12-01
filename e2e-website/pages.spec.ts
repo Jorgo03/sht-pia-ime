@@ -118,7 +118,10 @@ test.describe('home search: location', () => {
     await page.goto('/?lang=sq');
     await page.locator('.sp-field').first().locator('.sel-trigger').click();
     const box = page.getByRole('combobox', { name: 'Kërko qytetin…' });
-    await expect(box).toBeFocused();
+    // Focused at once with a mouse; on a touch screen the list shows first
+    // (no phone keyboard over it) and a tap on the box searches.
+    if (await page.evaluate(() => matchMedia('(pointer: fine)').matches)) await expect(box).toBeFocused();
+    else await box.click();
     const options = page.getByRole('option');
     await expect(options.nth(1)).toHaveText('Tiranë');
     await expect(options.nth(2)).toHaveText('Durrës');

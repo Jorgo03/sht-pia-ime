@@ -90,9 +90,11 @@ export default function Select({ value, onChange, children, className = '', id, 
     if (open && pos) listRef.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' })
   }, [open, active, pos])
 
-  // The search box takes the typing as soon as the list is open.
+  // The search box takes the typing as soon as the list is open, with a mouse
+  // and keyboard. On a touch screen that would pop the phone's keyboard up
+  // over the list; there the list shows first and a tap on the box searches.
   useEffect(() => {
-    if (open && pos && searchable) searchRef.current?.focus()
+    if (open && pos && searchable && window.matchMedia?.('(pointer: fine)').matches) searchRef.current?.focus()
   }, [open, pos, searchable])
 
   const show = () => {

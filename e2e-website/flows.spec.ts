@@ -1,0 +1,103 @@
+import { expect, test } from '../e2e/support/test';
+import { LISTINGS, OWNER_LISTINGS } from '../e2e/support/fixtures';
+
+// The website's core flows, the ones DuaShpi (the market's largest portal)
+// also offers: search by city and deal, open a listing, contact the
+// publisher, save a favourite, publish. Case ids match replica/test-plan.md.
+// Same fake backend and failure rules as pages.spec.ts (no page or console
+// error, no 5xx).
+
+const titles = (page: import('@playwright/test').Page) => page.locator('main h3');
+
+test.describe('F01 search', () => {
+  test('F01-H1 home: choosing Durrës and searching shows only Durrës listings', async ({ page }) => {
+    await page.goto('/?lang=sq');
+    await page.locator('.sp-field').first().getByRole('button').click();
+    const box = page.getByRole('combobox', { name: 'Kërko qytetin…' });
+    await box.fill('durres');
+    await box.press('Enter');
+    await page.getByRole('button', { name: 'Kërko', exact: true }).click();
+    await expect(page).toHaveURL(/\/search\?city=Durr%C3%ABs/);
+    await expect(page.getByText('Apartament pranë plazhit').first()).toBeVisible();
+    await expect(page.getByText('Vilë me oborr në Sauk')).toHaveCount(0);
+  });
+
+  test('F01-H2 rent only: no sale listing in the results', async ({ page }) => {
+    await page.goto('/search?deal=rent&lang=sq');
+    await expect(page.getByText('Garsoniere me qera').first()).toBeVisible();
+    await expect(page.getByText('Vilë me oborr në Sauk')).toHaveCount(0);
+  });
+
+  test('F01-E1 a city with no listings says so instead of showing nothing', async ({ page }) => {
+    await page.goto('/search?city=Gjirokast%C3%ABr&lang=sq');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main a[href^="/property/"]')).toHaveCount(0);
+    await expect(page.locator('main').getByText(/0|nuk|asnjë/i).first()).toBeVisible();
+  });
+
+  test('F01-E2 back from a listing returns to the same filtered results', async ({ page }) => {
+    await page.goto('/search?city=Durr%C3%ABs&lang=sq');
+    await page.locator('main a[href^="/property/"]').first().click();
+    await expect(page).toHaveURL(/\/property\//);
+    await page.goBack();
+    await expect(page).toHaveURL(/city=Durr%C3%ABs/);
+    await expect(page.getByText('Apartament pranë plazhit').first()).toBeVisible();
+  });
+
+  test('F01-E3 keyboard only: the search form is reachable and submits with Enter', async ({ page }) => {
+    await page.goto('/?lang=sq');
+    const submit = page.getByRole('button', { name: 'Kërko', exact: true });
+    await submit.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/search/);
+  });
+});
+
+test.describe('F02 listing and contact', () => {
+  test('F02-H1 an owner listing with a local number gets a working WhatsApp link (+355)', async ({ page }) => {
+    const owner = OWNER_LISTINGS.find((l) => l.contact_phone === '0692000005')!;
+    await page.goto(`/property/${owner.id}?lang=sq`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const wa = page.locator('a[href*="wa.me"]').first();
+    await expect(wa).toHaveAttribute('href', /wa\.me\/355692000005/);
+  });
+
+  test('F02-E1 a foreign owner number keeps its own country code', async ({ page }) => {
+    const owner = OWNER_LISTINGS.find((l) => String(l.contact_phone).startsWith('+39'))!;
+    await page.goto(`/property/${owner.id}?lang=sq`);
+    await expect(page.locator('a[href*="wa.me"]').first()).toHaveAttribute('href', /wa\.me\/393330000007/);
+  });
+
+  test('F02-E2 a listing that does not exist shows a way back, not a blank page', async ({ page }) => {
+    await page.goto('/property/e2e00000-0000-4000-b000-00000000dead?lang=sq');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main a[href="/"], main a[href^="/search"]').first()).toBeVisible();
+  });
+});
+
+test.describe('F03 favourites', () => {
+  test('F03-N1 signed out: the heart sends you to sign in and back', async ({ page }) => {
+    await page.goto(`/property/${LISTINGS[1].id}?lang=sq`);
+    await page.getByRole('button', { name: /Ruaj|Shto te të preferuarat/i }).first().click();
+    await expect(page).toHaveURL(/\/login\?next=%2Fproperty%2F/);
+  });
+
+  test.describe('signed in', () => {
+    test.use({ signedIn: true });
+    test('F03-H1 the heart saves the listing (one write, button shows saved)', async ({ page, writes }) => {
+      await page.goto(`/property/${LISTINGS[1].id}?lang=sq`);
+      const heart = page.locator('button[aria-pressed]').first();
+      await expect(heart).toHaveAttribute('aria-pressed', 'false');
+      await heart.click();
+      await expect(heart).toHaveAttribute('aria-pressed', 'true');
+      expect(writes.filter((w) => w.table === 'favorites')).toHaveLength(1);
+    });
+  });
+});
+
+test.describe('F04 publish', () => {
+  test('F04-N1 signed out: publishing asks you to sign in first', async ({ page }) => {
+    await page.goto('/listing/new?lang=sq');
+    await expect(page).toHaveURL(/\/login/);
+  });
+});
