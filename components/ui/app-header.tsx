@@ -202,6 +202,27 @@ export function AppHeader({
 
   if (empty) return null;
 
+  // Tab screens (no back, no title): the wordmark sits dead-centre, with the
+  // language button moved to the left so both sides balance (owner request
+  // 2026-12-01). Phone app only: the website keeps its own site header.
+  const centerBrand = !title && !onBack && !avatar && !site && !onWebScreen && !floating;
+  // Labelled: the visible content is only a flag emoji, which a screen reader
+  // reads as "flag" rather than "Language".
+  const langButton = showControls && !compact ? (
+    <Pressable
+                ref={langBtnRef as never}
+                style={({ hovered, focused }: { hovered?: boolean; focused?: boolean }) => [styles.langBtn, hovered && styles.langBtnHover, focused && styles.focusRing]}
+                hitSlop={6}
+                onPress={openLang}
+                accessibilityRole="button"
+                accessibilityLabel={t('common.language')}
+                accessibilityState={{ expanded: langOpen }}
+                aria-haspopup="menu">
+                <Text style={styles.langCode}>{currentFlag}</Text>
+                <MaterialIcons name="expand-more" size={14} color={styles.langCode.color} />
+              </Pressable>
+  ) : null;
+
   return (
     // Reaches up behind the clock and battery, so the bar's colour runs to the
     // top of the screen instead of leaving the page's darker ground above it.
@@ -262,6 +283,8 @@ export function AppHeader({
             </Text>
             {subtitle}
           </View>
+        ) : centerBrand ? (
+          langButton
         ) : !onBack ? (
           /* `.header-brand`: serif 22/600 in orange, with `.ime` a lighter
              weight. These are static per-weight files, so the pair is
@@ -286,15 +309,26 @@ export function AppHeader({
           that got shoved into a corner. Screens with their own `title` are
           untouched; that block still sits next to the chevron. */}
       {/* Not on the website: the site header above already shows the logo. */}
-      {!title && onBack && !onWebScreen && (
+      {!title && (onBack || centerBrand) && !onWebScreen && (
         <View
-          style={[styles.brandCentered, !floating && { top: insets.top }, !brandFits && styles.brandHidden]}
+          style={[
+            styles.brandCentered,
+            !floating && { top: insets.top },
+            // Centred tab bar: never hidden; on a very narrow phone the
+            // wordmark shrinks to fit between the two sides instead.
+            centerBrand ? { paddingHorizontal: HEADER_GUTTER + side + BRAND_CLEARANCE } : !brandFits && styles.brandHidden,
+          ]}
           pointerEvents="none"
-          accessibilityElementsHidden={!brandFits}
-          importantForAccessibility={brandFits ? 'auto' : 'no-hide-descendants'}>
-          <View style={styles.brandRow} onLayout={track('brand')}>
+          accessibilityElementsHidden={!centerBrand && !brandFits}
+          importantForAccessibility={centerBrand || brandFits ? 'auto' : 'no-hide-descendants'}>
+          <View style={[styles.brandRow, centerBrand && styles.brandRowShrink]} onLayout={track('brand')}>
             <BrandMark color={colors.accent} />
-            <Text style={styles.brand} numberOfLines={1}>
+            <Text
+              style={[styles.brand, centerBrand && styles.brandShrink]}
+              numberOfLines={1}
+              adjustsFontSizeToFit={centerBrand}
+              minimumFontScale={0.7}
+              >
               Shtëpia<Text style={styles.brandIme}>.ime</Text>
             </Text>
           </View>
@@ -304,22 +338,7 @@ export function AppHeader({
       <View style={styles.actions} onLayout={track('act')}>
         {showControls && (
           <>
-            {/* Labelled: the visible content is only a flag emoji, which a
-                screen reader reads as "flag" rather than "Language". */}
-            {!compact && (
-            <Pressable
-                ref={langBtnRef as never}
-                style={({ hovered, focused }: { hovered?: boolean; focused?: boolean }) => [styles.langBtn, hovered && styles.langBtnHover, focused && styles.focusRing]}
-                hitSlop={6}
-                onPress={openLang}
-                accessibilityRole="button"
-                accessibilityLabel={t('common.language')}
-                accessibilityState={{ expanded: langOpen }}
-                aria-haspopup="menu">
-                <Text style={styles.langCode}>{currentFlag}</Text>
-                <MaterialIcons name="expand-more" size={14} color={styles.langCode.color} />
-              </Pressable>
-            )}
+            {!centerBrand && langButton}
 
             <NotificationBell style={styles.iconBtn} iconColor={styles.langCode.color} />
             {!compact && <ThemeToggleButton style={styles.iconBtn} iconColor={styles.langCode.color} />}
@@ -342,7 +361,10 @@ export function AppHeader({
             styles.langBackdrop,
             langAnchor && IS_WEB
               ? { paddingTop: langAnchor.top, paddingRight: langAnchor.right, paddingHorizontal: 0, backgroundColor: 'transparent' }
-              : { paddingTop: menuTop, paddingRight: menuRight },
+              : centerBrand
+                // The button sits on the left here, so the menu hangs from the left.
+                ? { paddingTop: menuTop, paddingLeft: HEADER_GUTTER, alignItems: 'flex-start' }
+                : { paddingTop: menuTop, paddingRight: menuRight },
           ]}
           onPress={() => setLangOpen(false)}>
           <Pressable style={styles.langCard} onPress={(e) => e.stopPropagation()}>
@@ -538,6 +560,8 @@ const createStyles = (
       alignItems: 'center',
       gap: 6,
     },
+    brandRowShrink: { maxWidth: '100%' },
+    brandShrink: { flexShrink: 1 },
     brand: {
       fontFamily: Fonts?.serifSemiBold,
       fontSize: 22,

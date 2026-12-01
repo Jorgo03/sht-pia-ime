@@ -11,7 +11,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AgentRail } from '@/components/home/agent-rail';
-import { DiscoverLinks } from '@/components/home/discover-links';
 import { CityRail } from '@/components/home/city-rail';
 import { useTabBarClearance } from '@/components/liquid-tab-bar';
 import { NotificationInvite } from '@/components/notifications/notification-invite';
@@ -132,13 +131,7 @@ export default function HomeScreen() {
 
   // Brand lines, not a greeting: the same for every visitor at every hour, so
   // the pre-rendered web page and the browser always agree.
-  const searchHeader = (
-    <>
-      <SearchHeader
-        onSearchPress={() => router.push('/(tabs)/explore' as Href)}
-      />
-    </>
-  );
+  const searchHeader = <SearchHeader />;
 
   return (
     <GradientBackground>
@@ -220,10 +213,6 @@ export default function HomeScreen() {
                   />
                 </View>
               )}
-
-              <View style={styles.section}>
-                <DiscoverLinks />
-              </View>
 
               {matched.length > 0 && (
                 <View style={styles.section}>

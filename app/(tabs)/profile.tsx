@@ -824,6 +824,27 @@ export default function ProfileScreen() {
                 <Text style={styles.menuRowText}>{t('viewings.kicker')}</Text>
                 <MaterialIcons name="chevron-right" size={18} color={colors.textSecondary} />
               </TouchableOpacity>
+              {/* Moved here from the two cards on Home (owner request 2026-12-01). */}
+              <View style={styles.menuDivider} />
+              <TouchableOpacity
+                accessibilityRole="button"
+                style={styles.menuRow}
+                onPress={() => router.push('/wanted' as Href)}
+                activeOpacity={0.7}>
+                <MaterialIcons name="person-search" size={20} color={colors.textPrimary} />
+                <Text style={styles.menuRowText}>{t('wanted.homeTitle')}</Text>
+                <MaterialIcons name="chevron-right" size={18} color={colors.textSecondary} />
+              </TouchableOpacity>
+              <View style={styles.menuDivider} />
+              <TouchableOpacity
+                accessibilityRole="button"
+                style={styles.menuRow}
+                onPress={() => router.push('/guide' as Href)}
+                activeOpacity={0.7}>
+                <MaterialIcons name="flight-land" size={20} color={colors.textPrimary} />
+                <Text style={styles.menuRowText}>{t('legal.buyingGuide')}</Text>
+                <MaterialIcons name="chevron-right" size={18} color={colors.textSecondary} />
+              </TouchableOpacity>
               <View style={styles.menuDivider} />
               <TouchableOpacity
                 accessibilityRole="button"

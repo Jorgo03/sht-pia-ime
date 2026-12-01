@@ -1,5 +1,5 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { useRouter, type Href } from 'expo-router';
+import { usePathname, useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
@@ -15,15 +15,23 @@ export function NotificationBell({ style, iconColor }: { style?: StyleProp<ViewS
   const { colors } = useTheme();
   const { t } = useTranslation();
   const router = useRouter();
+  const pathname = usePathname();
   if (!user) return null;
+
+  // Already on the list: a second tap stays put instead of stacking another
+  // copy of the screen on top (owner report 2026-12-01).
+  const here = pathname === '/notifications';
 
   const label = unread > 0 ? `${t('notifications.title')}, ${unread}` : t('notifications.title');
   return (
     <Pressable
       style={style}
       hitSlop={6}
-      onPress={() => router.push('/notifications' as Href)}
+      onPress={() => {
+        if (!here) router.push('/notifications' as Href);
+      }}
       accessibilityRole="button"
+      accessibilityState={{ selected: here }}
       accessibilityLabel={label}>
       <MaterialIcons name="notifications-none" size={20} color={iconColor} />
       {unread > 0 && (
