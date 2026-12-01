@@ -859,16 +859,6 @@ export default function ProfileScreen() {
               <TouchableOpacity
                 accessibilityRole="button"
                 style={styles.menuRow}
-                onPress={() => router.push('/exchange' as Href)}
-                activeOpacity={0.7}>
-                <MaterialIcons name="currency-exchange" size={20} color={colors.textPrimary} />
-                <Text style={styles.menuRowText}>{t('exchange.title')}</Text>
-                <MaterialIcons name="chevron-right" size={18} color={colors.textSecondary} />
-              </TouchableOpacity>
-              <View style={styles.menuDivider} />
-              <TouchableOpacity
-                accessibilityRole="button"
-                style={styles.menuRow}
                 onPress={() => router.push('/my-listings' as Href)}
                 activeOpacity={0.7}>
                 <MaterialIcons name="home-work" size={20} color={colors.textPrimary} />

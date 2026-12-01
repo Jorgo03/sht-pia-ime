@@ -1642,6 +1642,7 @@
       "EUR": "Euro",
       "USD": "US dollar",
       "GBP": "British pound"
-    }
+    },
+    "daily": "Today’s exchange rates"
   }
 }

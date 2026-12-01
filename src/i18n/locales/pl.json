@@ -1682,6 +1682,7 @@
       "EUR": "Euro",
       "USD": "Dolar amerykański",
       "GBP": "Funt brytyjski"
-    }
+    },
+    "daily": "Dzisiejsze kursy walut"
   }
 }

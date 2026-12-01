@@ -1642,6 +1642,7 @@
       "EUR": "Euro",
       "USD": "US-Dollar",
       "GBP": "Britisches Pfund"
-    }
+    },
+    "daily": "Wechselkurse heute"
   }
 }
