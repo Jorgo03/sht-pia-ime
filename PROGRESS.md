@@ -10,7 +10,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | Phase | Name | Branch | Status | Started | Finished | Commits |
 |---|---|---|---|---|---|---|
 | 0 | Safety setup | `phase-0-safety-setup` | DONE: owner wrote "approve phase 0" | 2026-11-30 | 2026-11-30 | f339299, b931eff, c432823, 77af92b + this pass (local, not pushed) |
-| 1 | Full read-only audit | `phase-1-audit` | DONE, waiting for "approve phase 1" | 2026-11-30 | 2026-11-30 | see git log; AUDIT.md Pass 43 |
+| 1 | Full read-only audit | `phase-1-audit` | DONE, approved by the owner 2026-12-01 | 2026-11-30 | 2026-11-30 | see git log; AUDIT.md Pass 43 |
 | 2 | Critical security fixes | `phase-2-security` | DONE; applied to production 2026-11-30 after "approve prod" (AUDIT Pass 45) | 2026-11-30 | 2026-12-01 | 001ee5d |
 | 3 | Crash fixes | `phase-3-crashes` | DONE (P1-04, P1-05); P1-03 = owner decision | 2026-12-01 | 2026-12-01 | 194bcd5, e3daa66 |
 | 4 | Finish auth | | BLOCKED on owner: SMTP (Confirm email), Apple Developer account, LinkedIn test | | | |
