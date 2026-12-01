@@ -16,7 +16,7 @@ evidence: `AUDIT.md` (Pass 42 onward).
 | 4 | Finish auth | | BLOCKED on owner: SMTP (Confirm email), Apple Developer account, LinkedIn test | | | |
 | 5 | Workflows end to end | `phase-5-workflows` | DONE on staging: RLS matrix 51/51, avatar 9/9, lifecycle 17/17; on-device run still open | 2026-12-01 | 2026-12-01 | this commit |
 | 6 | Website/app parity + i18n | `fix-remove-greek-turkish` | DONE: Greek/Turkish removed; website/ ↔ app parity checked feature by feature, no gaps (AUDIT Pass 48); approved by the owner 2026-12-01 | 2026-11-30 | | ebd23ae |
-| 7 | Launch prerequisites | | not started | | | |
+| 7 | Launch prerequisites | `phase-7-launch` | DONE (Claude part): config, icons, permissions, deletion checked; privacy policy corrected; retention clean-up scheduled on staging (prod needs "approve prod"); store privacy-form drafts. Owner items listed in AUDIT Pass 49 | 2026-12-01 | 2026-12-01 | this commit |
 | 8 | Store submission prep | | not started | | | |
 | 9 | After launch | | not started | | | |
 

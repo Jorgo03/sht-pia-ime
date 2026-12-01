@@ -4,7 +4,7 @@
 // update this file whenever a processor, a data field or a retention period
 // changes. Not legal advice; have a lawyer review before relying on it.
 
-export const UPDATED = '2026-11-17'
+export const UPDATED = '2026-12-01'
 
 export const privacy = {
   intro: [
@@ -14,13 +14,15 @@ export const privacy = {
     {
       h: '1. What we collect',
       ul: [
-        'Account: your email address and password (stored by our authentication provider only as a secure hash), or, if you sign in with Google or Apple, the name, email and profile picture they share with us.',
+        'Account: your email address and password (stored by our authentication provider only as a secure hash), or, if you sign in with Google, Apple or LinkedIn, the name, email and profile picture they share with us.',
         'Profile: your name, role (client or agent), agency name, phone number, profile photo and preferred language, as far as you provide them.',
         'Listings you publish: property details, price, address and map location, photos, video link, and the contact phone, email or WhatsApp option you choose to show.',
         'Activity: favourites, saved searches, "wanted home" requests, viewing requests, messages with other users, and inquiries sent to agents.',
         'Listing statistics: when someone views a listing or taps to call, message or WhatsApp its lister, we record that event against the listing so its lister can see how it performs.',
         'Location: only if you tap the "near me" button on the map. Your browser or phone shares your position to centre the map; we do not store it.',
         'Data kept on your device: your sign-in session, theme, language, recently viewed listings, listing drafts and whether you dismissed the cookie notice. We use no advertising or tracking cookies.',
+        'Error reports: when the app or the website crashes, we record what went wrong (the error message, the page and the app version). Emails, phone numbers, account ids and tokens are removed before it is saved, and nothing links the report to you.',
+        'Push notifications (phone apps only): if you allow notifications, your device\'s notification address (push token) is stored with your account so we can send you messages, viewing and listing alerts. You can turn notifications off in Profile or in your phone\'s settings.',
         'Payments (when paid features launch): we record which plan or promotion you bought, its status and dates. Card details are entered on the payment provider\'s page and never reach us.',
       ],
     },
@@ -56,7 +58,9 @@ export const privacy = {
         'Anthropic: AI features. Listing text is sent to it for automatic translation, for listing-writing help, and search text you type in plain words is sent to it to turn into filters.',
         'MyMemory (Translated): backup translation of listing text when the AI translation is unavailable.',
         'OpenStreetMap: map images, and address search when you type an address. These requests include your IP address and the address text.',
-        'Google and Apple: only if you choose to sign in with them.',
+        'Google, Apple and LinkedIn: only if you choose to sign in with them.',
+        'Expo (650 Industries): delivers push notifications to your phone. It receives your device\'s push token and the notification text.',
+        'Google Maps: on the website, when it shows a map. These requests include your IP address and the area shown.',
         'WhatsApp: only when you tap to contact a lister on WhatsApp; the conversation then happens in WhatsApp under its own policy.',
         'A payment provider, once paid features launch, to process payments.',
       ],
@@ -69,6 +73,8 @@ export const privacy = {
       ul: [
         'Account, profile, listings, favourites, searches and messages: as long as your account exists.',
         'Listing statistics: up to 400 days.',
+        'Error reports: up to 90 days.',
+        'Push tokens: until you sign out on that device, turn notifications off, or the device stops accepting them.',
         'Payment records: as long as tax and accounting law requires.',
         'When you delete your account, the data above is erased, except what we must keep by law. Copies in our providers\' backups expire on their normal backup schedule.',
       ],

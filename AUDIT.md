@@ -1,5 +1,33 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 49 — 2026-12-01: PHASE 7, LAUNCH PREREQUISITES (what Claude can check and fix) ═══
+
+Owner wrote "approve phase 6". Branch `phase-7-launch`.
+
+| Item | Result |
+|---|---|
+| App ids and versions | iOS `com.shtepiaime.app`, Android `com.shtepiaime.app`, version 1.0.0, scheme `shtepia-ime`, EAS project linked. OK |
+| Icons | iOS 1024×1024 without transparency (Apple requires); Android adaptive foreground, background and monochrome 512×512. OK |
+| Permission texts | Photos and location (Albanian and English, `store-locales/`); camera and microphone not requested; `SYSTEM_ALERT_WINDOW` blocked; export-encryption flag set. OK |
+| Account deletion | In the app and on the website (`delete-account`). OK (store requirement) |
+| Report, block, moderation tools | Present in both. **No moderator account** (P1-07): nobody can act on reports yet. Needs "approve prod" |
+| **P7-01 Privacy policy did not match the app** | Missing: crash reports, push tokens and Expo, LinkedIn sign-in, Google Maps on the website. **FIXED** in `src/features/legal/content/en.js` and `sq.js` (Albanian is the governing text), dated 2026-12-01. Goes live with the next website deploy. Owner/lawyer review advised (the file says so) |
+| **P7-02 Retention not enforced** | The policy promises listing statistics up to 400 days and error reports up to 90 days. The clean-up functions existed but no scheduled job called them. **FIXED** by migration `20261201120000_schedule_retention_pruning.sql` (nightly 03:30 UTC). Staging: old rows deleted (2 statistics rows, 1 error report), recent ones kept. Production would delete nothing today (oldest error report 2026-11-16). **Production apply needs "approve prod"** |
+| Store privacy forms | Draft answers for Play Data safety and App Store privacy labels: `docs/STORE_DATA_SAFETY.md` |
+| Checks | unit 689/689, website e2e 92/92 |
+
+**Launch blockers only the owner can clear:**
+- **Sign in with Apple:** the iPhone app offers Google and LinkedIn sign-in, so App Store Guideline 4.8 requires Apple too. Needs the paid Apple Developer account and the Apple provider in Supabase.
+- **Email sending (SMTP), then Confirm email** (P1-01).
+- **Supabase Pro:** no auto-pause, daily backups, leaked-password protection.
+- **Domain:** app links, a custom address, then `EXPO_PUBLIC_SITE_URL`.
+- **Android Google Maps key:** needs Google Cloud billing. Without it the map is blank in Android release builds.
+- **Working Anthropic key:** AI features are off.
+- **A moderator account** ("approve prod").
+- **A demo account for App Review.**
+- **Merging and deploying these branches** (approval needed).
+- **A real-device test.**
+
 ## ═══ PASS 48 — 2026-12-01: PHASE 6, WEBSITE ↔ APP PARITY AND LANGUAGES ═══
 
 Owner wrote "approve phase 1". Read-only review on branch `phase-6-parity`; the result is in `docs/APP_WEBSITE_PARITY_REPORT.md` (new top section). That report's 16 Nov table described the Expo web build, which is no longer the website.
