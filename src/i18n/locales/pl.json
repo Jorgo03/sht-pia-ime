@@ -1641,5 +1641,27 @@
     "offer": "Dzień dobry! Mam nieruchomość pasującą do Pana/Pani zapytania: {{title}}\n{{url}}",
     "budget": "Budżet do {{price}}",
     "beds": "Sypialnie: {{n}}+"
+  },
+  "mortgage": {
+    "title": "Kalkulator kredytu",
+    "lead": "Ile zapłacisz co miesiąc przy wybranym wkładzie własnym, oprocentowaniu i okresie.",
+    "price": "Cena nieruchomości",
+    "down": "Wkład własny (%)",
+    "rate": "Oprocentowanie roczne (%)",
+    "years": "Okres (lata)",
+    "monthly": "Rata miesięczna",
+    "loan": "Kredyt",
+    "downPayment": "Wkład własny",
+    "interest": "Odsetki łącznie",
+    "total": "Łącznie do zapłaty",
+    "note": "Szacunek, nie oferta. Oprocentowanie jest przykładowe: zapytaj bank o rzeczywiste. Bez opłat i ubezpieczeń.",
+    "invalid": "Wpisz poprawne wartości."
+  },
+  "beach": {
+    "indexTitle": "Nieruchomości nad morzem",
+    "indexLead": "Domy i mieszkania na plażach Albanii, od Shëngjin po Ksamil.",
+    "title": "Nieruchomości: {{beach}}",
+    "lead": "Domy i mieszkania na sprzedaż i wynajem: {{beach}}, {{city}}.",
+    "empty": "Brak ogłoszeń: {{beach}}."
   }
 }

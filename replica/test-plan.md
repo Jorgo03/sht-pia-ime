@@ -100,3 +100,31 @@ the reason).
 4. Open a deleted listing's link. You should see the "no longer available"
    screen with Search and Home buttons.
 5. Sign out, open Messages and tap "Sign in". You should land on Profile.
+
+## Pass 2026-12-01: against DuaShpi's current flows (website `website/` + app)
+
+DuaShpi (duashpi.al, looked at by hand as a visitor, no scripts) offers: search by type and
+rent/sale, AI search (beta), publish, new developments, reference prices, a valuation
+calculator, a mortgage calculator, an app with alerts, and landing pages per city,
+neighbourhood and beach. Our equivalents were tested; the cases are Playwright specs in
+`e2e-website/flows.spec.ts` (run at 320, 390, 768, 1024, 1440 and 1920px):
+
+| Case | What | Result |
+|---|---|---|
+| F01-H1 | Home: pick Durrës (typed without ë), search: only Durrës listings | pass |
+| F01-H2 | Rent only: no sale listing | pass |
+| F01-E1 | City with no listings says so | pass |
+| F01-E2 | Back from a listing keeps the filters | pass |
+| F01-E3 | Keyboard only: search submits with Enter | pass |
+| F02-H1 / E1 | WhatsApp link: local number gets +355, a +39 number keeps its own code | pass |
+| F02-E2 | Missing listing shows a way back | pass |
+| F03-N1 / H1 | Favourite: signed out goes to sign-in and back; signed in saves once | pass |
+| F04-N1 | Publish signed out asks to sign in | pass |
+| F05-H1 / E1 | Mortgage calculator on a sale listing follows the fields; none on rentals | pass |
+| F06-H1 / E1 | Beach index links to each beach; an empty beach says so | pass |
+| manual | City search with emoji and 50 characters at 320px; dropdown at 320px | pass |
+
+Totals: website suite 396/396, app suite (Expo web export) 459 passed and 1 failed before
+the fix (BUG-018), unit tests 699/699. Gaps DuaShpi has and we do not, after this pass:
+valuation calculator and reference prices, an AI search screen, new-development pages,
+neighbourhood landing pages.

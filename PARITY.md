@@ -60,6 +60,8 @@ Pages the suite does not open are marked unverified.
 | Blocked users | `app/blocked-users.tsx` | `/blocked-users` | unverified | unverified | works (sim) | works (sim) | |
 | Moderation (admin) | none on phones | `/moderation` | different | different | unverified | unverified | Web-only by design (`app/moderation.tsx` redirects home); the spec's phone quick-approve is a later phase |
 | Pricing | none | `/pricing` | different | different | works (sim) | works (sim) | Must never ship in the store apps (Apple 3.1.1) |
+| Mortgage calculator | `app/mortgage.tsx` (Profile menu) + on sale listings | `/mortgage` + on sale listings | unverified | unverified | works (sim) | works (sim) | One formula for both (`src/features/properties/lib/mortgage.js`, unit-tested). Added 2026-12-01 |
+| Beach pages | Explore with town + zone filter | `/beaches`, `/beach/:slug` | different | different | works (sim) | works (sim) | Search-engine pages like the city pages; the app filters Explore by the same town and zone. Added 2026-12-01 |
 | Privacy / terms / cookies | `app/privacy.tsx` etc. | `/privacy`, `/terms`, `/cookies` | unverified | unverified | unverified | unverified | Same text source (`src/features/legal/content/`) |
 | Shared link opens the app | `app.config.js` `withAppLinks` | `/.well-known/*` | missing | missing | n/a | n/a | Code is ready; needs the Apple Team ID, the Play signing fingerprint and the domain (MANUAL_STEPS M10.1) |
 

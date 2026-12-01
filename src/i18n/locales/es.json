@@ -1621,5 +1621,27 @@
     "offer": "¡Hola! Tengo un inmueble que encaja con tu solicitud: {{title}}\n{{url}}",
     "budget": "Presupuesto hasta {{price}}",
     "beds": "{{n}}+ dormitorios"
+  },
+  "mortgage": {
+    "title": "Calculadora de hipoteca",
+    "lead": "Lo que pagarías cada mes, con la entrada, el interés y el plazo que elijas.",
+    "price": "Precio de la propiedad",
+    "down": "Entrada (%)",
+    "rate": "Interés anual (%)",
+    "years": "Plazo (años)",
+    "monthly": "Cuota mensual",
+    "loan": "Préstamo",
+    "downPayment": "Entrada",
+    "interest": "Intereses totales",
+    "total": "Total a pagar",
+    "note": "Una estimación, no una oferta. El interés es un ejemplo: pide a tu banco el real. Sin comisiones ni seguros.",
+    "invalid": "Rellena los campos con valores válidos."
+  },
+  "beach": {
+    "indexTitle": "Propiedades junto al mar",
+    "indexLead": "Casas y apartamentos en las playas de Albania, de Shëngjin a Ksamil.",
+    "title": "Propiedades en {{beach}}",
+    "lead": "Casas y apartamentos en venta y alquiler en {{beach}}, {{city}}.",
+    "empty": "Aún no hay anuncios en {{beach}}."
   }
 }

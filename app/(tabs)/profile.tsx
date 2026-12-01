@@ -849,6 +849,16 @@ export default function ProfileScreen() {
               <TouchableOpacity
                 accessibilityRole="button"
                 style={styles.menuRow}
+                onPress={() => router.push('/mortgage' as Href)}
+                activeOpacity={0.7}>
+                <MaterialIcons name="calculate" size={20} color={colors.textPrimary} />
+                <Text style={styles.menuRowText}>{t('mortgage.title')}</Text>
+                <MaterialIcons name="chevron-right" size={18} color={colors.textSecondary} />
+              </TouchableOpacity>
+              <View style={styles.menuDivider} />
+              <TouchableOpacity
+                accessibilityRole="button"
+                style={styles.menuRow}
                 onPress={() => router.push('/my-listings' as Href)}
                 activeOpacity={0.7}>
                 <MaterialIcons name="home-work" size={20} color={colors.textPrimary} />

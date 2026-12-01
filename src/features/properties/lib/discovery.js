@@ -19,6 +19,36 @@ export const CITY_SLUGS = {
   'Fier': 'fier',
 }
 
+/**
+ * The beaches with their own page (/beach/<slug>): each is a zone of its town
+ * in the location data (data/albania-locations.json), so its listings are the
+ * town's listings in that zone. Grouped by coast, north to south. Place names,
+ * the same in every language.
+ */
+export const BEACHES = Object.freeze([
+  { slug: 'shengjin', name: 'Shëngjin', city: 'Lezhë', zone: 'Shëngjin' },
+  { slug: 'currila', name: 'Currila', city: 'Durrës', zone: 'Currila' },
+  { slug: 'plazhi-durres', name: 'Plazhi i Durrësit', city: 'Durrës', zone: 'Plazh' },
+  { slug: 'golem', name: 'Golem', city: 'Kavajë', zone: 'Golem' },
+  { slug: 'mali-i-robit', name: 'Mali i Robit', city: 'Kavajë', zone: 'Mali i Robit' },
+  { slug: 'qerret', name: 'Qerret', city: 'Kavajë', zone: 'Qerret' },
+  { slug: 'spille', name: 'Spille', city: 'Rrogozhinë', zone: 'Spille' },
+  { slug: 'lungomare', name: 'Lungomare', city: 'Vlorë', zone: 'Lungomare' },
+  { slug: 'uji-i-ftohte', name: 'Uji i Ftohtë', city: 'Vlorë', zone: 'Uji i Ftohtë' },
+  { slug: 'radhime', name: 'Radhimë', city: 'Vlorë', zone: 'Radhimë' },
+  { slug: 'orikum', name: 'Orikum', city: 'Vlorë', zone: 'Orikum' },
+  { slug: 'palase', name: 'Palasë', city: 'Himarë', zone: 'Palasë' },
+  { slug: 'dhermi', name: 'Dhërmi', city: 'Himarë', zone: 'Dhërmi' },
+  { slug: 'jale', name: 'Jalë', city: 'Himarë', zone: 'Jalë' },
+  { slug: 'borsh', name: 'Borsh', city: 'Himarë', zone: 'Borsh' },
+  { slug: 'ksamil', name: 'Ksamil', city: 'Sarandë', zone: 'Ksamil' },
+].map(Object.freeze))
+
+/** The beach a /beach/<slug> address names, or null. */
+export function beachForSlug(slug) {
+  return BEACHES.find((b) => b.slug === slug) ?? null
+}
+
 /** The city a /city/<slug> address names, or null for an unknown one. */
 export function cityForSlug(slug) {
   return HIGHLIGHT_CITIES.find((city) => CITY_SLUGS[city] === slug) ?? null

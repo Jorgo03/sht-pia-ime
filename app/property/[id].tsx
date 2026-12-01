@@ -55,6 +55,7 @@ import { IS_WEB, sheetColumn } from '@/constants/web-frame';
 import { useAppDimensions, useIsDesktopWeb } from '@/hooks/use-app-dimensions';
 import { PageHead } from '@/components/web/page-head';
 import { pricePerM2 } from '@/src/features/properties/lib/compare';
+import { MortgageCalculator } from '@/components/property/mortgage-calculator';
 import { PriceHistory } from '@/components/property/price-history';
 import { CARD_CONTAINER_A11Y } from '@/components/property/card-a11y';
 import { ViewingTimePicker } from '@/components/viewings/viewing-time-picker';
@@ -665,6 +666,11 @@ export default function PropertyDetailScreen() {
       {IS_WEB && priceBlock}
 
       <PriceHistory propertyId={property.id} />
+
+      {/* Buyers only: a monthly estimate makes no sense for a rental. */}
+      {property.listing_type === 'sale' && Number(property.price) > 0 && (
+        <MortgageCalculator key={property.id} price={Number(property.price)} currency={property.currency === 'ALL' ? 'ALL' : 'EUR'} />
+      )}
 
       {!isOwnListing && (
         // Web's sticky CTA is `.cta-pill` (globals.css:229) — 54px gradient

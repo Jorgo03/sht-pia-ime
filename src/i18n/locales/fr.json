@@ -1621,5 +1621,27 @@
     "offer": "Bonjour ! J’ai un bien qui correspond à votre demande : {{title}}\n{{url}}",
     "budget": "Budget jusqu’à {{price}}",
     "beds": "{{n}}+ chambres"
+  },
+  "mortgage": {
+    "title": "Simulateur de prêt",
+    "lead": "Ce que vous paieriez chaque mois, avec l’apport, le taux et la durée choisis.",
+    "price": "Prix du bien",
+    "down": "Apport (%)",
+    "rate": "Taux annuel (%)",
+    "years": "Durée (années)",
+    "monthly": "Mensualité",
+    "loan": "Prêt",
+    "downPayment": "Apport",
+    "interest": "Intérêts totaux",
+    "total": "Total à payer",
+    "note": "Une estimation, pas une offre. Le taux est un exemple : demandez le vrai à votre banque. Frais et assurances non compris.",
+    "invalid": "Saisissez des valeurs valides."
+  },
+  "beach": {
+    "indexTitle": "Biens en bord de mer",
+    "indexLead": "Maisons et appartements sur les plages d’Albanie, de Shëngjin à Ksamil.",
+    "title": "Biens à {{beach}}",
+    "lead": "Maisons et appartements à vendre et à louer à {{beach}}, {{city}}.",
+    "empty": "Pas encore d’annonces à {{beach}}."
   }
 }

@@ -1621,5 +1621,27 @@
     "offer": "Salve! Ho un immobile che corrisponde alla sua richiesta: {{title}}\n{{url}}",
     "budget": "Budget fino a {{price}}",
     "beds": "{{n}}+ camere"
+  },
+  "mortgage": {
+    "title": "Calcolatore del mutuo",
+    "lead": "Quanto pagheresti ogni mese, con l’anticipo, il tasso e la durata che scegli.",
+    "price": "Prezzo dell’immobile",
+    "down": "Anticipo (%)",
+    "rate": "Tasso annuo (%)",
+    "years": "Durata (anni)",
+    "monthly": "Rata mensile",
+    "loan": "Mutuo",
+    "downPayment": "Anticipo",
+    "interest": "Interessi totali",
+    "total": "Totale da pagare",
+    "note": "Una stima, non un’offerta. Il tasso è un esempio: chiedi alla tua banca quello reale. Spese e assicurazioni escluse.",
+    "invalid": "Inserisci valori validi."
+  },
+  "beach": {
+    "indexTitle": "Immobili al mare",
+    "indexLead": "Case e appartamenti sulle spiagge dell’Albania, da Shëngjin a Ksamil.",
+    "title": "Immobili a {{beach}}",
+    "lead": "Case e appartamenti in vendita e in affitto a {{beach}}, {{city}}.",
+    "empty": "Ancora nessun annuncio a {{beach}}."
   }
 }

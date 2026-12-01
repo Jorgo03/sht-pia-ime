@@ -31,6 +31,8 @@ that were rolled back.
 | BUG-013 | S4 | After a reload in another language the page still says it is Albanian | fixed in c64b1e2 |
 | BUG-014 | S4 | Sign-in errors are not announced to screen readers | fixed in c64b1e2 |
 | BUG-016 | S4 | Phone tab bar: tabs without a tablist; theme switch without aria-checked | partly fixed (switch); tab bar open (L31) |
+| BUG-017 | S3 | Website: every open dropdown pointed screen readers at its option from a plain button (axe aria-allowed-attr) | fixed in 9a1b1d5 |
+| BUG-018 | S4 | Phone app: agent dashboard loading spinner has no name for screen readers (axe aria-progressbar-name, dark, phone) | fixed (see 2026-12-01 pass) |
 
 ---
 
@@ -300,6 +302,13 @@ live (rolled back) and succeeds.
 ---
 
 ## To check (not reproduced as a user-visible bug)
+
+- 2026-12-01: 29 more `ActivityIndicator` spinners in `app/` and `components/` have no
+  `accessibilityLabel`. Only the agent dashboard one was on screen when axe ran
+  (BUG-018); the others are the same defect wherever they show. One sweep fixes them.
+- 2026-12-01: the website's city search box first took focus on touch screens, which on
+  a real phone would raise the keyboard over the list. Prevented in a29c87a (focus only
+  with a mouse); not seen on a device.
 
 - `messages` has no UPDATE policy, so `read_at` can never be set. Today the app
   never writes it, but a "mark as read" feature will fail until a narrow

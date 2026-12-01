@@ -86,6 +86,26 @@ button, select, input { font: inherit; color: inherit; }
 .sel-option svg { flex: none; }
 .sel-option[aria-disabled="true"] { opacity: 0.45; cursor: default; }
 .sel-options { margin: 0; padding: 0; list-style: none; }
+/* Mortgage calculator (listing page and /mortgage). */
+.mortgage { display: grid; gap: var(--s4); }
+.mortgage-page { max-width: 760px; }
+.mortgage-page .mortgage { margin-top: var(--s5); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper); }
+.mortgage-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s3); }
+.mortgage-result { padding: var(--s4); border-radius: var(--r-m); background: var(--stone); }
+.mortgage-monthly { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2); margin: 0; font-weight: 600; }
+.mortgage-monthly strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+.mortgage-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s3); margin: var(--s3) 0 0; }
+.mortgage-facts dt { color: var(--muted); font-size: 13px; }
+.mortgage-facts dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mortgage-empty { margin: 0; color: var(--muted); }
+.mortgage-note { margin: 0; color: var(--muted); font-size: 13px; }
+/* Beach index (/beaches). */
+.beach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s3); margin: var(--s5) 0 0; padding: 0; list-style: none; }
+.beach-list a { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper); color: var(--ink); text-decoration: none; }
+.beach-list a:hover { box-shadow: var(--shadow); }
+.beach-list svg { flex: none; color: var(--door-text); }
+.beach-list span { display: grid; }
+.beach-list small { color: var(--muted); font-size: 13px; }
 /* With a search box the box stays put and only the options scroll. */
 .sel-list.has-search { display: flex; flex-direction: column; overflow: hidden; }
 .sel-list.has-search .sel-options { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }

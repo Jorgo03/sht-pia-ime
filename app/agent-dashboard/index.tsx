@@ -222,7 +222,7 @@ export default function AgentDashboardScreen() {
 
         {loading ? (
           <View style={styles.center}>
-            <ActivityIndicator size="large" color={colors.accent} />
+            <ActivityIndicator size="large" color={colors.accent} accessibilityLabel={t('common.loading')} />
           </View>
         ) : error ? (
           <View style={styles.center}>

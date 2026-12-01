@@ -1601,5 +1601,27 @@
     "offer": "Hallo! Ich habe eine Immobilie, die zu Ihrer Anfrage passt: {{title}}\n{{url}}",
     "budget": "Budget bis {{price}}",
     "beds": "{{n}}+ Schlafzimmer"
+  },
+  "mortgage": {
+    "title": "Kreditrechner",
+    "lead": "Was Sie monatlich zahlen würden, mit der gewählten Anzahlung, dem Zinssatz und der Laufzeit.",
+    "price": "Kaufpreis",
+    "down": "Anzahlung (%)",
+    "rate": "Jahreszins (%)",
+    "years": "Laufzeit (Jahre)",
+    "monthly": "Monatliche Rate",
+    "loan": "Kredit",
+    "downPayment": "Anzahlung",
+    "interest": "Zinsen gesamt",
+    "total": "Gesamtbetrag",
+    "note": "Eine Schätzung, kein Angebot. Der Zinssatz ist ein Beispiel: Fragen Sie Ihre Bank nach dem tatsächlichen. Ohne Gebühren und Versicherungen.",
+    "invalid": "Bitte gültige Werte eingeben."
+  },
+  "beach": {
+    "indexTitle": "Immobilien am Meer",
+    "indexLead": "Häuser und Wohnungen an Albaniens Stränden, von Shëngjin bis Ksamil.",
+    "title": "Immobilien in {{beach}}",
+    "lead": "Häuser und Wohnungen zum Kauf und zur Miete in {{beach}}, {{city}}.",
+    "empty": "Noch keine Angebote in {{beach}}."
   }
 }

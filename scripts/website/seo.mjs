@@ -2,7 +2,7 @@
 // search engines and link previews read before the site's JavaScript runs.
 // No I/O, so tests/websiteSeo.test.mjs can check them.
 
-import { CITY_SLUGS, HIGHLIGHT_CITIES } from '../../src/features/properties/lib/discovery.js';
+import { BEACHES, CITY_SLUGS, HIGHLIGHT_CITIES } from '../../src/features/properties/lib/discovery.js';
 import { DEFAULT_LANGUAGE, LANGUAGES, isLanguage } from '../../i18n/languages.js';
 
 export const SITE_NAME = 'Shtëpia.ime';
@@ -41,6 +41,15 @@ export const PUBLIC_PAGES = [
     file: `city/${CITY_SLUGS[city]}.html`,
     title: (sq) => `${lookup(sq, 'web.city.title').replace('{{city}}', city)} | ${SITE_NAME}`,
     description: (sq) => lookup(sq, 'web.city.lead').replace('{{city}}', city),
+  })),
+  { path: '/mortgage', file: 'mortgage.html', title: (sq) => `${lookup(sq, 'mortgage.title')} | ${SITE_NAME}`, description: (sq) => lookup(sq, 'mortgage.lead') },
+  { path: '/beaches', file: 'beaches.html', title: (sq) => `${lookup(sq, 'beach.indexTitle')} | ${SITE_NAME}`, description: (sq) => lookup(sq, 'beach.indexLead') },
+  // Each beach's own page: the sea is what people search for.
+  ...BEACHES.map((b) => ({
+    path: `/beach/${b.slug}`,
+    file: `beach/${b.slug}.html`,
+    title: (sq) => `${lookup(sq, 'beach.title').replace('{{beach}}', b.name)} | ${SITE_NAME}`,
+    description: (sq) => lookup(sq, 'beach.lead').replace('{{beach}}', b.name).replace('{{city}}', b.city),
   })),
 ];
 

@@ -8,6 +8,7 @@ import { formatRef } from '@/src/features/properties/lib/searchFilters.js'
 import { ErrorState } from '../components/States'
 import NotFound from './NotFound'
 import ListingAssistant from '../components/ListingAssistant'
+import MortgageCalculator from '../components/MortgageCalculator'
 import { AI_CHAT_ENABLED, GOOGLE_MAPS_KEY } from '../lib/features'
 import { getProperty } from '../lib/api'
 import { addRecentlyViewed, ContactPanel, logActivity, PriceHistory, SimilarHomes } from '../features/listing'
@@ -181,6 +182,10 @@ export default function Property() {
                 ))}
               </ul>
             </section>
+          )}
+          {/* Buyers only: a monthly estimate makes no sense for a rental. */}
+          {p.listing_type === 'sale' && Number(p.price) > 0 && (
+            <MortgageCalculator key={p.id} price={p.price} currency={p.currency === 'ALL' ? 'ALL' : 'EUR'} title={t('mortgage.title')} />
           )}
           {p.video_url && (
             <section aria-labelledby="video-title">

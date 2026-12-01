@@ -6,6 +6,7 @@ import { AGENT_LISTING, CONVERSATIONS, MISSING_ID } from '../e2e/support/fixture
 // heading, never scrolls sideways, and has no serious accessibility issue.
 
 const PUBLIC = ['/', '/search', '/search?deal=rent', '/agents', '/city/tirane', '/city/fier', '/wanted', '/guide', '/pricing', '/compare',
+  '/mortgage', '/beaches', '/beach/golem', '/beach/ksamil',
   '/login', '/signup', '/forgot-password', `/property/${AGENT_LISTING.id}`, `/property/${MISSING_ID}`, '/no-such-page'];
 
 const SIGNED_IN = ['/account', '/favorites', '/messages', `/messages/${CONVERSATIONS[0].id}`, '/viewings', '/saved-searches',

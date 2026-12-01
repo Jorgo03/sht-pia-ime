@@ -95,6 +95,44 @@ test.describe('F03 favourites', () => {
   });
 });
 
+test.describe('F05 mortgage calculator', () => {
+  test('F05-H1 a sale listing shows the monthly payment for its price, and it follows the fields', async ({ page }) => {
+    const sale = LISTINGS.find((l) => l.listing_type === 'sale' && (l.currency ?? 'EUR') !== 'ALL')!;
+    await page.goto(`/property/${sale.id}?lang=en`);
+    const calc = page.getByRole('region', { name: 'Mortgage calculator' });
+    await expect(calc.getByLabel('Property price (€)')).toHaveValue(String(sale.price));
+    // 0% over 10 years with 20% down: the loan split into 120 equal payments.
+    await calc.getByLabel('Yearly interest (%)').fill('0');
+    await calc.getByLabel('Term (years)').fill('10');
+    const monthly = Math.round((sale.price * 0.8) / 120);
+    await expect.poll(async () => Number((await calc.locator('.mortgage-monthly strong').innerText()).replace(/\D/g, ''))).toBe(monthly);
+    await calc.getByLabel('Term (years)').fill('');
+    await expect(calc.getByText('Fill in the fields with valid values.')).toBeVisible();
+  });
+
+  test('F05-E1 a rental has no calculator', async ({ page }) => {
+    const rent = LISTINGS.find((l) => l.listing_type === 'rent')!;
+    await page.goto(`/property/${rent.id}?lang=en`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Mortgage calculator' })).toHaveCount(0);
+  });
+});
+
+test.describe('F06 beach pages', () => {
+  test('F06-H1 the beach index links to every beach page', async ({ page }) => {
+    await page.goto('/beaches?lang=sq');
+    await page.getByRole('link', { name: /Ksamil/ }).click();
+    await expect(page).toHaveURL(/\/beach\/ksamil/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Prona në Ksamil');
+  });
+
+  test('F06-E1 a beach with no listings says so and offers the wanted board', async ({ page }) => {
+    await page.goto('/beach/golem?lang=sq');
+    await expect(page.getByText('Ende nuk ka prona në Golem.')).toBeVisible();
+    await expect(page.getByRole('link', { name: /kërkesë|Posto|Shto/i }).first()).toBeVisible();
+  });
+});
+
 test.describe('F04 publish', () => {
   test('F04-N1 signed out: publishing asks you to sign in first', async ({ page }) => {
     await page.goto('/listing/new?lang=sq');

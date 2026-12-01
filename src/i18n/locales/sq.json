@@ -1601,5 +1601,27 @@
     "offer": "Përshëndetje! Kam një pronë që përputhet me kërkesën tuaj: {{title}}\n{{url}}",
     "budget": "Buxheti deri në {{price}}",
     "beds": "{{n}}+ dhoma gjumi"
+  },
+  "mortgage": {
+    "title": "Llogaritësi i kredisë",
+    "lead": "Sa do të paguash çdo muaj, me kaparin, interesin dhe afatin që zgjedh.",
+    "price": "Çmimi i pronës",
+    "down": "Kapari (%)",
+    "rate": "Interesi vjetor (%)",
+    "years": "Afati (vite)",
+    "monthly": "Kësti mujor",
+    "loan": "Kredia",
+    "downPayment": "Kapari",
+    "interest": "Interesi gjithsej",
+    "total": "Totali që paguan",
+    "note": "Vlerësim, jo ofertë. Interesi është shembull: pyesni bankën për normën e saktë. Pa tarifa dhe sigurime.",
+    "invalid": "Plotësoni fushat me vlera të vlefshme."
+  },
+  "beach": {
+    "indexTitle": "Prona buzë detit",
+    "indexLead": "Shtëpi dhe apartamente në plazhet e Shqipërisë, nga Shëngjini në Ksamil.",
+    "title": "Prona në {{beach}}",
+    "lead": "Shtëpi dhe apartamente në shitje dhe me qira në {{beach}}, {{city}}.",
+    "empty": "Ende nuk ka prona në {{beach}}."
   }
 }

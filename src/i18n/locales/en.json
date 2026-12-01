@@ -1601,5 +1601,27 @@
     "offer": "Hello! I have a property that fits your request: {{title}}\n{{url}}",
     "budget": "Budget up to {{price}}",
     "beds": "{{n}}+ bedrooms"
+  },
+  "mortgage": {
+    "title": "Mortgage calculator",
+    "lead": "What you would pay each month, with the down payment, rate and term you choose.",
+    "price": "Property price",
+    "down": "Down payment (%)",
+    "rate": "Yearly interest (%)",
+    "years": "Term (years)",
+    "monthly": "Monthly payment",
+    "loan": "Loan",
+    "downPayment": "Down payment",
+    "interest": "Total interest",
+    "total": "Total you pay",
+    "note": "An estimate, not an offer. The rate is an example: ask your bank for the real one. Fees and insurance not included.",
+    "invalid": "Fill in the fields with valid values."
+  },
+  "beach": {
+    "indexTitle": "Property by the sea",
+    "indexLead": "Homes and apartments on Albania’s beaches, from Shëngjin to Ksamil.",
+    "title": "Property in {{beach}}",
+    "lead": "Homes and apartments for sale and rent in {{beach}}, {{city}}.",
+    "empty": "No listings in {{beach}} yet."
   }
 }
