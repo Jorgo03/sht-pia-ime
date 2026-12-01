@@ -1,7 +1,7 @@
 // First: PKCE needs a secure random source before any sign-in starts.
 import '@/lib/crypto-polyfill';
 import { createClient } from '@supabase/supabase-js';
-import { AppState, Platform } from 'react-native';
+import { AppState, LogBox, Platform } from 'react-native';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
@@ -100,6 +100,15 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 // refresh timer kept ticking (or was frozen) in the background, and on return
 // the first requests could carry an expired token until the next tick.
 if (!isSSR && Platform.OS !== 'web') {
+  // A sign-in saved on the phone whose refresh token the server no longer
+  // knows (used on another device, revoked, account removed): supabase-js
+  // already handles it at startup by deleting the saved session, and the app
+  // opens signed out (onAuthStateChange -> SIGNED_OUT). It also calls
+  // console.error on the way, which in development fills the screen with a
+  // red LogBox error for something that needs no action. Only that message is
+  // silenced, and only in the development overlay; store builds never show it.
+  LogBox.ignoreLogs(['Invalid Refresh Token']);
+
   AppState.addEventListener('change', (state) => {
     if (state === 'active') supabase.auth.startAutoRefresh();
     else supabase.auth.stopAutoRefresh();
