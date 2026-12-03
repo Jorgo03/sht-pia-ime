@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Maximize2, MessageSquarePlus, RefreshCw, Send, Sparkles, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { MAX_QUESTION_CHARS, fromStored, storageKey, toStored } from '@/src/features/assistant/lib/conversation.js'
-import { askEra } from '@/src/features/assistant/lib/era.js'
+import { askEra, detectLanguage } from '@/src/features/assistant/lib/era.js'
+import i18n, { ensureLoaded } from '../../i18n'
 import { formatPrice } from '@/src/lib/format.js'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../auth/AuthContext'
@@ -45,7 +46,14 @@ const write = (key, value) => {
 // shows them. A failed read is a network problem, offered as a retry.
 async function askAssistant({ question, state, t, propertyId }) {
   try {
-    return { ok: true, answer: await askEra({ db: supabase, question, state, t, propertyId }) }
+    // In the language the question is written in (owner decision E).
+    const lang = detectLanguage(question, i18n.resolvedLanguage)
+    let reply = t
+    if (lang !== i18n.resolvedLanguage) {
+      await ensureLoaded(lang)
+      reply = i18n.getFixedT(lang)
+    }
+    return { ok: true, answer: await askEra({ db: supabase, question, state, t: reply, propertyId }) }
   } catch {
     return { ok: false, error: 'network' }
   }

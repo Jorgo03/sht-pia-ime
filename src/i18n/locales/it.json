@@ -1551,7 +1551,6 @@
     "openFull": "Apri a schermo intero",
     "dragHint": "Tocca due volte per aprire la chat. Tieni premuto e trascina per spostarla.",
     "local": {
-      "counting": "Sto contando.",
       "result": "Risultato: {{total}} {{what}}.",
       "none": "Al momento non ci sono {{what}}. Prova un’altra città, togli un filtro o salva la ricerca in Cerca e ti avviseremo quando ne arriva uno nuovo.",
       "firstOnes": "Ecco i primi {{shown}}. Scrivi “altri” per vedere il resto.",
@@ -1605,7 +1604,8 @@
         "budget": "Dimmi il budget e dove cerchi, ad es. “fino a 100.000 € a Tirana” o “affitto fino a 500 € a Durrës”.",
         "howItWorks": "Shtëpia.ime mette in contatto chi compra o affitta con agenti e proprietari in tutta l’Albania. Cerca per città, prezzo e tipo, salva le case che ti piacciono e contatta direttamente il venditore. Pubblicare è gratis.",
         "help": "Posso trovarti immobili se mi dici il tipo, la città e se è in vendita o in affitto, ad es. “bilocale in affitto a Tirana fino a 600 €”. Posso anche spiegarti come pubblicare, salvare o contattare un agente."
-      }
+      },
+      "noneOther": "Al momento non ci sono altri {{what}} a questo prezzo o meno. Prova un’altra città, oppure salva la ricerca e ti avviseremo quando ne arriva uno nuovo."
     }
   },
   "matches": {

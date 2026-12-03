@@ -77,7 +77,7 @@ const row = (i) => ({ id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')
 test('Era counts, answers in the owner\'s words and shows the listings under the answer', async () => {
   const db = fakeDb([row(1), row(2)], 10)
   const a = await askEra({ db, question: 'Me gjej te gjitha apartamentet ne shitje ne durres?', state: null, t })
-  assert.match(a.reply, /^Po llogaris tani\. Rezultati: 10 apartamente në shitje në Durrës\./)
+  assert.match(a.reply, /^Rezultati: 10 apartamente në shitje në Durrës./)
   assert.equal(a.cards.length, 2)
   assert.deepEqual(a.state.criteria, { listing_type: 'sale', property_type: 'apartment', city: 'Durrës' })
   assert.ok(db.calls.some((c) => c[0] === 'eq' && c[1] === 'status' && c[2] === 'active'))
@@ -116,3 +116,17 @@ test('every Era string exists in all 10 languages, with the plural forms each ne
     if (file === 'ru.json' || file === 'pl.json') for (const k of base.filter((k) => k.endsWith('_one'))) for (const f of ['few', 'many']) assert.ok(own.has(k.replace(/_one$/, `_${f}`)), `${file} ${k} ${f}`)
   }
 })
+
+test('Era answers in the language the question is written in (owner decision E)', async () => {
+  const { detectLanguage } = await import('../src/features/assistant/lib/era.js');
+  assert.equal(detectLanguage('Dua një apartament me qira në Tiranë', 'en'), 'sq');
+  assert.equal(detectLanguage('Gjej të ngjashme ose më të lira', 'en'), 'sq');
+  assert.equal(detectLanguage('apartment for rent in Tirana', 'sq'), 'en');
+  assert.equal(detectLanguage('Wohnung mieten in Durrës', 'sq'), 'de');
+  assert.equal(detectLanguage('cerco casa in affitto a Valona', 'sq'), 'it');
+  assert.equal(detectLanguage('busco piso en alquiler', 'sq'), 'es');
+  assert.equal(detectLanguage('je cherche une maison à louer', 'sq'), 'fr');
+  assert.equal(detectLanguage('szukam mieszkania blisko morza', 'sq'), 'pl');
+  assert.equal(detectLanguage('квартира в Тиране', 'sq'), 'ru');
+  assert.equal(detectLanguage('Tirana 3+1', 'de'), 'de', 'nothing to go by: the site language');
+});

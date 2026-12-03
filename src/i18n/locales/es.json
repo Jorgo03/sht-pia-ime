@@ -1551,7 +1551,6 @@
     "openFull": "Abrir a pantalla completa",
     "dragHint": "Toca dos veces para abrir el chat. Mantén pulsado y arrastra para moverla.",
     "local": {
-      "counting": "Contando ahora.",
       "result": "Resultado: {{total}} {{what}}.",
       "none": "Ahora mismo no hay {{what}}. Prueba otra ciudad, quita un filtro o guarda la búsqueda en Buscar y te avisaremos cuando aparezca uno nuevo.",
       "firstOnes": "Aquí están los primeros {{shown}}. Escribe «más» para ver el resto.",
@@ -1605,7 +1604,8 @@
         "budget": "Dime tu presupuesto y dónde buscas, p. ej. «hasta 100.000 € en Tirana» o «alquiler hasta 500 € en Durrës».",
         "howItWorks": "Shtëpia.ime conecta a compradores e inquilinos con agentes y propietarios en toda Albania. Busca por ciudad, precio y tipo, guarda las casas que te gusten y contacta directamente con el vendedor. Publicar es gratis.",
         "help": "Puedo encontrarte inmuebles si me dices el tipo, la ciudad y si es venta o alquiler, p. ej. «piso de 2 habitaciones en alquiler en Tirana hasta 600 €». También puedo explicarte cómo publicar, guardar o contactar con un agente."
-      }
+      },
+      "noneOther": "Ahora mismo no hay otros {{what}} a este precio o menos. Prueba otra ciudad o guarda la búsqueda y te avisaremos cuando aparezca uno nuevo."
     }
   },
   "matches": {

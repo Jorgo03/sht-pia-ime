@@ -47,7 +47,7 @@ function initialLanguage() {
   return DEFAULT_LANGUAGE
 }
 
-async function ensureLoaded(lng) {
+export async function ensureLoaded(lng) {
   if (i18n.hasResourceBundle(lng, 'translation')) return
   const load = loaders[`../../src/i18n/locales/${lng}.json`]
   if (!load) return

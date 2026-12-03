@@ -28,6 +28,47 @@ export function fold(text) {
 }
 
 const tokensOf = (folded) => folded.split(/[^\p{L}\p{N}+]+/u).filter(Boolean)
+
+// Words and letters that give a message's language away. Owner decision E
+// (2026-12-03): Era answers in the language the person writes in, and in the
+// site's language only when that cannot be told.
+const LANGUAGE_HINTS = {
+  sq: { letters: /[ëç]/, words: ['dua', 'kerkoj', 'shtepi', 'apartament', 'qira', 'qera', 'shitje', 'ne', 'me', 'per', 'nje', 'cmim', 'dhoma', 'gjej', 'te', 'ose', 'lira', 'ngjashme', 'jo', 'po'] },
+  en: { words: ['the', 'for', 'with', 'and', 'apartment', 'house', 'rent', 'sale', 'find', 'show', 'cheap', 'cheaper', 'near', 'bedroom', 'bedrooms', 'want', 'looking', 'similar', 'in', 'a', 'or'] },
+  de: { letters: /[äöüß]/, words: ['und', 'wohnung', 'haus', 'miete', 'mieten', 'kaufen', 'zimmer', 'mit', 'fur', 'ich', 'suche', 'eine', 'oder', 'gunstiger'] },
+  it: { words: ['casa', 'affitto', 'vendita', 'appartamento', 'cerco', 'con', 'camere', 'vicino', 'una', 'il', 'di', 'che', 'simili', 'economiche'] },
+  es: { letters: /[ñ¿¡]/, words: ['piso', 'alquiler', 'venta', 'busco', 'con', 'habitaciones', 'cerca', 'una', 'el', 'que', 'similares', 'baratas'] },
+  fr: { words: ['maison', 'louer', 'location', 'vente', 'je', 'cherche', 'avec', 'chambres', 'pres', 'une', 'le', 'des', 'similaires', 'moins'] },
+  pl: { letters: /[ąęłńśźż]/, words: ['mieszkanie', 'mieszkania', 'dom', 'wynajem', 'sprzedaz', 'szukam', 'pokoje', 'blisko', 'tansze', 'podobne'] },
+  ru: { letters: /[а-яё]/ },
+}
+
+/**
+ * The language a message is written in, one of the site's 8, or `fallback`
+ * when it cannot be told ("Tirana", "3+1", a price). Letters only one
+ * language uses count double; otherwise common words decide.
+ */
+export function detectLanguage(text, fallback) {
+  const raw = String(text ?? '').toLowerCase()
+  const words = tokensOf(fold(text))
+  let best = null
+  let bestScore = 0
+  let tie = false
+  for (const [lang, hint] of Object.entries(LANGUAGE_HINTS)) {
+    // City names (Durrës, Korçë) carry Albanian letters in every language: not a hint.
+    const lettered = hint.letters && raw.split(/[^\p{L}]+/u).some((w) => hint.letters.test(w) && !(lang === 'sq' && canonicalCity(w)))
+    let score = lettered ? 2 : 0
+    if (hint.words) for (const w of words) if (hint.words.includes(w)) score += 1
+    if (score > bestScore) {
+      best = lang
+      bestScore = score
+      tie = false
+    } else if (score > 0 && score === bestScore) {
+      tie = true
+    }
+  }
+  return best && !tie ? best : fallback
+}
 const startsAny = (token, stems) => stems.some((s) => token.startsWith(s))
 
 const PROPERTY_STEMS = [
@@ -290,22 +331,46 @@ export async function askEra({ db, question, state, t, propertyId = null }) {
     if (offset >= lastCount) return answer(t('era.local.noMore'), { state })
     criteria = last
   } else if (read.kind === 'similar') {
+    // "Similar or cheaper" from a listing: the same city and deal, at most
+    // its price, never the listing itself. The same type first; when there is
+    // none, any type (a cheaper flat beside a villa still answers the
+    // question). "None" is said only when both come back empty.
     const id = propertyId ?? state?.propertyId ?? null
     if (!id) return answer(t('era.local.topic.help'), { screens: screensFor(['explore']), state })
-    const { data } = await db.from('properties').select('id, property_type, listing_type, city').eq('id', id).maybeSingle()
+    const { data } = await db.from('properties').select('id, property_type, listing_type, city, price, currency').eq('id', id).maybeSingle()
     if (!data) return answer(t('era.local.topic.help'), { screens: screensFor(['explore']), state })
-    criteria = normalizeCriteria({ property_type: data.property_type, listing_type: data.listing_type, city: data.city, exclude_property_id: data.id, ...read.criteria })
+    const base = {
+      listing_type: data.listing_type,
+      city: data.city,
+      exclude_property_id: data.id,
+      ...(Number(data.price) > 0 ? { max_price: Number(data.price), currency: data.currency || 'EUR' } : {}),
+      ...read.criteria,
+      sort: read.criteria?.sort ?? 'price_asc',
+    }
+    const sameType = normalizeCriteria({ ...base, property_type: data.property_type })
+    let found = await search(db, sameType, 0)
+    criteria = sameType
+    if (found.count === 0) {
+      criteria = normalizeCriteria(base)
+      found = await search(db, criteria, 0)
+    }
+    const similarState = { criteria, offset: 0, count: found.count, propertyId: id }
+    if (found.count === 0) {
+      return answer(t('era.local.noneOther', { what: describe(criteria, 0, t) }), { screens: screensFor(['explore', 'saved_searches']), state: similarState })
+    }
+    const said = [t('era.local.result', { total: found.count, what: describe(criteria, found.count, t) })]
+    if (found.count > found.rows.length) said.push(t('era.local.firstOnes', { shown: found.rows.length }))
+    return answer(said.join(' '), { cards: found.rows.map(cardFor), screens: screensFor(['explore']), state: similarState })
   } else {
     criteria = read.refine && last ? mergeCriteria(last, read.criteria) : read.criteria
   }
 
   const { rows, count } = await search(db, criteria, offset)
   const nextState = { criteria, offset, count, propertyId: propertyId ?? state?.propertyId ?? null }
-  const counting = t('era.local.counting')
   if (count === 0) {
-    return answer(`${counting} ${t('era.local.none', { what: describe(criteria, 0, t) })}`, { screens: screensFor(['explore', 'saved_searches']), state: nextState })
+    return answer(t('era.local.none', { what: describe(criteria, 0, t) }), { screens: screensFor(['explore', 'saved_searches']), state: nextState })
   }
-  const parts = [counting, t('era.local.result', { total: count, what: describe(criteria, count, t) })]
+  const parts = [t('era.local.result', { total: count, what: describe(criteria, count, t) })]
   if (offset > 0) parts.push(t('era.local.page', { from: offset + 1, to: offset + rows.length, total: count }))
   else if (count > rows.length) parts.push(t('era.local.firstOnes', { shown: rows.length }))
   return answer(parts.join(' '), { cards: rows.map(cardFor), screens: screensFor(['explore']), state: nextState })

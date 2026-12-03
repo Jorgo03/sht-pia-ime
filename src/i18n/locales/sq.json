@@ -1539,7 +1539,6 @@
     "openFull": "Hap në ekran të plotë",
     "dragHint": "Prek dy herë për të hapur bisedën. Mbaje dhe tërhiqe për ta lëvizur.",
     "local": {
-      "counting": "Po llogaris tani.",
       "result": "Rezultati: {{total}} {{what}}.",
       "none": "Për momentin nuk ka {{what}}. Provo një qytet tjetër, hiq ndonjë filtër ose ruaje kërkimin te Kërko që të të njoftojmë kur shfaqet një e re.",
       "firstOnes": "Më poshtë janë {{shown}} të parat. Shkruaj “më shumë” për të tjerat.",
@@ -1585,7 +1584,8 @@
         "budget": "Më thuaj buxhetin dhe ku kërkon, p.sh. “deri në 100 mijë € në Tiranë” ose “qira deri 500 € në Durrës”.",
         "howItWorks": "Shtëpia.ime lidh blerësit dhe qiramarrësit me agjentët dhe pronarët në gjithë Shqipërinë. Kërko sipas qytetit, çmimit dhe llojit, ruaj pronat që të pëlqejnë dhe kontakto direkt shitësin. Pronat i publikon falas.",
         "help": "Mund të të gjej prona nëse më thua llojin, qytetin dhe nëse është shitje apo qira, p.sh. “2+1 me qira në Tiranë deri 600 €”. Mund të të shpjegoj edhe si të publikosh, të ruash ose të kontaktosh një agjent."
-      }
+      },
+      "noneOther": "Nuk ka për momentin {{what}} të tjera me këtë çmim ose më lirë. Provo një qytet tjetër, ose ruaj kërkimin te Kërko dhe do të të njoftojmë kur të dalë një e re."
     }
   },
   "matches": {

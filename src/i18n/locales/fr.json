@@ -1551,7 +1551,6 @@
     "openFull": "Ouvrir en plein écran",
     "dragHint": "Touchez deux fois pour ouvrir la discussion. Maintenez et faites glisser pour la déplacer.",
     "local": {
-      "counting": "Je compte.",
       "result": "Résultat : {{total}} {{what}}.",
       "none": "Aucun résultat pour le moment : {{what}}. Essayez une autre ville, retirez un filtre ou enregistrez la recherche dans Rechercher et nous vous préviendrons dès qu’il y en a une nouvelle.",
       "firstOnes": "Voici les {{shown}} premiers. Écrivez « plus » pour la suite.",
@@ -1605,7 +1604,8 @@
         "budget": "Donnez-moi votre budget et où vous cherchez, par ex. « jusqu’à 100 000 € à Tirana » ou « location jusqu’à 500 € à Durrës ».",
         "howItWorks": "Shtëpia.ime met en relation acheteurs et locataires avec des agents et propriétaires dans toute l’Albanie. Cherchez par ville, prix et type, enregistrez les biens qui vous plaisent et contactez directement le vendeur. Publier est gratuit.",
         "help": "Je peux trouver des biens si vous me donnez le type, la ville et s’il s’agit d’une vente ou d’une location, par ex. « 2 pièces à louer à Tirana jusqu’à 600 € ». Je peux aussi expliquer comment publier, enregistrer ou contacter un agent."
-      }
+      },
+      "noneOther": "Il n’y a pas d’autres {{what}} à ce prix ou moins pour le moment. Essayez une autre ville, ou enregistrez la recherche et nous vous préviendrons d’une nouvelle annonce."
     }
   },
   "matches": {

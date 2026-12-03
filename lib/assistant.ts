@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
-import { askEra } from '@/src/features/assistant/lib/era';
+import i18n from '@/i18n';
+import { askEra, detectLanguage } from '@/src/features/assistant/lib/era';
 
 /**
  * Era, the assistant (docs/AI_ASSISTANT.md): the shapes both chats show.
@@ -93,7 +94,11 @@ export async function askAssistant({
   propertyId?: string | null;
 }): Promise<{ ok: true; answer: AssistantAnswer } | { ok: false; error: AssistantError }> {
   try {
-    const answer = await askEra({ db: supabase, question, state, t, propertyId });
+    // In the language the question is written in (owner decision E); every
+    // language is bundled in the app, so no loading is needed.
+    const lang = detectLanguage(question, i18n.language);
+    const reply = lang === i18n.language ? t : i18n.getFixedT(lang);
+    const answer = await askEra({ db: supabase, question, state, t: reply, propertyId });
     return { ok: true, answer: { ...answer, screens: answer.screens as AssistantAnswer['screens'] } };
   } catch {
     return { ok: false, error: 'network' };

@@ -1539,7 +1539,6 @@
     "openFull": "Open full screen",
     "dragHint": "Double-tap to open the chat. Hold and drag to move her.",
     "local": {
-      "counting": "Counting now.",
       "result": "Result: {{total}} {{what}}.",
       "none": "There are no {{what}} right now. Try another city, remove a filter, or save the search in Search and we will tell you when a new one appears.",
       "firstOnes": "Here are the first {{shown}}. Type “more” for the rest.",
@@ -1585,7 +1584,8 @@
         "budget": "Tell me your budget and where you are looking, e.g. “up to €100,000 in Tirana” or “rent up to €500 in Durrës”.",
         "howItWorks": "Shtëpia.ime connects buyers and renters with agents and owners across Albania. Search by city, price and type, save the homes you like and contact the seller directly. Publishing is free.",
         "help": "I can find properties if you tell me the type, the city and whether it is for sale or rent, e.g. “2+1 for rent in Tirana up to €600”. I can also explain how to publish, save or contact an agent."
-      }
+      },
+      "noneOther": "There are no other {{what}} at this price or lower right now. Try another city, or save the search in Search and we will tell you when a new one appears."
     }
   },
   "matches": {

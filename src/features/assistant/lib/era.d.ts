@@ -15,6 +15,8 @@ export interface EraAnswer {
   screens: { key: string; route: string }[];
   state: Record<string, unknown> | null;
 }
+/** The message's language (one of the site's 8), or `fallback` when it cannot be told. */
+export function detectLanguage(text: string, fallback: string): string;
 export function askEra(args: {
   db: any;
   question: string;
