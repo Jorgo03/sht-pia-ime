@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { filterCurrency, fromEur, toEur } from '@/lib/currency.js'
+import { useCurrency } from '../features/currency'
+
 import { useTranslation } from 'react-i18next'
 import { AMENITIES } from '@/src/features/properties/lib/amenities.js'
 import { normalizeRef, zonesFor } from '@/src/features/properties/lib/searchFilters.js'
 import Select from './Select'
+
+const CURRENCY_SIGN = { EUR: '€', USD: '$', GBP: '£', ALL: 'Lek' }
 
 // The app's filter sheet (components/property/filter-sheet.tsx) for the web:
 // neighbourhood, price range, bedrooms, bathrooms, surface range, amenities
@@ -11,6 +16,9 @@ const FIELDS = ['zone', 'min', 'max', 'beds', 'baths', 'area', 'maxArea', 'featu
 
 export default function MoreFilters({ open, onClose, params, onApply }) {
   const { t } = useTranslation()
+  // Prices are typed in the chosen currency and kept in euros (decision D).
+  const { currency, rates } = useCurrency()
+  const shown = filterCurrency(currency, rates)
   const ref = useRef(null)
   const [f, setF] = useState({})
   const [error, setError] = useState(null)
@@ -18,12 +26,12 @@ export default function MoreFilters({ open, onClose, params, onApply }) {
   useEffect(() => {
     const d = ref.current
     if (open && !d.open) {
-      setF(Object.fromEntries(FIELDS.map((k) => [k, params.get(k) ?? ''])))
+      setF(Object.fromEntries(FIELDS.map((k) => [k, (k === 'min' || k === 'max') && params.get(k) ? String(fromEur(params.get(k), currency, rates) ?? '') : params.get(k) ?? ''])))
       setError(null)
       d.showModal()
     }
     if (!open && d.open) d.close()
-  }, [open, params])
+  }, [open, params, currency, rates])
 
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }))
   const features = (f.features || '').split(',').filter(Boolean)
@@ -37,7 +45,8 @@ export default function MoreFilters({ open, onClose, params, onApply }) {
     if (f.ref && !normalizeRef(f.ref)) return setError(t('search.referenceInvalid'))
     const next = new URLSearchParams(params)
     for (const k of FIELDS) {
-      const v = k === 'ref' ? (f.ref ? normalizeRef(f.ref) : '') : String(f[k] ?? '').trim()
+      let v = k === 'ref' ? (f.ref ? normalizeRef(f.ref) : '') : String(f[k] ?? '').trim()
+      if ((k === 'min' || k === 'max') && v) v = String(toEur(v, currency, rates) ?? '')
       if (v) next.set(k, v)
       else next.delete(k)
     }
@@ -58,7 +67,7 @@ export default function MoreFilters({ open, onClose, params, onApply }) {
           </label>
         )}
         <fieldset className="range">
-          <legend>{t('search.priceRange')} (€)</legend>
+          <legend>{t('search.priceRange')} ({CURRENCY_SIGN[shown] ?? shown})</legend>
           <input className="input" inputMode="numeric" aria-label={t('search.minPrice')} placeholder={t('search.minPrice')} value={f.min ?? ''} onChange={set('min')} />
           <input className="input" inputMode="numeric" aria-label={t('search.maxPrice')} placeholder={t('search.maxPrice')} value={f.max ?? ''} onChange={set('max')} />
         </fieldset>

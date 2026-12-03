@@ -1,6 +1,6 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
@@ -25,7 +25,9 @@ import { useTranslation } from 'react-i18next';
 
 import { SelectField } from '@/components/ui/select-field';
 import { type AtticoPalette, Fonts } from '@/constants/theme';
+import { useCurrency } from '@/contexts/currency-context';
 import { useFilters } from '@/contexts/filters-context';
+import { filterCurrency, fromEur, toEur } from '@/lib/currency';
 import { KeyboardDoneBar } from '@/components/ui/keyboard-done-bar';
 import { useTheme } from '@/contexts/theme-context';
 import { Property, PropertySort } from '@/data/types';
@@ -285,6 +287,65 @@ type FilterStyles = ReturnType<typeof createStyles>;
  * The filter fields themselves, shared by the phone's bottom sheet and the
  * website's desktop sidebar (FilterSidebar), so the two never drift apart.
  */
+const CURRENCY_ICON: Record<string, keyof typeof MaterialIcons.glyphMap> = {
+  EUR: 'euro-symbol',
+  USD: 'attach-money',
+  GBP: 'currency-pound',
+  ALL: 'payments',
+};
+
+/**
+ * A price bound typed in the chosen display currency and kept in euros
+ * (owner decision D, 2026-12-03). The typed text stays as typed, so a
+ * conversion never rewrites the digits under the finger; it follows the
+ * stored value only when that changes from elsewhere (Reset, another currency).
+ */
+function PriceField({
+  eur,
+  onEur,
+  placeholder,
+  label,
+  styles,
+  color,
+}: {
+  eur: number | null | undefined;
+  onEur: (value: number | null) => void;
+  placeholder: string;
+  label: string;
+  styles: FilterStyles;
+  color: string;
+}) {
+  const { currency, rates } = useCurrency();
+  const shown = filterCurrency(currency, rates);
+  const asText = (v: number | null | undefined) => (v == null ? '' : String(fromEur(v, currency, rates) ?? ''));
+  const [text, setText] = useState(() => asText(eur));
+  const [synced, setSynced] = useState({ eur, shown });
+  // Derived during render (not in an effect): a new stored value or currency resets the text.
+  if (synced.eur !== eur || synced.shown !== shown) {
+    const typed = text.trim() === '' ? null : toEur(text, currency, rates);
+    setSynced({ eur, shown });
+    if (synced.shown !== shown || typed !== (eur ?? null)) setText(asText(eur));
+  }
+  return (
+    <View style={styles.inputField}>
+      <MaterialIcons name={CURRENCY_ICON[shown] ?? 'payments'} size={14} color={color} />
+      <TextInput
+        style={styles.input}
+        keyboardType="number-pad"
+        placeholder={placeholder}
+        accessibilityLabel={`${label} (${shown})`}
+        placeholderTextColor={color}
+        value={text}
+        onChangeText={(v) => {
+          const clean = v.replace(/[^0-9]/g, '');
+          setText(clean);
+          onEur(clean === '' ? null : toEur(clean, currency, rates));
+        }}
+      />
+    </View>
+  );
+}
+
 function FilterFields({ styles }: { styles: FilterStyles }) {
   const { t } = useTranslation();
   const { filters, setFilter, priceInvalid, areaInvalid } = useFilters();
@@ -364,33 +425,24 @@ function FilterFields({ styles }: { styles: FilterStyles }) {
 
           <Section label={t('search.priceRange')}>
             <View style={styles.inputRow}>
-              <View style={styles.inputField}>
-                <MaterialIcons name="euro-symbol" size={14} color={colors.textSecondary} />
-                <TextInput
-                  style={styles.input}
-                  keyboardType="number-pad"
-                  // The section label names the field; the full name is for screen readers.
-                  placeholder={t('search.rangeMin')}
-                  accessibilityLabel={t('search.minPrice')}
-                  placeholderTextColor={colors.textSecondary}
-                  value={filters.minPrice?.toString() ?? ''}
-                  onChangeText={(v) => setFilter('minPrice', toNumber(v))}
-                />
-              </View>
+              <PriceField
+                eur={filters.minPrice}
+                onEur={(v) => setFilter('minPrice', v)}
+                // The section label names the field; the full name is for screen readers.
+                placeholder={t('search.rangeMin')}
+                label={t('search.minPrice')}
+                styles={styles}
+                color={colors.textSecondary}
+              />
               <Text style={styles.dash}>—</Text>
-              <View style={styles.inputField}>
-                <MaterialIcons name="euro-symbol" size={14} color={colors.textSecondary} />
-                <TextInput
-                  style={styles.input}
-                  keyboardType="number-pad"
-                  // The section label names the field; the full name is for screen readers.
-                  placeholder={t('search.rangeMax')}
-                  accessibilityLabel={t('search.maxPrice')}
-                  placeholderTextColor={colors.textSecondary}
-                  value={filters.maxPrice?.toString() ?? ''}
-                  onChangeText={(v) => setFilter('maxPrice', toNumber(v))}
-                />
-              </View>
+              <PriceField
+                eur={filters.maxPrice}
+                onEur={(v) => setFilter('maxPrice', v)}
+                placeholder={t('search.rangeMax')}
+                label={t('search.maxPrice')}
+                styles={styles}
+                color={colors.textSecondary}
+              />
             </View>
             {priceInvalid && (
               <Text style={styles.warning}>{t('search.rangeInvalid')}</Text>

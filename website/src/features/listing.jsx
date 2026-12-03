@@ -248,7 +248,7 @@ export function ContactPanel({ p, title }) {
       {converted && <p className="muted small">{t('currency.converted', { price: priceOf(p, lang) })}</p>}
       {perM2 && (
         <p className="muted">
-          {formatPrice(perM2, lang, p.currency)}
+          {formatListingPrice(perM2, p.currency)}
           {t('detail.perSqm')}
         </p>
       )}

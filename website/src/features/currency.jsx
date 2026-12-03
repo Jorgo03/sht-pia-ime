@@ -59,8 +59,8 @@ export function CurrencyProvider({ children }) {
   // listing's own currency, and the selector says so.
   const ratesUnavailable = currency !== null && ratesFailed
   const value = useMemo(
-    () => ({ currency, setCurrency, formatListingPrice, ratesUnavailable }),
-    [currency, setCurrency, formatListingPrice, ratesUnavailable],
+    () => ({ currency, setCurrency, formatListingPrice, ratesUnavailable, rates: rates ?? null }),
+    [currency, setCurrency, formatListingPrice, ratesUnavailable, rates],
   )
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
 }

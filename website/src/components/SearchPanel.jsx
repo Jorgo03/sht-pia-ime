@@ -4,6 +4,8 @@ import { BedDouble, Building2, Euro, MapPin, Ruler, Search as SearchIcon } from 
 import { useTranslation } from 'react-i18next'
 import { CITIES } from '@/src/features/properties/data/locations.js'
 import { HIGHLIGHT_CITIES } from '@/src/features/properties/lib/discovery.js'
+import { filterCurrency, fromEur } from '@/lib/currency.js'
+import { useCurrency } from '../features/currency'
 import { cityName, formatPrice, PROPERTY_TYPES } from '../lib/format'
 import Select from './Select'
 
@@ -48,6 +50,9 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage
   const navigate = useNavigate()
+  // Price options read in the chosen currency; the URL keeps euros (decision D).
+  const { currency, rates } = useCurrency()
+  const shown = filterCurrency(currency, rates)
   const [f, setF] = useState(() => initial ?? fieldsFrom(null))
   const set = (key) => (value) => setF((prev) => ({ ...prev, [key]: value, ...(key === 'deal' ? { max: '' } : {}) }))
 
@@ -159,7 +164,7 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
           <option value="">{t('web.search.any')}</option>
           {prices.map((n) => (
             <option key={n} value={n}>
-              {t('web.search.priceUpTo', { price: formatPrice(n, lang, 'EUR') })}
+              {t('web.search.priceUpTo', { price: `${shown === 'EUR' ? '' : '≈ '}${formatPrice(fromEur(n, currency, rates), lang, shown)}` })}
             </option>
           ))}
         </Field>

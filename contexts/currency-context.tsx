@@ -18,6 +18,8 @@ interface CurrencyValue {
    * rounded and marked "≈"; with no rate yet the listing's own is shown.
    */
   formatListingPrice: (amount: number | string | null | undefined, from: string | null | undefined) => string;
+  /** Units per euro once fetched (only after a currency is chosen); null before. */
+  rates: Record<string, number> | null;
 }
 
 const CurrencyContext = createContext<CurrencyValue | null>(null);
@@ -66,7 +68,10 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     [currency, rates, i18n.language],
   );
 
-  const value = useMemo(() => ({ currency, setCurrency, formatListingPrice }), [currency, setCurrency, formatListingPrice]);
+  const value = useMemo(
+    () => ({ currency, setCurrency, formatListingPrice, rates: rates ?? null }),
+    [currency, setCurrency, formatListingPrice, rates],
+  );
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>;
 }
 
@@ -74,6 +79,7 @@ const FALLBACK: CurrencyValue = {
   currency: null,
   setCurrency: () => {},
   formatListingPrice: (amount, from) => formatPrice(amount ?? 0, 'sq', from || 'EUR'),
+  rates: null,
 };
 
 export function useCurrency(): CurrencyValue {

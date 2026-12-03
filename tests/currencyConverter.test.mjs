@@ -38,3 +38,16 @@ test('a euro, dollar or pound price is also shown in lek; a lek price in euro', 
   assert.equal(secondCurrency(null), 'ALL');
   assert.equal(secondCurrency('ALL'), 'EUR');
 });
+
+test('filters in the display currency go back to euros for the query (decision D)', async () => {
+  const { filterCurrency, fromEur, toEur } = await import('../lib/currency.js');
+  assert.equal(filterCurrency('USD', rates), 'USD');
+  assert.equal(filterCurrency('USD', {}), 'EUR', 'no rate yet: euros');
+  assert.equal(filterCurrency(null, rates), 'EUR', 'as listed: euros');
+  assert.equal(fromEur(100000, 'ALL', rates), 9850000);
+  assert.equal(toEur(9850000, 'ALL', rates), 100000);
+  assert.equal(toEur(108000, 'USD', rates), 100000);
+  assert.equal(fromEur(100000, null, rates), 100000);
+  assert.equal(toEur('', 'USD', rates), null);
+  assert.equal(fromEur(null, 'USD', rates), null);
+});

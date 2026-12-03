@@ -233,3 +233,17 @@ test.describe('Bug-fix 6: unread badges', () => {
     await expect(page.getByRole('link', { name: 'Messages, 2 unread' })).toBeVisible();
   });
 });
+
+test.describe('Bug-fix 7: filters in the display currency', () => {
+  test('with dollars chosen, the price filter reads in $ and searches in euros', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('fho_currency', 'USD'));
+    await page.goto('/search?lang=en');
+    await page.locator('.results-tools button').first().click();
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog.getByText('($)')).toBeVisible();
+    await dialog.getByRole('textbox', { name: /max/i }).first().fill('125000');
+    await dialog.locator('button[type="submit"]').click();
+    // 125 000 $ at the test rate (1.25 $ per €) is 100 000 €.
+    await expect(page).toHaveURL(/[?&]max=100000(&|$)/);
+  });
+});
