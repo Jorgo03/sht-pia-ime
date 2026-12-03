@@ -34,8 +34,8 @@ export function useUnreadCounts() {
   const queryClient = useQueryClient()
   const userId = user?.id ?? null
   const instance = useId()
-  const notifications = useQuery({ queryKey: [...UNREAD_KEY, 'notifications', userId], queryFn: () => countNotifications(userId), enabled: !!userId, staleTime: 30_000 })
-  const messages = useQuery({ queryKey: [...UNREAD_KEY, 'messages', userId], queryFn: () => countMessages(userId), enabled: !!userId, staleTime: 30_000 })
+  const notifications = useQuery({ queryKey: [...UNREAD_KEY, 'notifications', userId], queryFn: () => countNotifications(userId), enabled: !!userId, staleTime: 30_000, refetchOnWindowFocus: true })
+  const messages = useQuery({ queryKey: [...UNREAD_KEY, 'messages', userId], queryFn: () => countMessages(userId), enabled: !!userId, staleTime: 30_000, refetchOnWindowFocus: true })
 
   useEffect(() => {
     if (!userId) return
