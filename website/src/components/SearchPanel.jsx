@@ -61,6 +61,19 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
     for (const [k, v] of Object.entries(f)) if (v) params.set(k, v)
     navigate(`/search${params.size ? `?${params}` : ''}`)
   }
+  // On the search page the deal tabs act at once, like "Sort by" (item 17);
+  // on Home they only set the search the button starts.
+  const pickDeal = (deal) => {
+    set('deal')(deal)
+    if (variant !== 'bar') return
+    // Only the deal changes in the address: the other filters, the order
+    // and the map view stay. The price list differs for rent, so max goes.
+    const next = new URLSearchParams(window.location.search)
+    if (deal) next.set('deal', deal)
+    else next.delete('deal')
+    next.delete('max')
+    navigate(`/search${next.size ? `?${next}` : ''}`, { replace: true })
+  }
 
   // The glass pill slides under the chosen option. Placed from the DOM, not
   // state, and re-placed when the labels change width (another language).
@@ -99,7 +112,7 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
           ['rent', t('detail.forRent')],
         ].map(([value, label]) => (
           <label key={value || 'all'} className={f.deal === value ? 'is-on' : ''}>
-            <input type="radio" name="deal" value={value} checked={f.deal === value} onChange={() => set('deal')(value)} />
+            <input type="radio" name="deal" value={value} checked={f.deal === value} onChange={() => pickDeal(value)} />
             {label}
           </label>
         ))}

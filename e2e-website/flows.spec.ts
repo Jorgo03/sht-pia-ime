@@ -346,3 +346,15 @@ test.describe('Bug-fix 16: site confirm dialog', () => {
     expect(browserBox).toBe(false);
   });
 });
+
+test.describe('Bug-fix 17: deal tabs on the search page', () => {
+  test('Rent applies at once and keeps the other filters and the order', async ({ page }) => {
+    await page.goto('/search?city=Tiran%C3%AB&sort=price_desc&lang=sq');
+    await page.locator('.sp-deal label', { hasText: 'Qira' }).click();
+    await expect(page).toHaveURL(/deal=rent/);
+    await expect(page).toHaveURL(/sort=price_desc/);
+    await expect(page).toHaveURL(/city=Tiran/);
+    await expect(page.getByText('Garsoniere me qera').first()).toBeVisible();
+    await expect(page.getByText('Vilë me oborr në Sauk')).toHaveCount(0);
+  });
+});
