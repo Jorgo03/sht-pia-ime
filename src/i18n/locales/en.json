@@ -625,7 +625,10 @@
         "publish": "How buyers reach you"
       }
     },
-    "tooManyImages": "You can add up to {{max}} photos."
+    "tooManyImages": "You can add up to {{max}} photos.",
+    "warnTitleRent": "The title says “for rent”, but this listing is for sale.",
+    "warnTitleSale": "The title says “for sale”, but this listing is for rent.",
+    "warnTitleCity": "The title names {{named}}, but the property is in {{picked}}."
   },
   "dashboard": {
     "title": "Property Dashboard",

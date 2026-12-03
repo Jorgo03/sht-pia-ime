@@ -582,7 +582,10 @@
         "publish": "Comment les acheteurs vous joignent"
       }
     },
-    "tooManyImages": "Vous pouvez ajouter jusqu'à {{max}} photos."
+    "tooManyImages": "Vous pouvez ajouter jusqu'à {{max}} photos.",
+    "warnTitleRent": "Le titre dit « à louer », mais l’annonce est une vente.",
+    "warnTitleSale": "Le titre dit « à vendre », mais l’annonce est une location.",
+    "warnTitleCity": "Le titre cite {{named}}, mais le bien se trouve à {{picked}}."
   },
   "dashboard": {
     "title": "Tableau de bord du bien",

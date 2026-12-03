@@ -64,6 +64,7 @@ import { AMENITIES } from '@/src/features/properties/lib/amenities';
 import { zonesFor } from '@/src/features/properties/lib/searchFilters';
 import { checkPin, cityLabel, findCity, orderCities } from '@/src/features/properties/lib/places';
 import { useReadableColumn, useResponsive } from '@/hooks/use-responsive';
+import { titleWarnings } from '@/src/features/properties/lib/listingChecks';
 
 /**
  * Multi-step listing wizard — the native counterpart to web's
@@ -303,6 +304,8 @@ function ListingWizard({ editId }: { editId?: string }) {
 
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<ListingForm>(INITIAL_FORM);
+  // The title against the deal and the city, as typed (never stored listings).
+  const warns = titleWarnings({ title: form.title_i18n.sq, listingType: form.listing_type, city: form.city });
   const [images, setImages] = useState<WizardImage[]>([]);
   const [video, setVideo] = useState<WizardVideo | null>(null);
   const [editState, setEditState] = useState<EditState>(isEdit ? 'loading' : 'ready');
@@ -824,6 +827,11 @@ function ListingWizard({ editId }: { editId?: string }) {
           }}
         />
         {errors.title ? <Text style={styles.errorText}>{errors.title}</Text> : null}
+        {warns.filter((w) => w.kind === 'deal').map((w) => (
+          <Text key="deal" style={styles.warnText} accessibilityLiveRegion="polite">
+            {t(w.says === 'rent' ? 'listing.warnTitleRent' : 'listing.warnTitleSale')}
+          </Text>
+        ))}
       </View>
 
       <View style={styles.fieldBlock}>
@@ -886,6 +894,11 @@ function ListingWizard({ editId }: { editId?: string }) {
           }}
         />
       </Labeled>
+      {warns.filter((w) => w.kind === 'city').map((w) => (
+        <Text key="city" style={styles.warnText} accessibilityLiveRegion="polite">
+          {t('listing.warnTitleCity', { named: cityLabel(w.says), picked: cityLabel(form.city) })}
+        </Text>
+      ))}
 
       {zonesFor(form.city).length > 0 ? (
         <Labeled styles={styles} label={t('listing.zone')}>
@@ -1612,6 +1625,8 @@ const createStyles = (colors: AtticoPalette) =>
     },
     hint: { fontFamily: Fonts?.sans, fontSize: 12, color: colors.textSecondary },
     errorText: { fontFamily: Fonts?.sans, fontSize: 12, color: colors.error },
+    // A title that contradicts the form: a warning, not an error.
+    warnText: { fontFamily: Fonts?.sans, fontSize: 12, color: colors.accentText },
 
     radioGroup: { flexDirection: 'row', gap: 8 },
     radioWrap: { flex: 1 },

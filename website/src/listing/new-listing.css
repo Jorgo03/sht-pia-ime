@@ -361,6 +361,12 @@
   font-size: 12px;
 }
 
+/* A title that contradicts the form: a warning, not an error. */
+.nl-warn {
+  color: var(--door-text);
+  font-size: 12px;
+}
+
 .nl-btn {
   display: flex;
   align-items: center;

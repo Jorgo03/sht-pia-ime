@@ -582,7 +582,10 @@
         "publish": "Come ti contattano gli acquirenti"
       }
     },
-    "tooManyImages": "Puoi aggiungere fino a {{max}} foto."
+    "tooManyImages": "Puoi aggiungere fino a {{max}} foto.",
+    "warnTitleRent": "Il titolo dice “in affitto”, ma l’annuncio è in vendita.",
+    "warnTitleSale": "Il titolo dice “in vendita”, ma l’annuncio è in affitto.",
+    "warnTitleCity": "Il titolo cita {{named}}, ma l’immobile è a {{picked}}."
   },
   "dashboard": {
     "title": "Dashboard immobile",

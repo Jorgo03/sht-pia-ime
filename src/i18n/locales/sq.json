@@ -625,7 +625,10 @@
         "publish": "Si ju kontaktojnë blerësit"
       }
     },
-    "tooManyImages": "Mund të shtosh deri në {{max}} foto."
+    "tooManyImages": "Mund të shtosh deri në {{max}} foto.",
+    "warnTitleRent": "Titulli thotë “me qira”, por njoftimi është për shitje.",
+    "warnTitleSale": "Titulli thotë “në shitje”, por njoftimi është me qira.",
+    "warnTitleCity": "Titulli përmend {{named}}, por prona është në {{picked}}."
   },
   "dashboard": {
     "title": "Paneli i pronës",

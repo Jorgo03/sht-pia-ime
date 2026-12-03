@@ -582,7 +582,10 @@
         "publish": "Cómo te contactan los compradores"
       }
     },
-    "tooManyImages": "Puedes añadir hasta {{max}} fotos."
+    "tooManyImages": "Puedes añadir hasta {{max}} fotos.",
+    "warnTitleRent": "El título dice «en alquiler», pero el anuncio es de venta.",
+    "warnTitleSale": "El título dice «en venta», pero el anuncio es de alquiler.",
+    "warnTitleCity": "El título nombra {{named}}, pero la propiedad está en {{picked}}."
   },
   "dashboard": {
     "title": "Dashboard de propiedad",

@@ -573,7 +573,10 @@
         "publish": "Wie Käufer Sie erreichen"
       }
     },
-    "tooManyImages": "Du kannst bis zu {{max}} Fotos hinzufügen."
+    "tooManyImages": "Du kannst bis zu {{max}} Fotos hinzufügen.",
+    "warnTitleRent": "Der Titel sagt „zur Miete“, aber das Angebot ist zum Kauf.",
+    "warnTitleSale": "Der Titel sagt „zum Kauf“, aber das Angebot ist zur Miete.",
+    "warnTitleCity": "Der Titel nennt {{named}}, die Immobilie liegt aber in {{picked}}."
   },
   "dashboard": {
     "title": "Immobilien-Dashboard",

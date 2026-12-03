@@ -591,7 +591,10 @@
         "publish": "Jak kupujący się z Tobą skontaktują"
       }
     },
-    "tooManyImages": "Możesz dodać maksymalnie {{max}} zdjęć."
+    "tooManyImages": "Możesz dodać maksymalnie {{max}} zdjęć.",
+    "warnTitleRent": "Tytuł mówi „na wynajem”, a ogłoszenie dotyczy sprzedaży.",
+    "warnTitleSale": "Tytuł mówi „na sprzedaż”, a ogłoszenie dotyczy wynajmu.",
+    "warnTitleCity": "Tytuł wymienia {{named}}, a nieruchomość jest w {{picked}}."
   },
   "dashboard": {
     "title": "Dashboard nieruchomości",

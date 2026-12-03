@@ -369,3 +369,14 @@ test.describe('Bug-fix 19: listing on the web, and the app link', () => {
     await expect(app).toHaveAttribute('href', '/#app');
   });
 });
+
+test.describe('Data cleanup: listing title checks', () => {
+  test.use({ signedIn: true });
+  test('a sale listing titled "me qira" gets a warning, not a block', async ({ page }) => {
+    await page.goto('/listing/new?lang=sq');
+    await page.locator('#nl-title').fill('Apartament 1+1 me qira');
+    await expect(page.locator('.nl-warn')).toHaveText('Titulli thotë “me qira”, por njoftimi është për shitje.');
+    await page.locator('#nl-title').fill('Apartament 1+1 në shitje');
+    await expect(page.locator('.nl-warn')).toHaveCount(0);
+  });
+});

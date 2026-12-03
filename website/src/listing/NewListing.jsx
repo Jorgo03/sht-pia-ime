@@ -29,6 +29,7 @@ import './map.css'
 import './new-listing.css'
 import Select from '../components/Select'
 import { formatPrice } from '@/src/lib/format.js'
+import { titleWarnings } from '@/src/features/properties/lib/listingChecks.js'
 
 const TIRANA_CENTER = [41.3275, 19.8187]
 
@@ -272,6 +273,8 @@ export default function NewListing() {
   const [draftRestored, setDraftRestored] = useState(Boolean(draft))
 
   const [form, setForm] = useState(draft?.form ? { ...INITIAL_FORM, ...draft.form } : INITIAL_FORM)
+  // The title against the deal and the city, as typed (never stored listings).
+  const warns = titleWarnings({ title: form.title_i18n.sq, listingType: form.listing_type, city: form.city })
 
   // Where the map should look: the selected road, or the city centre. Not
   // persisted with the draft — it is a camera position, not listing data, and
@@ -768,6 +771,9 @@ export default function NewListing() {
                 }
               />
               {errors.title && <span className="nl-error">{errors.title}</span>}
+              {warns.filter((w) => w.kind === 'deal').map((w) => (
+                <span key="deal" className="nl-warn" role="status">{t(w.says === 'rent' ? 'listing.warnTitleRent' : 'listing.warnTitleSale')}</span>
+              ))}
             </div>
             <div className="nl-field">
               <label htmlFor="nl-description">{t('listing.description')}</label>
@@ -799,6 +805,9 @@ export default function NewListing() {
                 {CITIES.map(c => <option key={c} value={c}>{cityLabel(c)}</option>)}
               </Select>
               {errors.city && <span className="nl-error">{errors.city}</span>}
+              {warns.filter((w) => w.kind === 'city').map((w) => (
+                <span key="city" className="nl-warn" role="status">{t('listing.warnTitleCity', { named: cityLabel(w.says), picked: cityLabel(form.city) })}</span>
+              ))}
             </div>
             {zonesFor(form.city).length > 0 && (
               <div className="nl-field">
