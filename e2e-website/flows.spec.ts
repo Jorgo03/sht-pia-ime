@@ -274,7 +274,8 @@ test.describe('Bug-fix 8: wanted home form', () => {
 test.describe('Bug-fix 9: viewing date', () => {
   test.use({ signedIn: true });
   test('the date field starts at now: past times cannot be picked', async ({ page }) => {
-    await page.goto(`/property/${LISTINGS[1].id}?lang=sq`);
+    // A listing the signed-in agent does not own: one cannot book a viewing of one's own.
+    await page.goto(`/property/${OWNER_LISTINGS[0].id}?lang=sq`);
     await page.getByRole('button', { name: /vizit/i }).first().click();
     const input = page.locator('dialog[open] input[type="datetime-local"]');
     const min = await input.getAttribute('min');
