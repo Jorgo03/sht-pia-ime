@@ -296,3 +296,32 @@ test.describe('Bug-fix 10: compare layout', () => {
     expect(new Set(widths.slice(1)).size).toBe(1);
   });
 });
+
+test.describe('Bug-fix 13: the Era button covers nothing', () => {
+  test.use({ signedIn: true });
+  for (const path of ['/', `/property/${OWNER_LISTINGS[0].id}`, '/account']) {
+    test(`at the bottom of ${path}`, async ({ page }) => {
+      await page.goto(`${path}${path.includes('?') ? '&' : '?'}lang=sq`);
+      await expect(page.locator('.era-launcher')).toBeVisible();
+      // Every interactive element the page has, scrolled into view one by one.
+      const covered = await page.evaluate(async () => {
+        const fabEl = document.querySelector('.era-launcher')!;
+        const out: string[] = [];
+        for (const el of [...document.querySelectorAll('main a, main button, main input, footer a, footer button')]) {
+          if (!(el as HTMLElement).offsetParent || el.closest('.era-launcher, .era-panel')) continue;
+          el.scrollIntoView({ block: 'end' });
+          await new Promise((r) => requestAnimationFrame(() => r(null)));
+          const f = fabEl.getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          if (r.right > f.left && r.left < f.right && r.bottom > f.top && r.top < f.bottom && r.bottom <= innerHeight) {
+            // Covered only if nothing can scroll it out from under the button.
+            const room = document.documentElement.scrollHeight - innerHeight - scrollY;
+            if (room < 1) out.push((el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40));
+          }
+        }
+        return out;
+      });
+      expect(covered).toEqual([]);
+    });
+  }
+});

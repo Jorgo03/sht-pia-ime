@@ -22,6 +22,15 @@ export default function EraLauncher() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  // Once the visitor scrolls, the desktop pill shrinks to Era's face, so it
+  // covers as little of the page as possible (item 13).
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 160)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const buttonRef = useRef(null)
   const inputRef = useRef(null)
   const panelRef = useRef(null)
@@ -110,7 +119,7 @@ export default function EraLauncher() {
       <button
         ref={buttonRef}
         type="button"
-        className={`era-launcher${open ? ' is-open' : ''}`}
+        className={`era-launcher${open ? ' is-open' : ''}${compact ? ' is-compact' : ''}`}
         onClick={() => (open ? close() : show())}
         aria-expanded={open}
         aria-label={open ? t('common.close') : t('era.cta')}

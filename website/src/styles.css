@@ -974,8 +974,13 @@ button.stat { cursor: pointer; font: inherit; }
 @media (min-width: 768px) {
   .era-launcher { right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); }
   .era-launcher-text { display: block; }
-  .era-launcher.is-open .era-launcher-text { display: none; }
+  .era-launcher.is-open .era-launcher-text, .era-launcher.is-compact .era-launcher-text { display: none; }
 }
+/* Room under the last thing on every page and in the footer, so nothing
+   clickable (a form field, a button, the store badges) sits under the Era
+   button (item 13). */
+main#main { padding-bottom: 88px; }
+.site-footer { padding-bottom: 88px; }
 
 .era-panel {
   position: fixed; z-index: 901; display: flex; flex-direction: column; overflow: hidden;
