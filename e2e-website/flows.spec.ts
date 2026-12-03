@@ -270,3 +270,16 @@ test.describe('Bug-fix 8: wanted home form', () => {
     });
   });
 });
+
+test.describe('Bug-fix 9: viewing date', () => {
+  test.use({ signedIn: true });
+  test('the date field starts at now: past times cannot be picked', async ({ page }) => {
+    await page.goto(`/property/${LISTINGS[1].id}?lang=sq`);
+    await page.getByRole('button', { name: /vizit/i }).first().click();
+    const input = page.locator('dialog[open] input[type="datetime-local"]');
+    const min = await input.getAttribute('min');
+    expect(min).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
+    // Within a day of now in any time zone, and not in the past by more than that.
+    expect(Math.abs(new Date(min!).getTime() - Date.now())).toBeLessThan(26 * 3600e3);
+  });
+});

@@ -59,13 +59,18 @@ function useRequireSignIn() {
   return () => navigate(`/login?next=${encodeURIComponent(pathname)}`)
 }
 
+/** An instant as Tirana wall time, in the datetime-local input's format. */
+function tiranaInputValue(d) {
+  const p = tiranaParts(d)
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}`
+}
+
 /** Next whole half hour, at least an hour ahead, as Tirana wall time for the input. */
 function defaultSlot() {
   const d = new Date(Date.now() + 60 * 60 * 1000)
   d.setMinutes(d.getMinutes() < 30 ? 30 : 60, 0, 0)
-  const p = tiranaParts(d)
-  const pad = (n) => String(n).padStart(2, '0')
-  return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}`
+  return tiranaInputValue(d)
 }
 
 function ViewingDialog({ open, onClose, property, agentId }) {
@@ -120,7 +125,8 @@ function ViewingDialog({ open, onClose, property, agentId }) {
           <>
             <label className="field">
               <span>{t('viewings.when')}</span>
-              <input type="datetime-local" value={when} step={1800} onChange={(e) => setWhen(e.target.value)} required />
+              {/* No past times in the picker (the database refuses them too). */}
+              <input type="datetime-local" value={when} min={tiranaInputValue(new Date())} step={1800} onChange={(e) => setWhen(e.target.value)} required />
               <span className="field-hint">{t('viewings.pickInTiranaTime')}</span>
             </label>
             <label className="field">
