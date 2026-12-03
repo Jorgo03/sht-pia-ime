@@ -99,7 +99,7 @@ export default function Property() {
       </div>
     )
   }
-  if (!p) return <NotFound title={t('web.property.gone')} hint={t('search.emptyHint')} />
+  if (!p) return <NotFound title={t('web.property.gone')} hint={t('detail.unavailableHint')} />
 
   const description = getLocalizedText(p.description_i18n, lang) || p.description
   const place = [p.address, p.zone, cityName(p.city, lang)].filter(Boolean).join(', ')
