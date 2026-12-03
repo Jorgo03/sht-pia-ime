@@ -210,6 +210,22 @@ Site URL stays the production website address. Then sign in once with each metho
 Google, LinkedIn) on the website and in the app, and tell Claude what happened; Claude cannot test
 sign-in on production with a real account.
 
+## Bug-fix pass 2026-12-03
+
+### M11.1 Delete the 3 photos of the removed "Ali Demi" listing: WAITING (after "approve prod")
+
+Migration `20261203092000_listing_owner_required.sql` deletes the orphaned listing
+83afd071… (owner decision B). Supabase does not let SQL delete Storage files, so its photos
+stay until removed by hand: dashboard → Storage → `property-images` → folder
+`99d8aac3-d36e-4622-aec0-b6ba6fc00af3` → select these three → Delete:
+
+- `1787058307991-ac4pmxz7xlc.jpeg`
+- `1787058308566-ljnk3jrerzm.jpg`
+- `1787058308885-vtiri2y725.jpeg`
+
+The folder belongs to an account that no longer exists; check nothing else in it is in use
+(a listing's photos) before deleting more than these three.
+
 ## Still open from earlier sessions (not Phase 0)
 
 - Google Maps keys: blocked because the Google Cloud project has no billing
