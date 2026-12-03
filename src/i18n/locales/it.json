@@ -1636,7 +1636,7 @@
     "loan": "Mutuo",
     "downPayment": "Anticipo",
     "interest": "Interessi totali",
-    "total": "Totale da pagare",
+    "total": "Totale del mutuo (mutuo + interessi)",
     "note": "Una stima, non un’offerta. Il tasso è un esempio: chiedi alla tua banca quello reale. Spese e assicurazioni escluse.",
     "invalid": "Inserisci valori validi."
   },

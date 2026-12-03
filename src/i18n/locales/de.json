@@ -1615,7 +1615,7 @@
     "loan": "Kredit",
     "downPayment": "Anzahlung",
     "interest": "Zinsen gesamt",
-    "total": "Gesamtbetrag",
+    "total": "Kredit gesamt (Kredit + Zinsen)",
     "note": "Eine Schätzung, kein Angebot. Der Zinssatz ist ein Beispiel: Fragen Sie Ihre Bank nach dem tatsächlichen. Ohne Gebühren und Versicherungen.",
     "invalid": "Bitte gültige Werte eingeben."
   },

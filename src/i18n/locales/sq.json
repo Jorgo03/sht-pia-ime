@@ -1615,7 +1615,7 @@
     "loan": "Kredia",
     "downPayment": "Kapari",
     "interest": "Interesi gjithsej",
-    "total": "Totali që paguan",
+    "total": "Totali i kredisë (kredia + interesi)",
     "note": "Vlerësim, jo ofertë. Interesi është shembull: pyesni bankën për normën e saktë. Pa tarifa dhe sigurime.",
     "invalid": "Plotësoni fushat me vlera të vlefshme."
   },

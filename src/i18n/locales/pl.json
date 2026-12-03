@@ -1657,7 +1657,7 @@
     "loan": "Kredyt",
     "downPayment": "Wkład własny",
     "interest": "Odsetki łącznie",
-    "total": "Łącznie do zapłaty",
+    "total": "Razem kredyt (kredyt + odsetki)",
     "note": "Szacunek, nie oferta. Oprocentowanie jest przykładowe: zapytaj bank o rzeczywiste. Bez opłat i ubezpieczeń.",
     "invalid": "Wpisz poprawne wartości."
   },

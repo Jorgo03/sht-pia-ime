@@ -1615,7 +1615,7 @@
     "loan": "Loan",
     "downPayment": "Down payment",
     "interest": "Total interest",
-    "total": "Total you pay",
+    "total": "Loan total (loan + interest)",
     "note": "An estimate, not an offer. The rate is an example: ask your bank for the real one. Fees and insurance not included.",
     "invalid": "Fill in the fields with valid values."
   },
