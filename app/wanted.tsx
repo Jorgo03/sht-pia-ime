@@ -24,6 +24,8 @@ interface WantedRow {
   id: string;
   city: string;
   listing_type: string;
+  /** Optional since 2026-12-03 (item 8). */
+  property_type?: string | null;
   max_price: number | null;
   min_bedrooms: number | null;
   notes: string | null;
@@ -58,7 +60,7 @@ export default function WantedBoardScreen() {
     queryFn: async ({ pageParam }) => {
       const { data, error } = await supabase
         .from('wanted_homes')
-        .select('id, city, listing_type, max_price, min_bedrooms, notes, created_at')
+        .select('id, city, listing_type, property_type, max_price, min_bedrooms, notes, created_at')
         .eq('status', 'open')
         .order('created_at', { ascending: false })
         .range(pageParam, pageParam + PAGE_SIZE - 1);
@@ -177,7 +179,7 @@ const WantedCard = memo(function WantedCard({ row, lang, styles, iconColor }: {
       <View style={styles.cardHead}>
         <MaterialIcons name="place" size={15} color={iconColor} />
         <Text style={styles.cardTitle} numberOfLines={1}>
-          {row.city} · {t(`listing.type.${row.listing_type}`, row.listing_type)}
+          {[row.city, row.property_type ? t(`search.${row.property_type}`) : null, t(`listing.type.${row.listing_type}`, row.listing_type)].filter(Boolean).join(' · ')}
         </Text>
         <Text style={styles.cardDate}>{date}</Text>
       </View>

@@ -2,11 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BedDouble, Building2, Euro, MapPin, Ruler, Search as SearchIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { CITIES } from '@/src/features/properties/data/locations.js'
-import { HIGHLIGHT_CITIES } from '@/src/features/properties/lib/discovery.js'
+import CityPicker from './CityPicker'
 import { filterCurrency, fromEur } from '@/lib/currency.js'
 import { useCurrency } from '../features/currency'
-import { cityName, formatPrice, PROPERTY_TYPES } from '../lib/format'
+import { formatPrice, PROPERTY_TYPES } from '../lib/format'
 import Select from './Select'
 
 const PRICES = {
@@ -89,11 +88,6 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
   }, [f.deal, lang])
 
   const prices = PRICES[f.deal === 'rent' ? 'rent' : 'sale']
-  // The market's main cities first, in market order (the same eight as the
-  // city pages), then every other city alphabetically.
-  const popular = HIGHLIGHT_CITIES.filter((name) => CITIES.some((c) => c.city === name))
-  const otherCities = CITIES.filter((c) => !popular.includes(c.city))
-    .sort((a, b) => cityName(a.city, lang).localeCompare(cityName(b.city, lang), lang))
 
   return (
     <form className={`search-panel is-${variant}`} onSubmit={submit} role="search">
@@ -111,31 +105,13 @@ export default function SearchPanel({ initial, variant = 'hero' }) {
         ))}
       </div>
       <div className="sp-fields">
-        <Field
-          icon={MapPin}
-          label={t('web.search.location')}
-          value={f.city}
-          onChange={set('city')}
-          searchable
-          searchLabel={t('web.search.findCity')}
-          noMatch={t('web.search.noCity')}
-        >
-          <option value="">{t('web.search.anyCity')}</option>
-          <optgroup label={t('web.search.popularCities')}>
-            {popular.map((name) => (
-              <option key={name} value={name}>
-                {cityName(name, lang)}
-              </option>
-            ))}
-          </optgroup>
-          <optgroup label={t('web.search.otherCities')}>
-            {otherCities.map((c) => (
-              <option key={c.id} value={c.city}>
-                {cityName(c.city, lang)}
-              </option>
-            ))}
-          </optgroup>
-        </Field>
+        <label className="sp-field">
+          <span className="sp-label">
+            <MapPin size={15} aria-hidden="true" />
+            {t('web.search.location')}
+          </span>
+          <CityPicker value={f.city} onChange={set('city')} anyLabel={t('web.search.anyCity')} />
+        </label>
         <Field icon={Building2} label={t('search.propertyType')} value={f.type} onChange={set('type')}>
           <option value="">{t('search.anyType')}</option>
           {PROPERTY_TYPES.map((type) => (

@@ -25,7 +25,7 @@ export default function Wanted() {
     queryFn: async ({ pageParam }) => {
       const { data, error } = await supabase
         .from('wanted_homes')
-        .select('id, city, listing_type, max_price, min_bedrooms, notes, created_at')
+        .select('id, city, listing_type, property_type, max_price, min_bedrooms, notes, created_at')
         .eq('status', 'open')
         .order('created_at', { ascending: false })
         .range(pageParam, pageParam + PAGE - 1)
@@ -84,7 +84,7 @@ export default function Wanted() {
               {rows.map((w) => (
                 <li key={w.id} className="viewing">
                   <div className="viewing-top">
-                    <strong>{cityName(w.city, lang)} · {t(`search.${w.listing_type}`, { defaultValue: w.listing_type })}</strong>
+                    <strong>{[cityName(w.city, lang), w.property_type && t(`search.${w.property_type}`), t(`search.${w.listing_type}`, { defaultValue: w.listing_type })].filter(Boolean).join(' · ')}</strong>
                     <time dateTime={w.created_at} className="muted">{formatRelativeTime(w.created_at, lang)}</time>
                   </div>
                   <p className="muted">

@@ -4,11 +4,14 @@ import { Bell, BellOff, Mail, Plus, Search, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { countMatches, markSeen, newMatchCount, setEmailAlerts } from '@/src/features/saved-searches/lib/matches.js'
 import { FORM_LIMITS, inIntRange } from '@/src/lib/formLimits.js'
-import { CITIES } from '@/src/features/properties/data/locations.js'
+import { filterCurrency, toEur } from '@/lib/currency.js'
+import { useCurrency } from '../features/currency'
+import CityPicker from '../components/CityPicker'
+import Select from '../components/Select'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorState } from '../components/States'
-import { cityName, formatPrice } from '../lib/format'
+import { cityName, formatPrice, PROPERTY_TYPES } from '../lib/format'
 
 // Saved searches and wanted homes, as in the app (app/saved-searches/index.tsx):
 // two tabs, each with its own form, alerts and new-match counts.
@@ -38,7 +41,9 @@ export default function SavedSearches() {
   const [wanted, setWanted] = useState([])
   const [flash, setFlash] = useState(false)
   const [saving, setSaving] = useState(false)
-  const [form, setForm] = useState({ name: '', city: '', type: 'sale', maxPrice: '', minBeds: '', notes: '' })
+  const [form, setForm] = useState({ name: '', city: '', type: 'sale', propertyType: '', maxPrice: '', minBeds: '', notes: '' })
+  const { currency, rates } = useCurrency()
+  const budgetCurrency = filterCurrency(currency, rates)
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
   const load = useCallback(async () => {
@@ -90,19 +95,23 @@ export default function SavedSearches() {
   const submitWanted = async (e) => {
     e.preventDefault()
     if (!form.city.trim()) return
-    if (!inIntRange(form.maxPrice, 1, FORM_LIMITS.maxPrice) || !inIntRange(form.minBeds, 0, FORM_LIMITS.maxBedrooms)) return fail()
+    // The budget is typed in the chosen currency and stored in euros, the
+    // unit the matching compares in (decision D).
+    const maxEur = form.maxPrice ? toEur(form.maxPrice, currency, rates) : null
+    if ((maxEur != null && !inIntRange(maxEur, 1, FORM_LIMITS.maxPrice)) || !inIntRange(form.minBeds, 0, FORM_LIMITS.maxBedrooms)) return fail()
     setSaving(true)
     const { error } = await supabase.from('wanted_homes').insert({
       client_id: user.id,
       city: form.city.trim(),
       listing_type: form.type,
-      max_price: form.maxPrice ? Number(form.maxPrice) : null,
+      property_type: form.propertyType || null,
+      max_price: maxEur,
       min_bedrooms: form.minBeds ? Number(form.minBeds) : null,
       notes: form.notes.trim() || null,
     })
     setSaving(false)
     if (error) return fail()
-    setForm({ name: '', city: '', type: 'sale', maxPrice: '', minBeds: '', notes: '' })
+    setForm({ name: '', city: '', type: 'sale', propertyType: '', maxPrice: '', minBeds: '', notes: '' })
     setFormOpen(false)
     load()
   }
@@ -119,16 +128,12 @@ export default function SavedSearches() {
     apply()
   }
 
-  const cities = [...CITIES].sort((a, b) => cityName(a.city, lang).localeCompare(cityName(b.city, lang), lang))
+  // The same city chooser as search, so the stored name is the canonical one
+  // properties.city uses and matching never fails on "Tirane" vs "Tiranë".
   const cityField = (
     <label className="field">
       <span>{t('listing.city')}</span>
-      <input list="city-list" className="input" value={form.city} onChange={set('city')} maxLength={80} required={tab === 'wanted'} />
-      <datalist id="city-list">
-        {cities.map((c) => (
-          <option key={c.id} value={c.city}>{cityName(c.city, lang)}</option>
-        ))}
-      </datalist>
+      <CityPicker className="input" value={form.city} onChange={(city) => setForm((f) => ({ ...f, city }))} anyLabel={tab === 'wanted' ? null : t('web.search.anyCity')} aria-label={t('listing.city')} />
     </label>
   )
   const typeField = (
@@ -173,7 +178,16 @@ export default function SavedSearches() {
           {tab === 'wanted' && (
             <>
               <label className="field">
-                <span>{t('addSheet.maxPrice')}</span>
+                <span>{t('search.propertyType')}</span>
+                <Select className="input" value={form.propertyType} onChange={set('propertyType')} aria-label={t('search.propertyType')}>
+                  <option value="">{t('search.anyType')}</option>
+                  {PROPERTY_TYPES.map((type) => (
+                    <option key={type} value={type}>{t(`search.${type}`)}</option>
+                  ))}
+                </Select>
+              </label>
+              <label className="field">
+                <span>{t('addSheet.maxPrice')} ({budgetCurrency === 'EUR' ? '€' : budgetCurrency})</span>
                 <input className="input" inputMode="numeric" value={form.maxPrice} onChange={set('maxPrice')} />
               </label>
               <label className="field">

@@ -247,3 +247,26 @@ test.describe('Bug-fix 7: filters in the display currency', () => {
     await expect(page).toHaveURL(/[?&]max=100000(&|$)/);
   });
 });
+
+test.describe('Bug-fix 8: wanted home form', () => {
+  test.use({ signedIn: true });
+  test('city from the picker, a property type, and the budget stored in euros', async ({ page, writes }) => {
+    await page.goto('/saved-searches?tab=wanted&lang=sq');
+    await page.getByRole('button', { name: /Shtëpi e kërkuar|kërkesë|E re/i }).first().click();
+    const form = page.locator('form.panel');
+    await form.locator('.sel-trigger').first().click();
+    const box = page.getByRole('combobox', { name: 'Kërko qytetin…' });
+    if (!(await box.evaluate((el) => el === document.activeElement))) await box.click();
+    await box.fill('tirane');
+    await box.press('Enter');
+    await form.getByRole('combobox', { name: /Lloji/ }).click();
+    await page.getByRole('option', { name: 'Vilë' }).click();
+    await form.locator('input[inputmode="numeric"]').first().fill('250000');
+    await form.locator('button[type="submit"]').click();
+    await expect.poll(() => writes.find((w) => w.table === 'wanted_homes')?.body ?? null).toMatchObject({
+      city: 'Tiranë',
+      property_type: 'villa',
+      max_price: 250000,
+    });
+  });
+});

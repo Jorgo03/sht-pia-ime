@@ -37,6 +37,16 @@ import { countMatches, markSeen, newMatchCount, setEmailAlerts } from '@/src/fea
 import { sheetColumn } from '@/constants/web-frame';
 import { FORM_LIMITS, inIntRange } from '@/src/lib/formLimits';
 import { useReadableColumn } from '@/hooks/use-responsive';
+import { SelectField } from '@/components/ui/select-field';
+import { useCurrency } from '@/contexts/currency-context';
+import { filterCurrency, toEur } from '@/lib/currency';
+import LOCATIONS from '@/src/features/properties/data/locations';
+import { cityLabel, findCity, orderCities } from '@/src/features/properties/lib/places';
+
+// Canonical city names in the app's order, as in the search filters: the
+// wanted home stores the same spelling as properties.city (item 8).
+const CITY_NAMES: string[] = orderCities((LOCATIONS as { city: string }[]).map((l) => l.city));
+const PROPERTY_TYPES = ['apartment', 'house', 'villa', 'land', 'commercial', 'office', 'garage'] as const;
 
 // Email alerts are offered only once sending is configured (docs/LAUNCH_TASKS.md F13).
 const EMAIL_ALERTS = process.env.EXPO_PUBLIC_EMAIL_ALERTS === 'true';
@@ -117,6 +127,9 @@ export default function SavedSearchesScreen() {
   // New-wanted form fields
   const [wantedCity, setWantedCity] = useState('');
   const [wantedType, setWantedType] = useState<ListingType>('sale');
+  const [wantedPropertyType, setWantedPropertyType] = useState('');
+  const { currency, rates } = useCurrency();
+  const budgetCurrency = filterCurrency(currency, rates);
   const [wantedMaxPrice, setWantedMaxPrice] = useState('');
   const [wantedMinBeds, setWantedMinBeds] = useState('');
   const [wantedNotes, setWantedNotes] = useState('');
@@ -257,7 +270,9 @@ export default function SavedSearchesScreen() {
   const submitWanted = async () => {
     if (!wantedCity.trim() || !user) return;
     // The same ranges the database checks (wanted_homes_*_range).
-    if (!inIntRange(wantedMaxPrice, 1, FORM_LIMITS.maxPrice) || !inIntRange(wantedMinBeds, 0, FORM_LIMITS.maxBedrooms)) {
+    // Typed in the chosen currency, stored in euros: the unit matching uses (decision D).
+    const maxEur = wantedMaxPrice ? toEur(wantedMaxPrice, currency, rates) : null;
+    if ((maxEur != null && !inIntRange(maxEur, 1, FORM_LIMITS.maxPrice)) || !inIntRange(wantedMinBeds, 0, FORM_LIMITS.maxBedrooms)) {
       return flashError();
     }
     setSaving(true);
@@ -265,13 +280,15 @@ export default function SavedSearchesScreen() {
       client_id: user.id,
       city: wantedCity.trim(),
       listing_type: wantedType,
-      max_price: wantedMaxPrice ? Number(wantedMaxPrice) : null,
+      property_type: wantedPropertyType || null,
+      max_price: maxEur,
       min_bedrooms: wantedMinBeds ? Number(wantedMinBeds) : null,
       notes: wantedNotes.trim() || null,
     });
     setSaving(false);
     if (error) return flashError();
     setWantedCity('');
+    setWantedPropertyType('');
     setWantedMaxPrice('');
     setWantedMinBeds('');
     setWantedNotes('');
@@ -544,13 +561,26 @@ export default function SavedSearchesScreen() {
                 </>
               ) : (
                 <>
-                  <TextInput
-                    style={styles.input}
-                    placeholder={t('listing.city')}
-                    placeholderTextColor={colors.textSecondary}
+                  <SelectField
+                    variant="form"
                     value={wantedCity}
-                    maxLength={FORM_LIMITS.city}
-                    onChangeText={setWantedCity}
+                    placeholder={t('listing.city')}
+                    accessibilityLabel={t('listing.city')}
+                    options={CITY_NAMES.map((city) => ({ value: city, label: cityLabel(city), keys: findCity(city)?.keys ?? [] }))}
+                    searchable
+                    onChange={setWantedCity}
+                  />
+                  <SelectField
+                    variant="form"
+                    icon="home-work"
+                    value={wantedPropertyType}
+                    placeholder={t('search.anyType')}
+                    accessibilityLabel={t('search.propertyType')}
+                    options={[
+                      { value: '', label: t('search.anyType') },
+                      ...PROPERTY_TYPES.map((type) => ({ value: type, label: t(`search.${type}`) })),
+                    ]}
+                    onChange={setWantedPropertyType}
                   />
                   <View style={styles.toggleRow}>
                     {(['sale', 'rent'] as const).map((typ) => (
@@ -569,7 +599,7 @@ export default function SavedSearchesScreen() {
                   <View style={styles.rowInputs}>
                     <TextInput
                       style={[styles.input, styles.rowInput]}
-                      placeholder={t('addSheet.maxPrice')}
+                      placeholder={`${t('addSheet.maxPrice')} (${budgetCurrency === 'EUR' ? '€' : budgetCurrency})`}
                       placeholderTextColor={colors.textSecondary}
                       value={wantedMaxPrice}
                       onChangeText={setWantedMaxPrice}
