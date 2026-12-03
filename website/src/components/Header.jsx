@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Bell, Heart, Menu, MessageCircle, UserRound, X } from 'lucide-react'
+import { badgeText, useUnreadCounts } from '../features/unread'
 import { useTranslation } from 'react-i18next'
 import Logo from './Logo'
 import LanguageSelect from './LanguageSelect'
@@ -12,6 +13,7 @@ export default function Header({ overHero, dark = false }) {
   const { session, profile } = useAuth()
   const isAgent = profile?.role === 'agent'
   const { pathname, search } = useLocation()
+  const unread = useUnreadCounts()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const menuButton = useRef(null)
@@ -79,13 +81,25 @@ export default function Header({ overHero, dark = false }) {
           ))}
         </nav>
         {session && (
-          <Link to="/notifications" className="nav-icon nav-bell" aria-label={t('notifications.headlinePre') + ' ' + t('notifications.headlineEm')} aria-current={pathname === '/notifications' ? 'page' : undefined}>
+          <Link
+            to="/notifications"
+            className="nav-icon nav-bell"
+            aria-label={`${t('notifications.headlinePre')} ${t('notifications.headlineEm')}${unread.notifications ? `, ${t('web.unread', { count: unread.notifications })}` : ''}`}
+            aria-current={pathname === '/notifications' ? 'page' : undefined}
+          >
             <Bell size={20} aria-hidden="true" />
+            {unread.notifications > 0 && <span className="nav-badge" aria-hidden="true">{badgeText(unread.notifications)}</span>}
           </Link>
         )}
         {session && (
-          <Link to="/messages" className="nav-icon" aria-label={t('common.messages')} aria-current={pathname.startsWith('/messages') ? 'page' : undefined}>
+          <Link
+            to="/messages"
+            className="nav-icon"
+            aria-label={`${t('common.messages')}${unread.messages ? `, ${t('web.unread', { count: unread.messages })}` : ''}`}
+            aria-current={pathname.startsWith('/messages') ? 'page' : undefined}
+          >
             <MessageCircle size={20} aria-hidden="true" />
+            {unread.messages > 0 && <span className="nav-badge" aria-hidden="true">{badgeText(unread.messages)}</span>}
           </Link>
         )}
         <Link to="/favorites" className="nav-icon" aria-label={t('favourites.title')} aria-current={pathname === '/favorites' ? 'page' : undefined}>

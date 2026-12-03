@@ -1503,7 +1503,11 @@
     "listing": {
       "openChat": "Сообщение отправлено. Открыть переписку",
       "openCompare": "Сравнить ({{n}})"
-    }
+    },
+    "unread_one": "{{count}} непрочитанное",
+    "unread_few": "{{count}} непрочитанных",
+    "unread_many": "{{count}} непрочитанных",
+    "unread_other": "{{count}} непрочитанного"
   },
   "dataExport": {
     "sheetSummary": "Сводка",

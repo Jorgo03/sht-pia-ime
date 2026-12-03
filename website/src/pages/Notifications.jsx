@@ -6,6 +6,8 @@ import { notificationCopy, notificationRoute } from '@/src/features/notification
 import { formatRelativeTime } from '@/src/lib/format.js'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
+import { useQueryClient } from '@tanstack/react-query'
+import { invalidateUnread } from '../features/unread'
 import { EmptyState, ErrorState } from '../components/States'
 import BrowserNotifyToggle from '../components/BrowserNotifyToggle'
 
@@ -15,6 +17,7 @@ const PAGE = 30
 // mark one or all read, live updates, and a tap opens what it is about.
 export default function Notifications() {
   const { t, i18n } = useTranslation()
+  const queryClient = useQueryClient()
   const lang = i18n.resolvedLanguage
   const { user, ready } = useAuth()
   const navigate = useNavigate()
@@ -89,6 +92,7 @@ export default function Notifications() {
     setWriteFailed(false)
     setItems((l) => l.map((n) => (n.id === id ? { ...n, read_at: at } : n)))
     const { error } = await supabase.from('notifications').update({ read_at: at }).eq('id', id)
+    invalidateUnread(queryClient)
     if (error) {
       setItems((l) => l.map((n) => (n.id === id && n.read_at === at ? { ...n, read_at: null } : n)))
       setWriteFailed(true)
@@ -99,6 +103,7 @@ export default function Notifications() {
     setWriteFailed(false)
     setItems((l) => l.map((n) => (n.read_at ? n : { ...n, read_at: at })))
     const { error } = await supabase.from('notifications').update({ read_at: at }).eq('user_id', user.id).is('read_at', null)
+    invalidateUnread(queryClient)
     if (error) {
       setItems((l) => l.map((n) => (n.read_at === at ? { ...n, read_at: null } : n)))
       setWriteFailed(true)

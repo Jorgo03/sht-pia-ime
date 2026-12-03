@@ -1491,7 +1491,10 @@
     "listing": {
       "openChat": "Messaggio inviato. Apri la conversazione",
       "openCompare": "Confronta ({{n}})"
-    }
+    },
+    "unread_one": "{{count}} non letto",
+    "unread_other": "{{count}} non letti",
+    "unread_many": "{{count}} non letti"
   },
   "dataExport": {
     "sheetSummary": "Riepilogo",

@@ -1503,7 +1503,11 @@
     "listing": {
       "openChat": "Wiadomość wysłana. Otwórz rozmowę",
       "openCompare": "Porównaj ({{n}})"
-    }
+    },
+    "unread_one": "{{count}} nieprzeczytana",
+    "unread_few": "{{count}} nieprzeczytane",
+    "unread_many": "{{count}} nieprzeczytanych",
+    "unread_other": "{{count}} nieprzeczytanych"
   },
   "dataExport": {
     "sheetSummary": "Podsumowanie",

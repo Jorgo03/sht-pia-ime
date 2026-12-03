@@ -1479,7 +1479,9 @@
     "listing": {
       "openChat": "Message sent. Open the conversation",
       "openCompare": "Compare ({{n}})"
-    }
+    },
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread"
   },
   "dataExport": {
     "sheetSummary": "Summary",

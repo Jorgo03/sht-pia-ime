@@ -86,6 +86,9 @@ button, select, input { font: inherit; color: inherit; }
 .sel-option svg { flex: none; }
 .sel-option[aria-disabled="true"] { opacity: 0.45; cursor: default; }
 .sel-options { margin: 0; padding: 0; list-style: none; }
+/* Unread count on the header's bell and chat icons. */
+.nav-icon { position: relative; }
+.nav-badge { position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--door); color: #fff; font: 700 11px/18px var(--font-ui); text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }
 /* Mortgage calculator (listing page and /mortgage). */
 .mortgage { display: grid; gap: var(--s4); }
 .mortgage-page { max-width: 760px; }

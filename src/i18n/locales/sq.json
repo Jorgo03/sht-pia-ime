@@ -1479,7 +1479,9 @@
     "listing": {
       "openChat": "Mesazhi u dërgua. Hape bisedën",
       "openCompare": "Krahaso ({{n}})"
-    }
+    },
+    "unread_one": "{{count}} e palexuar",
+    "unread_other": "{{count}} të palexuara"
   },
   "dataExport": {
     "sheetSummary": "Përmbledhje",

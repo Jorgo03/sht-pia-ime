@@ -209,3 +209,27 @@ test.describe('Bug-fix 4: search map view', () => {
     expect(await page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'))).toBe(before);
   });
 });
+
+test.describe('Bug-fix 6: unread badges', () => {
+  test.use({ signedIn: true });
+  test('the bell and the chat icon show their unread counts', async ({ page }) => {
+    const cors = { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range' };
+    // Registered after the shared backend, so these two answers win.
+    await page.route('**/rest/v1/notifications*', (route) =>
+      route.request().method() === 'HEAD'
+        ? route.fulfill({ status: 200, headers: { ...cors, 'content-range': '*/3' }, body: '' })
+        : route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '[]' }),
+    );
+    await page.route('**/rest/v1/conversations*unread*', (route) =>
+      route.fulfill({
+        status: 200,
+        headers: cors,
+        contentType: 'application/json',
+        body: JSON.stringify([{ client_id: 'x', agent_id: 'e2e00000-0000-4000-a000-0000000000a1', unread_for_client: 0, unread_for_agent: 2 }]),
+      }),
+    );
+    await page.goto('/?lang=en');
+    await expect(page.locator('.nav-bell .nav-badge')).toHaveText('3');
+    await expect(page.getByRole('link', { name: 'Messages, 2 unread' })).toBeVisible();
+  });
+});
