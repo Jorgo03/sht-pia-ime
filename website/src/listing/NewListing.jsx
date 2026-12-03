@@ -949,7 +949,7 @@ export default function NewListing() {
               </div>
               <div className="nl-field">
                 <label htmlFor="nl-year">{t('listing.yearBuilt')}</label>
-                <input id="nl-year" type="number" min={MIN_YEAR} max={MAX_YEAR} value={form.year_built} onChange={e => update('year_built', e.target.value)} placeholder="2024" />
+                <input id="nl-year" type="number" min={MIN_YEAR} max={MAX_YEAR} value={form.year_built} onChange={e => update('year_built', e.target.value)} />
                 {errors.year_built && <span className="nl-error">{errors.year_built}</span>}
               </div>
             </div>

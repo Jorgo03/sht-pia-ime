@@ -1047,7 +1047,7 @@ function ListingWizard({ editId }: { editId?: string }) {
       <Labeled styles={styles} label={t('listing.yearBuilt')} error={errors.year_built}>
         <Field
           icon="event"
-          placeholder="2024"
+          // Empty: a grey "2024" read as a filled-in year (item 15).
           keyboardType="number-pad"
           value={form.year_built}
           onChangeText={(val) => {
