@@ -284,3 +284,15 @@ test.describe('Bug-fix 9: viewing date', () => {
     expect(Math.abs(new Date(min!).getTime() - Date.now())).toBeLessThan(26 * 3600e3);
   });
 });
+
+test.describe('Bug-fix 10: compare layout', () => {
+  test('the homes get equal columns whatever their photos', async ({ page }) => {
+    const ids = LISTINGS.slice(0, 3).map((l) => l.id);
+    await page.addInitScript((v) => localStorage.setItem('fho_compare_ids', v), JSON.stringify(ids));
+    await page.goto('/compare?lang=sq');
+    const cells = page.locator('.compare thead tr > *');
+    await expect(cells).toHaveCount(4);
+    const widths = await cells.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
+    expect(new Set(widths.slice(1)).size).toBe(1);
+  });
+});

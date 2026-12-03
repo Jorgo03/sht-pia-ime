@@ -627,12 +627,15 @@ html.no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* Compare */
 .compare-scroll { overflow-x: auto; display: grid; gap: var(--s4); justify-items: start; }
-.compare { border-collapse: collapse; min-width: 640px; width: 100%; }
+/* Fixed layout: every home gets the same width, whatever its photo's shape (a portrait photo no longer widens its column). */
+.compare { border-collapse: collapse; min-width: 640px; width: 100%; table-layout: fixed; }
 .compare.is-skeleton { min-height: 320px; background: var(--stone); border-radius: var(--r-m); animation: pulse 1.4s ease-in-out infinite; }
 .compare th, .compare td { padding: var(--s3); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .compare tbody th { color: var(--muted); font-weight: 600; font-size: 14px; width: 160px; }
+/* With the fixed layout the first row sets the widths: the label column stays narrow, the homes share the rest. */
+.compare thead tr > :first-child { width: 160px; }
 .compare-home { position: relative; display: grid; gap: var(--s2); }
-.compare-home img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); }
+.compare-home img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); }
 .compare-home a { font-weight: 700; text-decoration: none; }
 .compare-home .nav-icon { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; background: var(--paper); }
 .compare-add { display: grid; place-items: center; gap: var(--s2); min-height: 160px; border: 1.5px dashed var(--line); border-radius: var(--r-s); text-decoration: none; font-weight: 700; color: var(--muted); }
