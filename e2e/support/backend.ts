@@ -240,6 +240,15 @@ export async function mockBackend(page: Page, { signedIn = false, writes = [] as
           agency_name: agent?.agency_name ?? null,
         }]);
       }
+      if (url.pathname === '/rest/v1/rpc/agent_directory') {
+        // As migration 20261203091000: every agent account with its live
+        // listing count, also one with none (the second, office-less agent).
+        const live = store.filter((l) => l.agent_id === AGENT.id && l.status === 'active').length;
+        return json(route, 200, [
+          { id: AGENT.id, full_name: AGENT.full_name, agency_name: AGENT.agency_name, avatar_url: AGENT.avatar_url, role: 'agent', listings: live },
+          { id: 'e2e00000-0000-4000-a000-0000000000a2', full_name: 'Agjent Pa Prona', agency_name: null, avatar_url: null, role: 'agent', listings: 0 },
+        ]);
+      }
       if (url.pathname === '/rest/v1/rpc/public_profile') {
         // As migration 20261111230117: an agent to anyone, a client to the
         // agent they talk to (signed in here) or to anyone when they publish an

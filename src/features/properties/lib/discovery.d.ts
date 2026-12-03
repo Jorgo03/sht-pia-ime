@@ -14,6 +14,9 @@ export interface AgentEntry {
 export declare const HIGHLIGHT_CITIES: string[];
 export declare const CITY_SLUGS: Record<string, string>;
 export declare function cityForSlug(slug: string | undefined): string | null;
+export declare function directoryEntries(
+  rows: { id: string; full_name: string | null; agency_name: string | null; avatar_url: string | null; listings: number | string | null }[] | null,
+): AgentEntry[];
 export interface Beach { slug: string; name: string; city: string; zone: string }
 export declare const BEACHES: readonly Beach[];
 export declare function beachForSlug(slug: string | undefined): Beach | null;

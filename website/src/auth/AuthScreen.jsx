@@ -156,7 +156,7 @@ export default function AuthScreen({ start = 'signin' }) {
   const providers = useProviders()
 
   const [isSignUp, setIsSignUp] = useState(start === 'signup')
-  const [role, setRole] = useState(params.get('role') === 'agent' ? 'agent' : 'buyer')
+  const [role, setRole] = useState(params.get('role') === 'agent' ? 'agent' : 'client')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -737,7 +737,7 @@ export default function AuthScreen({ start = 'signin' }) {
         <div className="a-glass">
           <div className="a-roles" role="radiogroup" aria-label={t('web.auth.accountType')}>
             {[
-              ['buyer', 'person', t('auth.roleClient')],
+              ['client', 'person', t('auth.roleClient')],
               ['agent', 'businessCenter', t('auth.roleAgent')],
             ].map(([value, icon, label]) => (
               <button key={value} type="button" role="radio" aria-checked={role === value} className={role === value ? 'is-on' : ''} onClick={() => setRole(value)}>

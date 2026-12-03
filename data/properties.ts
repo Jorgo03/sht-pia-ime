@@ -1,8 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import {
+  directoryEntries,
   HIGHLIGHT_CITIES,
-  joinAgents,
-  tallyAgents,
   type AgentEntry,
   type CityTile,
 } from '@/src/features/properties/lib/discovery';
@@ -142,30 +141,15 @@ export async function getCityTiles(): Promise<CityTile[]> {
   );
 }
 
-/** Bounds the scan behind the directory, and the profiles asked for after it. */
-const AGENT_SCAN_LIMIT = 1000;
-
 /**
- * Agencies and agents with live listings. Built from the listings because
- * `profiles.role` is not readable by signed-out visitors, and because a
- * directory entry with nothing to show is no use to anyone.
+ * Every agent and agency account, also those with no live listing yet (owner
+ * decision C, 2026-12-03), from agent_directory(): profiles.role is not
+ * readable by signed-out visitors, so the database lists them.
  */
 export async function getAgentDirectory(): Promise<AgentEntry[]> {
-  const { data, error } = await supabase
-    .from('properties')
-    .select('agent_id')
-    .eq('status', 'active')
-    .not('agent_id', 'is', null)
-    .limit(AGENT_SCAN_LIMIT);
+  const { data, error } = await supabase.rpc('agent_directory', { p_limit: 500 });
   if (error) throw error;
-  const tally = tallyAgents(data);
-  if (tally.length === 0) return [];
-  const { data: profiles, error: profilesError } = await supabase
-    .from('profiles')
-    .select('id, full_name, agency_name, avatar_url')
-    .in('id', tally.map((a) => a.id));
-  if (profilesError) throw profilesError;
-  return joinAgents(tally, profiles);
+  return directoryEntries(data);
 }
 
 /** What the comparison shows beyond a card's columns. */

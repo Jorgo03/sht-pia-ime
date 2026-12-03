@@ -112,7 +112,7 @@ export function AuthProvider({ children }) {
     return { error }
   }, [])
 
-  // role is 'buyer' or 'agent', as in the app; an agent's office name is
+  // role is 'client' or 'agent', as in the app; an agent's office name is
   // required by the form and stored as agency_name by the signup trigger.
   const signUp = useCallback(async ({ email, password, role, fullName, agencyName, language }) => {
     const { data, error } = await supabase.auth.signUp({
@@ -199,7 +199,7 @@ export function useAuth() {
 /** What the handle_new_user trigger reads from a new account's metadata. */
 function signupData({ role, fullName, agencyName, language }) {
   return {
-    role: role === 'agent' ? 'agent' : 'buyer',
+    role: role === 'agent' ? 'agent' : 'client',
     full_name: fullName || undefined,
     agency_name: role === 'agent' ? agencyName || undefined : undefined,
     preferred_language: isLanguage(language) ? language : undefined,

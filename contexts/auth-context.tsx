@@ -129,7 +129,7 @@ function oauthDebug(label: string, data?: Record<string, unknown>) {
   debugWarn('oauth', `${label} ${data ? JSON.stringify(data) : ''}`);
 }
 
-type Role = 'buyer' | 'agent';
+type Role = 'client' | 'agent';
 
 interface SignUpOptions {
   role?: Role;
@@ -240,7 +240,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Mirrors web's AuthContext.applyPendingRole. OAuth and email-code signups
   // can't carry the role toggle through the provider/magic-link redirect, so
-  // handle_new_user always defaults them to 'buyer' — profile.tsx stashes the
+  // handle_new_user always defaults them to 'client' — profile.tsx stashes the
   // chosen role in AsyncStorage right before those two flows start (see
   // handleProvider/handleSendOtp), and this applies it once, only to an
   // account created moments ago. Signing in again later never rewrites an
@@ -256,7 +256,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       return currentProfile;
     }
-    if (pending !== 'agent' && pending !== 'buyer') return currentProfile;
+    // 'buyer' is the old name for client, still stashed by an older build.
+    if (pending === 'buyer') pending = 'client';
+    if (pending !== 'agent' && pending !== 'client') return currentProfile;
     if (!currentProfile || currentProfile.role === pending) return currentProfile;
     const isNewAccount =
       !!user.created_at && Date.now() - new Date(user.created_at).getTime() < 5 * 60 * 1000;
@@ -400,7 +402,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: {
         data: {
-          role: options?.role ?? 'buyer',
+          role: options?.role ?? 'client',
           full_name: options?.full_name,
           agency_name: options?.agency_name,
         },

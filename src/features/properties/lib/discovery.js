@@ -79,6 +79,22 @@ export function joinAgents(tally, profiles) {
   })
 }
 
+/**
+ * Directory entries from agent_directory() rows (every agent and agency
+ * account, also those with no live listing): the office name as the title
+ * with the person under it, or the person alone. Rows with neither are
+ * dropped (the function already leaves them out).
+ */
+export function directoryEntries(rows) {
+  return (rows ?? []).flatMap((r) => {
+    const person = r?.full_name?.trim() || null
+    const agency = r?.agency_name?.trim() || null
+    const title = agency || person
+    if (!r?.id || !title) return []
+    return [{ id: r.id, title, subtitle: agency && person && agency !== person ? person : null, avatar: r.avatar_url ?? null, listings: Number(r.listings) || 0 }]
+  })
+}
+
 /** Case- and accent-insensitive: "korce" finds "Korçë". */
 const fold = (s) =>
   String(s ?? '')

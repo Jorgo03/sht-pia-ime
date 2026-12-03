@@ -223,3 +223,19 @@ test('a city page address names its city, and an unknown one names none', async 
   assert.equal(cityForSlug('nowhere'), null)
   assert.equal(cityForSlug(undefined), null)
 })
+
+test('agent directory rows: office first, person under it, agents with no listing kept, nameless dropped', async () => {
+  const { directoryEntries } = await import('../src/features/properties/lib/discovery.js');
+  assert.deepEqual(
+    directoryEntries([
+      { id: 'a', full_name: 'Ana', agency_name: 'Future Home Orange', avatar_url: null, listings: '3' },
+      { id: 'b', full_name: 'Beni', agency_name: null, avatar_url: 'https://x/b.jpg', listings: 0 },
+      { id: 'c', full_name: '  ', agency_name: '', avatar_url: null, listings: 1 },
+    ]),
+    [
+      { id: 'a', title: 'Future Home Orange', subtitle: 'Ana', avatar: null, listings: 3 },
+      { id: 'b', title: 'Beni', subtitle: null, avatar: 'https://x/b.jpg', listings: 0 },
+    ],
+  );
+  assert.deepEqual(directoryEntries(null), []);
+});

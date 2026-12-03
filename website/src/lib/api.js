@@ -2,7 +2,7 @@
 // the phone app (data/properties.ts), through the same shared helpers, so a
 // search here and in the app return the same homes.
 import { supabase } from './supabase'
-import { HIGHLIGHT_CITIES, joinAgents, tallyAgents } from '@/src/features/properties/lib/discovery.js'
+import { directoryEntries, HIGHLIGHT_CITIES } from '@/src/features/properties/lib/discovery.js'
 import { applyPriceRange } from '@/src/features/properties/lib/priceRange.js'
 import { applyFreeText, applyZoneAndRef } from '@/src/features/properties/lib/searchFilters.js'
 import { AMENITIES } from '@/src/features/properties/lib/amenities.js'
@@ -100,38 +100,13 @@ export async function getCityTiles() {
   )
 }
 
-/** Agents and agencies with live listings (profiles.role is not public). */
-// Supabase answers at most 1000 rows per request, and a long id list in the
-// address can pass the URL limit, so both reads go in pages.
-const ROW_PAGE = 1000
-const ID_CHUNK = 100
-const MAX_DIRECTORY_ROWS = 50000
-
+/** Every agent and agency, with their live listing count. */
 export async function getAgentDirectory() {
-  const rows = []
-  for (let from = 0; from < MAX_DIRECTORY_ROWS; from += ROW_PAGE) {
-    const { data, error } = await supabase
-      .from('properties')
-      .select('agent_id')
-      .eq('status', 'active')
-      .not('agent_id', 'is', null)
-      .order('id', { ascending: true })
-      .range(from, from + ROW_PAGE - 1)
-    if (error) throw error
-    rows.push(...(data ?? []))
-    if ((data ?? []).length < ROW_PAGE) break
-  }
-  const tally = tallyAgents(rows)
-  if (tally.length === 0) return []
-  const ids = tally.map((a) => a.id)
-  const chunks = []
-  for (let i = 0; i < ids.length; i += ID_CHUNK) chunks.push(ids.slice(i, i + ID_CHUNK))
-  const results = await Promise.all(
-    chunks.map((chunk) => supabase.from('profiles').select('id, full_name, agency_name, avatar_url').in('id', chunk)),
-  )
-  const failed = results.find((r) => r.error)
-  if (failed) throw failed.error
-  return joinAgents(tally, results.flatMap((r) => r.data ?? []))
+  // Every agent and agency account, also those with no live listing yet
+  // (owner decision C, 2026-12-03); see agent_directory() in the migrations.
+  const { data, error } = await supabase.rpc('agent_directory', { p_limit: 500 })
+  if (error) throw error
+  return directoryEntries(data)
 }
 
 /**

@@ -67,7 +67,7 @@ import { APPLE_SIGN_IN_ENABLED } from '@/src/features/auth/lib/oauthOptions';
 import { EMAIL_SENDING_ENABLED } from '@/constants/features';
 import { EraButton } from '@/components/era/era-button';
 
-type Role = 'buyer' | 'agent';
+type Role = 'client' | 'agent';
 
 /** Seconds the resend link stays locked after a code goes out — same 30 web uses. */
 const PENDING_CODE_KEY = 'fho_pending_code';
@@ -153,7 +153,7 @@ export default function ProfileScreen() {
   // the emailed code is one tap away.
   const [useEmailCode, setUseEmailCode] = useState(false);
   const emailFirst = !isSignUp && useEmailCode;
-  const [role, setRole] = useState<Role>('buyer');
+  const [role, setRole] = useState<Role>('client');
   const [loading, setLoading] = useState(false);
   // Tracks which provider button is mid-redirect, so the others stay usable
   // and a double-tap on the same one can't fire a second redirect — mirrors
@@ -652,7 +652,7 @@ export default function ProfileScreen() {
   const handleProvider = async (provider: Provider) => {
     if (providerLoading) return;
     // OAuth can't carry the role toggle through the provider redirect —
-    // handle_new_user always defaults a fresh account to 'buyer', so stash
+    // handle_new_user always defaults a fresh account to 'client', so stash
     // the chosen role for auth-context's applyPendingRole to claim once the
     // session lands (5-minute window, new accounts only).
     try {
@@ -1084,15 +1084,15 @@ export default function ProfileScreen() {
               <View style={styles.roleToggle}>
                 <TouchableOpacity
                   accessibilityRole="button"
-                  style={[styles.roleBtn, role === 'buyer' && styles.roleBtnActive]}
-                  onPress={() => setRole('buyer')}
+                  style={[styles.roleBtn, role === 'client' && styles.roleBtnActive]}
+                  onPress={() => setRole('client')}
                   activeOpacity={0.7}>
                   <MaterialIcons
                     name="person"
                     size={16}
-                    color={role === 'buyer' ? '#fff' : 'rgba(255,255,255,0.85)'}
+                    color={role === 'client' ? '#fff' : 'rgba(255,255,255,0.85)'}
                   />
-                  <Text style={[styles.roleBtnText, role === 'buyer' && styles.roleBtnTextActive]}>
+                  <Text style={[styles.roleBtnText, role === 'client' && styles.roleBtnTextActive]}>
                     {t('auth.roleClient')}
                   </Text>
                 </TouchableOpacity>

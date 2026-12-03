@@ -154,3 +154,14 @@ test.describe('F04 publish', () => {
     await expect(page).toHaveURL(/\/login/);
   });
 });
+
+test.describe('Bug-fix 1: agencies page', () => {
+  test('lists agents with and without listings, and the search filters by name', async ({ page }) => {
+    await page.goto('/agents?lang=sq');
+    await expect(page.getByText('Test Agjenci Sh.p.k.')).toBeVisible();
+    await expect(page.getByText('Agjent Pa Prona')).toBeVisible();
+    await page.getByRole('searchbox').fill('pa prona');
+    await expect(page.getByText('Agjent Pa Prona')).toBeVisible();
+    await expect(page.getByText('Test Agjenci Sh.p.k.')).toHaveCount(0);
+  });
+});
