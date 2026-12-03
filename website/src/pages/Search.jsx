@@ -76,18 +76,17 @@ export default function Search() {
               {onMap ? <List size={16} aria-hidden="true" /> : <MapIcon size={16} aria-hidden="true" />}
               {onMap ? t('search.listView') : t('search.mapView')}
             </button>
-            {!onMap && (
-              <label className="sort">
-                <span>{t('search.sortLabel')}</span>
-                <Select value={filters.sort} onChange={(e) => setSort(e.target.value)}>
-                  {['newest', 'price_asc', 'price_desc'].map((s) => (
-                    <option key={s} value={s}>
-                      {t(`search.sort.${s}`)}
-                    </option>
-                  ))}
-                </Select>
-              </label>
-            )}
+            {/* In both views: the list beside the map follows it too. */}
+            <label className="sort">
+              <span>{t('search.sortLabel')}</span>
+              <Select value={filters.sort} onChange={(e) => setSort(e.target.value)}>
+                {['newest', 'price_asc', 'price_desc'].map((s) => (
+                  <option key={s} value={s}>
+                    {t(`search.sort.${s}`)}
+                  </option>
+                ))}
+              </Select>
+            </label>
           </div>
         </div>
         <SaveSearchButton filters={filters} />

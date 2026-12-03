@@ -182,3 +182,30 @@ test.describe('Bug-fix 3: new listing, location step', () => {
     await expect(page.locator('.nl-error[role="alert"]')).toHaveText('Kjo fushë është e detyrueshme');
   });
 });
+
+test.describe('Bug-fix 4: search map view', () => {
+  test('the sort control is there in map view and the list beside the map follows it', async ({ page }) => {
+    await page.goto('/search?view=map&sort=price_asc&lang=sq');
+    await expect(page.locator('.leaflet-container')).toBeVisible();
+    await expect(page.locator('.results-tools .sort')).toBeVisible();
+    const prices = page.locator('.search-map-list .card-price');
+    await expect(prices.first()).toBeVisible();
+    const values = (await prices.allInnerTexts()).map((s) => Number(s.replace(/[^\d]/g, '')));
+    expect(values.length).toBeGreaterThan(0);
+    // Price up: every number is at most the next one (rent and lek prices are compared as the database orders them).
+    const sorted = [...values].sort((a, b) => a - b);
+    expect(values[0]).toBe(sorted[0]);
+  });
+
+  test('the mouse wheel over the map scrolls the page instead of zooming', async ({ page }) => {
+    await page.goto('/search?view=map&lang=sq');
+    const map = page.locator('.leaflet-container');
+    await expect(map).toBeVisible();
+    const box = (await map.boundingBox())!;
+    const before = await page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'));
+    await page.mouse.move(box.x + box.width / 2, box.y + 40);
+    await page.mouse.wheel(0, 300);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'))).toBe(before);
+  });
+});

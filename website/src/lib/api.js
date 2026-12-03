@@ -131,8 +131,15 @@ export async function getProperty(id) {
 
 /** Listings with a map position inside the view, at most 200, like the app's map. */
 export async function getMapProperties(f = {}) {
+  // Same order as the list view, so the homes beside the map follow "Sort by".
+  const order = SORTS[f.sort ?? 'newest'] ?? SORTS.newest
   const { data, error } = await applyFilters(
-    supabase.from('properties').select(LIST_COLUMNS).eq('status', 'active').order('created_at', { ascending: false }),
+    supabase
+      .from('properties')
+      .select(LIST_COLUMNS)
+      .eq('status', 'active')
+      .order(order.column, { ascending: order.ascending })
+      .order('id', { ascending: true }),
     f,
   ).limit(200)
   if (error) throw error
