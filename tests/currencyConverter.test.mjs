@@ -30,3 +30,11 @@ test('ratesAsOf names the newest update and its source', () => {
   assert.equal(ratesAsOf([]), null);
   assert.equal(ratesAsOf([{ updated_at: 'not a date' }]), null);
 });
+
+test('a euro, dollar or pound price is also shown in lek; a lek price in euro', async () => {
+  const { secondCurrency } = await import('../lib/currency.js');
+  assert.equal(secondCurrency('EUR'), 'ALL');
+  assert.equal(secondCurrency('usd'), 'ALL');
+  assert.equal(secondCurrency(null), 'ALL');
+  assert.equal(secondCurrency('ALL'), 'EUR');
+});

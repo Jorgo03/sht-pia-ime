@@ -12,3 +12,4 @@ export declare function ratesMap(rows: { currency: string; per_eur: number | str
 export declare function ratesAsOf(
   rows: { updated_at?: string | null; source?: string | null }[] | null | undefined,
 ): { at: string; source: string | null } | null;
+export declare function secondCurrency(listed: string | null | undefined): 'ALL' | 'EUR';
