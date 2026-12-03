@@ -29,7 +29,7 @@ export default function Footer() {
           <Link to="/guide">{t('legal.buyingGuide')}</Link>
           <Link to="/assistant">{t('aiAssistant.title')}</Link>
           <Link to="/pricing">{t('pricing.title')}</Link>
-          <Link to={{ hash: '#app' }}>{t('web.nav.app')}</Link>
+          <Link to={{ pathname: '/', hash: '#app' }}>{t('web.nav.app')}</Link>
         </nav>
         <nav aria-label={t('site.footer.legal')}>
           <h2>{t('site.footer.legal')}</h2>

@@ -11,6 +11,7 @@ import { ErrorState } from '../components/States'
 import { getAgentDirectory, getCityTiles, getProperties, getPropertiesByIds } from '../lib/api'
 import { recentlyViewedIds } from '../features/listing'
 import { cityName } from '../lib/format'
+import { useAuth } from '../auth/AuthContext'
 
 function Hero() {
   const { t } = useTranslation()
@@ -103,6 +104,7 @@ function Cities() {
 }
 
 function Agents() {
+  const { session } = useAuth()
   const { t } = useTranslation()
   const q = useQuery({ queryKey: ['agents'], queryFn: getAgentDirectory })
   // Before the first agency joins: the invitation alone, full width, instead
@@ -149,9 +151,15 @@ function Agents() {
         <aside className="join" aria-labelledby="join-title">
           <h3 id="join-title">{t('web.agents.joinTitle')}</h3>
           <p>{t('web.agents.joinBody')}</p>
-          <Link to={{ hash: '#app' }} className="btn btn-primary">
-            {t('web.nav.app')}
-          </Link>
+          {/* Listing works on the website too, not only in the app (item 19). */}
+          <div className="row-actions">
+            <Link to={session ? '/listing/new' : '/signup?role=agent'} className="btn btn-primary">
+              {t('site.listHome')}
+            </Link>
+            <Link to={{ hash: '#app' }} className="btn btn-outline">
+              {t('web.nav.app')}
+            </Link>
+          </div>
         </aside>
       </div>
     </section>

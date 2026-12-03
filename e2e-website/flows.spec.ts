@@ -358,3 +358,14 @@ test.describe('Bug-fix 17: deal tabs on the search page', () => {
     await expect(page.getByText('Vilë me oborr në Sauk')).toHaveCount(0);
   });
 });
+
+test.describe('Bug-fix 19: listing on the web, and the app link', () => {
+  test('Home offers listing on the website next to the app, and "Get the app" goes to a public page', async ({ page }) => {
+    await page.goto('/?lang=sq');
+    const join = page.locator('aside.join');
+    await expect(join.getByRole('link', { name: 'Listo pronën' })).toHaveAttribute('href', /\/signup\?role=agent/);
+    await page.goto('/account?lang=sq');
+    const app = page.locator('.topbar').getByRole('link', { name: /aplikacion/i });
+    await expect(app).toHaveAttribute('href', '/#app');
+  });
+});
