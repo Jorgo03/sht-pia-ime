@@ -30,7 +30,9 @@
     "done": "U krye",
     "language": "Gjuha",
     "closeKeyboard": "Mbyll tastierën",
-    "addShort": "Shto"
+    "addShort": "Shto",
+    "confirm": "Konfirmo",
+    "delete": "Fshi"
   },
   "auth": {
     "roleClient": "Klient",
@@ -760,8 +762,8 @@
     "emptyWantedHint": "Posto çfarë kërkon me butonin më sipër",
     "run": "Kërko tani",
     "delete": "Fshi",
-    "alertsOn": "Shfaq përputhjet e reja",
-    "alertsOff": "Mos shfaq përputhjet e reja",
+    "alertsOn": "Ndiz njoftimet për prona të reja",
+    "alertsOff": "Fik njoftimet për prona të reja",
     "markClosed": "Mbyll kërkesën",
     "markOpen": "Rihap kërkesën",
     "wantedStatus": {

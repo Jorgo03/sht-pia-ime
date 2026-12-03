@@ -9,6 +9,7 @@ import { AuthProvider } from './auth/AuthContext'
 import { FavoritesProvider } from './features/favorites'
 import { CurrencyProvider } from './features/currency'
 import { installGlobalErrorReporting } from './lib/reportError'
+import { ConfirmProvider } from './components/ConfirmDialog'
 
 installGlobalErrorReporting()
 
@@ -23,7 +24,9 @@ createRoot(document.getElementById('root')).render(
         <FavoritesProvider>
           <CurrencyProvider>
           <BrowserRouter>
-            <App />
+            <ConfirmProvider>
+              <App />
+            </ConfirmProvider>
           </BrowserRouter>
           </CurrencyProvider>
         </FavoritesProvider>

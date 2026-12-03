@@ -12,6 +12,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorState } from '../components/States'
 import { cityName, formatPrice, PROPERTY_TYPES } from '../lib/format'
+import { useConfirm } from '../components/ConfirmDialog'
 
 // Saved searches and wanted homes, as in the app (app/saved-searches/index.tsx):
 // two tabs, each with its own form, alerts and new-match counts.
@@ -30,6 +31,7 @@ function searchHref(f = {}) {
 
 export default function SavedSearches() {
   const { t, i18n } = useTranslation()
+  const confirm = useConfirm()
   const lang = i18n.resolvedLanguage
   const { user, ready } = useAuth()
   const [params, setParams] = useSearchParams()
@@ -122,7 +124,7 @@ export default function SavedSearches() {
     apply()
   }
   const remove = async (table, id, confirmKey, apply) => {
-    if (!window.confirm(t(confirmKey))) return
+    if (!(await confirm({ title: t(confirmKey), action: t('common.delete'), danger: true }))) return
     const { data, error } = await supabase.from(table).delete().eq('id', id).select('id')
     if (error || !data?.length) return fail()
     apply()

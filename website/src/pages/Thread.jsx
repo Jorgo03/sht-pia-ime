@@ -12,6 +12,7 @@ import { useAuth } from '../auth/AuthContext'
 import { ErrorState, EmptyState } from '../components/States'
 import ReportDialog from '../components/ReportDialog'
 import { getLocalizedText } from '../lib/format'
+import { useConfirm } from '../components/ConfirmDialog'
 
 // One conversation, as in the app (app/messages/[id].tsx): the newest 200
 // messages, live updates, marked read on open and on arrival, block / report,
@@ -55,6 +56,7 @@ function Attachment({ value }) {
 export default function Thread() {
   const { id } = useParams()
   const { t, i18n } = useTranslation()
+  const confirm = useConfirm()
   const lang = i18n.resolvedLanguage
   const { user, ready } = useAuth()
   const [convo, setConvo] = useState(null)
@@ -153,7 +155,7 @@ export default function Thread() {
       if (await unblockUser(supabase, other.id)) setBlocked(false)
       return
     }
-    if (!window.confirm(t('safety.blockConfirm', { name: other.name }))) return
+    if (!(await confirm({ title: t('safety.blockConfirm', { name: other.name }), danger: true }))) return
     if (await blockUser(supabase, other.id)) setBlocked(true)
   }
 

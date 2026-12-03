@@ -9,6 +9,7 @@ import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorState } from '../components/States'
 import { telUrl, whatsappUrl } from '../lib/format'
 import Select from '../components/Select'
+import { useConfirm } from '../components/ConfirmDialog'
 
 const PAGE = 30
 const EMPTY = { name: '', phone: '', email: '', notes: '', status: 'new' }
@@ -17,6 +18,7 @@ const EMPTY = { name: '', phone: '', email: '', notes: '', status: 'new' }
 // search, filter by status, add / edit / delete, call, WhatsApp, email.
 export default function Leads() {
   const { t, i18n } = useTranslation()
+  const confirm = useConfirm()
   const lang = i18n.resolvedLanguage
   const { user, ready } = useAuth()
   const [query, setQuery] = useState('')
@@ -101,7 +103,7 @@ export default function Leads() {
     setRows((l) => l.map((x) => (x.id === lead.id ? { ...x, status: next } : x)))
   }
   const remove = async (lead) => {
-    if (!window.confirm(`${t('leads.deleteTitle')}\n\n${t('leads.deleteBody', { name: lead.name })}`)) return
+    if (!(await confirm({ title: t('leads.deleteTitle'), body: t('leads.deleteBody', { name: lead.name }), action: t('common.delete'), danger: true }))) return
     const { error } = await supabase.from('leads').delete().eq('id', lead.id)
     if (error) return window.alert(t('leads.deleteFailed'))
     setRows((l) => l.filter((x) => x.id !== lead.id))

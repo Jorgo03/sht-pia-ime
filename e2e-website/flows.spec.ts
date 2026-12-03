@@ -325,3 +325,24 @@ test.describe('Bug-fix 13: the Era button covers nothing', () => {
     });
   }
 });
+
+test.describe('Bug-fix 16: site confirm dialog', () => {
+  test.use({ signedIn: true });
+  test('deleting a saved search asks in the site dialog; Cancel keeps it, Delete removes it', async ({ page, writes }) => {
+    let browserBox = false;
+    page.on('dialog', (d) => { browserBox = true; void d.dismiss(); });
+    await page.goto('/saved-searches?lang=en');
+    const del = page.locator('.viewing .btn', { has: page.locator('svg') }).filter({ hasText: /delete/i }).first();
+    await expect(del).toBeVisible();
+    await del.click();
+    const dialog = page.locator('dialog.confirm-dialog[open]');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toHaveCount(0);
+    expect(writes.filter((w) => w.table === 'saved_searches' && w.method === 'DELETE')).toHaveLength(0);
+    await del.click();
+    await page.locator('dialog.confirm-dialog[open]').getByRole('button', { name: 'Delete' }).click();
+    await expect.poll(() => writes.filter((w) => w.table === 'saved_searches' && w.method === 'DELETE').length).toBe(1);
+    expect(browserBox).toBe(false);
+  });
+});

@@ -12,6 +12,7 @@ import { profileInitials } from '@/src/features/profiles/lib/publicProfile.js'
 import { friendlyError } from '@/src/lib/authErrors.js'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
+import { useConfirm } from '../components/ConfirmDialog'
 
 // The signed-in Profile tab's sections from the app (app/(tabs)/profile.tsx
 // and components/profile/*), for the website's My account page.
@@ -180,6 +181,7 @@ async function collectMyData(userId) {
 }
 
 export function AccountActions() {
+  const confirm = useConfirm()
   const { t } = useTranslation()
   const { user, signOut } = useAuth()
   const [exporting, setExporting] = useState(false)
@@ -228,7 +230,7 @@ export function AccountActions() {
 
   return (
     <div className="account-actions-list">
-      <button type="button" className="btn btn-outline" onClick={() => window.confirm(t('common.confirmSignOut')) && signOut()}>
+      <button type="button" className="btn btn-outline" onClick={async () => (await confirm({ title: t('common.confirmSignOut'), action: t('common.signOut') })) && signOut()}>
         <LogOut size={16} aria-hidden="true" />
         {t('common.signOut')}
       </button>

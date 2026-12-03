@@ -30,7 +30,9 @@
     "done": "Done",
     "language": "Language",
     "closeKeyboard": "Closes the keyboard",
-    "addShort": "Add"
+    "addShort": "Add",
+    "confirm": "Confirm",
+    "delete": "Delete"
   },
   "auth": {
     "roleClient": "Client",
@@ -760,8 +762,8 @@
     "emptyWantedHint": "Post what you're looking for with the button above",
     "run": "Run search",
     "delete": "Delete",
-    "alertsOn": "Show new matches",
-    "alertsOff": "Stop showing new matches",
+    "alertsOn": "Turn on alerts for new listings",
+    "alertsOff": "Turn off alerts for new listings",
     "markClosed": "Mark as found",
     "markOpen": "Reopen",
     "wantedStatus": {

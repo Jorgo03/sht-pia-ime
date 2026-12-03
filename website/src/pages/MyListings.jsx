@@ -9,6 +9,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth/AuthContext'
 import { EmptyState, ErrorState } from '../components/States'
 import { priceOf, titleOf } from '../lib/format'
+import { useConfirm } from '../components/ConfirmDialog'
 
 const PAGE = 24
 
@@ -16,6 +17,7 @@ const PAGE = 24
 // view, edit, stats, pause/activate, mark sold/rented, delete, import.
 export default function MyListings() {
   const { t, i18n } = useTranslation()
+  const confirm = useConfirm()
   const lang = i18n.resolvedLanguage
   const { user, profile, ready } = useAuth()
   const [limit, setLimit] = useState(PAGE)
@@ -55,12 +57,12 @@ export default function MyListings() {
     if (error || !data?.length) return setFailed(true)
     setRows((l) => l.map((p) => (p.id === id ? { ...p, status: next } : p)))
   }
-  const close = (p) => {
+  const close = async (p) => {
     const next = closedStatusFor(p.listing_type)
-    if (window.confirm(`${next === 'sold' ? t('listing.confirmSoldTitle') : t('listing.confirmRentedTitle')}\n\n${t('listing.confirmClosedHint')}`)) setListingStatus(p.id, next)
+    if (await confirm({ title: next === 'sold' ? t('listing.confirmSoldTitle') : t('listing.confirmRentedTitle'), body: t('listing.confirmClosedHint') })) setListingStatus(p.id, next)
   }
   const remove = async (id) => {
-    if (!window.confirm(t('listing.confirmDelete'))) return
+    if (!(await confirm({ title: t('listing.confirmDelete'), action: t('common.delete'), danger: true }))) return
     const { data, error } = await supabase.from('properties').delete().eq('id', id).select('id')
     if (error || !data?.length) return setFailed(true)
     setRows((l) => l.filter((p) => p.id !== id))

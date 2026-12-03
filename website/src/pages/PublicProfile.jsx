@@ -11,12 +11,14 @@ import PropertyCard, { CardSkeleton } from '../components/PropertyCard'
 import { EmptyState, ErrorState } from '../components/States'
 import ReportDialog from '../components/ReportDialog'
 import { telUrl } from '../lib/format'
+import { useConfirm } from '../components/ConfirmDialog'
 
 // Everyone's public page, agents and clients alike, with the homes they
 // publish, as in the app (app/user/[id].tsx; /agent/<id> opens the same).
 export default function PublicProfile() {
   const { id } = useParams()
   const { t } = useTranslation()
+  const confirm = useConfirm()
   const { user } = useAuth()
   const valid = isUserId(id)
   const prof = useQuery({ queryKey: ['public-profile', id], queryFn: () => fetchPublicProfile(supabase, id), enabled: valid })
@@ -62,7 +64,7 @@ export default function PublicProfile() {
 
   const toggleBlock = async () => {
     if (blocked) return (await unblockUser(supabase, id)) && setBlocked(false)
-    if (!window.confirm(t('safety.blockConfirm', { name }))) return
+    if (!(await confirm({ title: t('safety.blockConfirm', { name }), danger: true }))) return
     if (await blockUser(supabase, id)) setBlocked(true)
   }
 

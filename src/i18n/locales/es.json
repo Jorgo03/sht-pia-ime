@@ -30,7 +30,9 @@
     "done": "Listo",
     "language": "Idioma",
     "closeKeyboard": "Cierra el teclado",
-    "addShort": "Añadir"
+    "addShort": "Añadir",
+    "confirm": "Confirmar",
+    "delete": "Eliminar"
   },
   "auth": {
     "roleClient": "Cliente",
@@ -771,8 +773,8 @@
     "emptyWantedHint": "Publica lo que buscas con el botón de arriba",
     "run": "Ejecutar búsqueda",
     "delete": "Eliminar",
-    "alertsOn": "Mostrar nuevos resultados",
-    "alertsOff": "Dejar de mostrar nuevos resultados",
+    "alertsOn": "Activar avisos de nuevos anuncios",
+    "alertsOff": "Desactivar avisos de nuevos anuncios",
     "markClosed": "Marcar como encontrada",
     "markOpen": "Reabrir",
     "wantedStatus": {

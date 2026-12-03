@@ -30,7 +30,9 @@
     "done": "Fertig",
     "language": "Sprache",
     "closeKeyboard": "Schließt die Tastatur",
-    "addShort": "Neu"
+    "addShort": "Neu",
+    "confirm": "Bestätigen",
+    "delete": "Löschen"
   },
   "auth": {
     "roleClient": "Kunde",
@@ -760,8 +762,8 @@
     "emptyWantedHint": "Poste dein Gesuch über den Button oben",
     "run": "Suche starten",
     "delete": "Löschen",
-    "alertsOn": "Neue Treffer anzeigen",
-    "alertsOff": "Neue Treffer nicht mehr anzeigen",
+    "alertsOn": "Benachrichtigungen für neue Angebote einschalten",
+    "alertsOff": "Benachrichtigungen für neue Angebote ausschalten",
     "markClosed": "Als gefunden markieren",
     "markOpen": "Wieder öffnen",
     "wantedStatus": {
