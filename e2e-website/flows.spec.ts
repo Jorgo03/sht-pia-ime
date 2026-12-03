@@ -165,3 +165,20 @@ test.describe('Bug-fix 1: agencies page', () => {
     await expect(page.getByText('Test Agjenci Sh.p.k.')).toHaveCount(0);
   });
 });
+
+test.describe('Bug-fix 3: new listing, location step', () => {
+  test.use({ signedIn: true });
+  test('the map fills its box with zoom buttons, and Next needs a pin', async ({ page }) => {
+    await page.goto('/listing/new?lang=sq');
+    await page.locator('#nl-title').fill('Apartament prove');
+    await page.locator('textarea').first().fill('Përshkrim prove për testin.');
+    await page.locator('.nl-bar-end .btn-primary').click();
+    const map = page.locator('.map-wrapper .leaflet-container');
+    await expect(map).toBeVisible();
+    await expect(page.locator('.leaflet-control-zoom-in')).toBeVisible();
+    // Leaflet's own stylesheet is what positions the tiles absolutely.
+    expect(await page.locator('.leaflet-pane').first().evaluate((el) => getComputedStyle(el).position)).toBe('absolute');
+    await page.locator('.nl-bar-end .btn-primary').click();
+    await expect(page.locator('.nl-error[role="alert"]')).toHaveText('Kjo fushë është e detyrueshme');
+  });
+});

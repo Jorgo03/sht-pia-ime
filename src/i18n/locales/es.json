@@ -544,7 +544,7 @@
     "roadNeedsCity": "Selecciona una ciudad para ver sus calles.",
     "roadNoResults": "No se encontraron calles. Puedes escribirla tú.",
     "dragMarker": "Arrastra el marcador",
-    "pinOrderHint": "Selecciona primero la calle y luego coloca el marcador en el mapa.",
+    "pinOrderHint": "Toca el mapa para colocar el marcador (obligatorio). La dirección, si la escribes, lleva el mapa a esa calle.",
     "pinAdjustHint": "Arrastra el marcador hasta la ubicación exacta del inmueble.",
     "edit": "Editar",
     "editListing": "Editar anuncio",

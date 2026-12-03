@@ -2,6 +2,10 @@ import { useState, useRef, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { MapContainer, TileLayer, Marker, useMapEvents, useMap, ZoomControl } from 'react-leaflet'
+// The map's own stylesheet. Without it the tiles fall into one small block
+// and the zoom buttons vanish; it only worked after visiting a page whose
+// map happened to load it first (bug-fix pass 2026-12-03, item 3).
+import 'leaflet/dist/leaflet.css'
 import { ArrowLeft, ArrowRight, Bath, BedDouble, Check, Film, Image as ImageIcon, MapPin, Move, Ruler, Upload, X } from 'lucide-react'
 import { useAuth } from '../auth/legacyAuth'
 import { supabase } from '../lib/supabase'
@@ -29,6 +33,16 @@ import { formatPrice } from '@/src/lib/format.js'
 const TIRANA_CENTER = [41.3275, 19.8187]
 
 // Bridges Leaflet's imperative click events into the pin state.
+/** Measures the map again once its step is on screen, so the tiles fill the box. */
+function MapSizeFix() {
+  const map = useMap()
+  useEffect(() => {
+    const id = requestAnimationFrame(() => map.invalidateSize())
+    return () => cancelAnimationFrame(id)
+  }, [map])
+  return null
+}
+
 function MapClickPicker({ onPick }) {
   useMapEvents({
     click(e) { onPick(e.latlng) },
@@ -431,8 +445,10 @@ export default function NewListing() {
     }
     if (s === 1) {
       if (!form.city) errs.city = t('listing.required')
+      // A pin is required: buyers find homes on the map, and the address alone is optional.
+      else if (form.latitude == null || form.longitude == null) errs.pin = t('listing.required')
       // The database refuses the same pins (supabase/migrations/20261114215248_locations.sql).
-      else if (form.latitude != null && form.longitude != null) {
+      else {
         const pin = checkPin(form.city, form.latitude, form.longitude)
         if (pin === 'outside-albania') errs.pin = t('listing.pinOutsideAlbania')
         else if (pin === 'outside-city') errs.pin = t('listing.pinOutsideCity', { city: findCity(form.city)?.bashki ?? form.city })
@@ -835,6 +851,7 @@ export default function NewListing() {
                       url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
                     <MapFocus focus={mapFocus} />
+                    <MapSizeFix />
                     <MapClickPicker onPick={({ lat, lng }) => {
                       update('latitude', Number(lat.toFixed(6)))
                       update('longitude', Number(lng.toFixed(6)))

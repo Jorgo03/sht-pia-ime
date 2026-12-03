@@ -587,7 +587,7 @@
     "roadNeedsCity": "Select a city to see its roads.",
     "roadNoResults": "No roads found. You can type your own.",
     "dragMarker": "Drag the marker",
-    "pinOrderHint": "Select the road first, then place the marker on the map.",
+    "pinOrderHint": "Tap the map to place the marker (required). The address, if you type one, moves the map to that street.",
     "pinAdjustHint": "Drag the marker to the exact location of the property.",
     "edit": "Edit",
     "editListing": "Edit listing",

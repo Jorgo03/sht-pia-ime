@@ -544,7 +544,7 @@
     "roadNeedsCity": "Sélectionnez une ville pour voir ses rues.",
     "roadNoResults": "Aucune rue trouvée. Vous pouvez la saisir vous-même.",
     "dragMarker": "Déplacez le marqueur",
-    "pinOrderHint": "Sélectionnez d’abord la rue, puis placez le marqueur sur la carte.",
+    "pinOrderHint": "Touchez la carte pour placer le repère (obligatoire). L’adresse, si vous la saisissez, déplace la carte vers cette rue.",
     "pinAdjustHint": "Déplacez le marqueur à l’emplacement exact du bien.",
     "edit": "Modifier",
     "editListing": "Modifier l'annonce",

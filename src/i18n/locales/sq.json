@@ -587,7 +587,7 @@
     "roadNeedsCity": "Zgjidhni qytetin që të shfaqen rrugët.",
     "roadNoResults": "Nuk u gjet asnjë rrugë. Mund ta shkruani vetë.",
     "dragMarker": "Tërhiqe shënuesin",
-    "pinOrderHint": "Zgjidhni fillimisht rrugën, pastaj vendosni shënuesin në hartë.",
+    "pinOrderHint": "Prekni hartën për të vendosur shënuesin (i detyrueshëm). Adresa, nëse e shkruani, e afron hartën te rruga.",
     "pinAdjustHint": "Tërhiqeni shënuesin te vendndodhja e saktë e pronës.",
     "edit": "Ndrysho",
     "editListing": "Ndrysho shpalljen",

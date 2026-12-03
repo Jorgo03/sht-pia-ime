@@ -553,7 +553,7 @@
     "roadNeedsCity": "Wybierz miasto, aby zobaczyć jego ulice.",
     "roadNoResults": "Nie znaleziono ulic. Możesz wpisać własną.",
     "dragMarker": "Przeciągnij znacznik",
-    "pinOrderHint": "Najpierw wybierz ulicę, potem umieść znacznik na mapie.",
+    "pinOrderHint": "Dotknij mapy, aby umieścić znacznik (wymagane). Wpisany adres przesuwa mapę na tę ulicę.",
     "pinAdjustHint": "Przeciągnij znacznik na dokładną lokalizację nieruchomości.",
     "edit": "Edytuj",
     "editListing": "Edytuj ogłoszenie",
