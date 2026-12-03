@@ -1669,5 +1669,15 @@
       "GBP": "Livre sterling"
     },
     "daily": "Taux de change du jour"
+  },
+  "credits": {
+    "lead": "Les photos des villes viennent de Wikimedia Commons, avec l’autorisation de leurs auteurs. Voici l’auteur, la source et la licence de chacune.",
+    "photo": "Photo",
+    "place": "Lieu",
+    "author": "Auteur",
+    "licence": "Licence",
+    "heroTitle": "La photo de la page d’accueil",
+    "heroBody": "La villa au-dessus d’une baie sur la page d’accueil a été générée par IA pour ce site. Ce n’est ni un bien réel ni une annonce.",
+    "changes": "Les photos sont seulement recadrées ; rien d’autre n’a changé. Celles sous CC BY-SA peuvent être réutilisées sous la même licence."
   }
 }

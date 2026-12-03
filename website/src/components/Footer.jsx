@@ -38,7 +38,7 @@ export default function Footer() {
           <a href="/terms">{t('legal.termsOfService')}</a>
           <a href="/cookies">{t('legal.cookiePolicy')}</a>
           {/* The CC BY / BY-SA licences of the city photos ask for their authors to be named. */}
-          <a href="/images/CREDITS.md">{t('site.footer.photoCredits')}</a>
+          <Link to="/credits">{t('site.footer.photoCredits')}</Link>
         </nav>
       </div>
       <div className="container footer-base">

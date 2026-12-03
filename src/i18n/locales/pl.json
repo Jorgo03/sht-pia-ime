@@ -1690,5 +1690,15 @@
       "GBP": "Funt brytyjski"
     },
     "daily": "Dzisiejsze kursy walut"
+  },
+  "credits": {
+    "lead": "Zdjęcia miast pochodzą z Wikimedia Commons, za zgodą autorów. Poniżej autor, źródło i licencja każdego z nich.",
+    "photo": "Zdjęcie",
+    "place": "Miejsce",
+    "author": "Autor",
+    "licence": "Licencja",
+    "heroTitle": "Zdjęcie na stronie głównej",
+    "heroBody": "Willa nad zatoką na stronie głównej została wygenerowana przez AI dla tej witryny. To nie jest prawdziwa nieruchomość ani ogłoszenie.",
+    "changes": "Zdjęcia zostały tylko przycięte, bez innych zmian. Te na licencji CC BY-SA można wykorzystać ponownie na tej samej licencji."
   }
 }

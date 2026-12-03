@@ -1669,5 +1669,15 @@
       "GBP": "Sterlina britannica"
     },
     "daily": "Cambi di oggi"
+  },
+  "credits": {
+    "lead": "Le foto delle città vengono da Wikimedia Commons, con il permesso degli autori. Qui trovi autore, fonte e licenza di ciascuna.",
+    "photo": "Foto",
+    "place": "Luogo",
+    "author": "Autore",
+    "licence": "Licenza",
+    "heroTitle": "La foto della home page",
+    "heroBody": "La villa sopra una baia nella home page è stata generata con l’IA per questo sito. Non è un immobile reale né un annuncio.",
+    "changes": "Le foto sono solo ritagliate; nient’altro è cambiato. Quelle CC BY-SA si possono riutilizzare con la stessa licenza."
   }
 }

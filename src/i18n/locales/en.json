@@ -1648,5 +1648,15 @@
       "GBP": "British pound"
     },
     "daily": "Today’s exchange rates"
+  },
+  "credits": {
+    "lead": "The city photos come from Wikimedia Commons, by permission of their authors. Here are each one’s author, source and licence.",
+    "photo": "Photo",
+    "place": "Place",
+    "author": "Author",
+    "licence": "Licence",
+    "heroTitle": "The home page photo",
+    "heroBody": "The villa above a bay on the home page was generated with AI for this site. It is not a real property and not a listing.",
+    "changes": "The photos are only cropped; nothing else is changed. The CC BY-SA ones may be reused under the same licence."
   }
 }

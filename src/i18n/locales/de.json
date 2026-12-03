@@ -1648,5 +1648,15 @@
       "GBP": "Britisches Pfund"
     },
     "daily": "Wechselkurse heute"
+  },
+  "credits": {
+    "lead": "Die Stadtfotos stammen von Wikimedia Commons, mit Erlaubnis ihrer Urheber. Hier stehen jeweils Urheber, Quelle und Lizenz.",
+    "photo": "Foto",
+    "place": "Ort",
+    "author": "Urheber",
+    "licence": "Lizenz",
+    "heroTitle": "Das Foto der Startseite",
+    "heroBody": "Die Villa über einer Bucht auf der Startseite wurde für diese Website mit KI erzeugt. Sie ist keine echte Immobilie und kein Angebot.",
+    "changes": "Die Fotos wurden nur zugeschnitten, sonst nicht verändert. Die CC-BY-SA-Fotos dürfen unter derselben Lizenz weiterverwendet werden."
   }
 }

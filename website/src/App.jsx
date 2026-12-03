@@ -26,6 +26,7 @@ const Beaches = lazy(() => import('./pages/Beaches'))
 const Beach = lazy(() => import('./pages/Beach'))
 const Mortgage = lazy(() => import('./pages/Mortgage'))
 const Exchange = lazy(() => import('./pages/Exchange'))
+const Credits = lazy(() => import('./pages/Credits'))
 const Matches = lazy(() => import('./pages/Matches'))
 const PublicProfile = lazy(() => import('./pages/PublicProfile'))
 const Notifications = lazy(() => import('./pages/Notifications'))
@@ -88,6 +89,7 @@ export default function App() {
           <Route path="/beach/:slug" element={<Beach />} />
           <Route path="/mortgage" element={<Mortgage />} />
           <Route path="/exchange" element={<Exchange />} />
+          <Route path="/credits" element={<Credits />} />
           <Route path="/agent/:id" element={<PublicProfile />} />
           <Route path="/user/:id" element={<PublicProfile />} />
           <Route path="/notifications" element={<Notifications />} />

@@ -1648,5 +1648,15 @@
       "GBP": "Paund britanik"
     },
     "daily": "Kursi i këmbimit sot"
+  },
+  "credits": {
+    "lead": "Fotot e qyteteve vijnë nga Wikimedia Commons, me lejen e autorëve. Këtu janë autori, burimi dhe licenca e secilës.",
+    "photo": "Foto",
+    "place": "Vendi",
+    "author": "Autori",
+    "licence": "Licenca",
+    "heroTitle": "Foto kryesore e faqes",
+    "heroBody": "Vila mbi gji në faqen kryesore është krijuar me inteligjencë artificiale për këtë faqe. Nuk është pronë e vërtetë dhe nuk është njoftim.",
+    "changes": "Fotot janë vetëm prerë në madhësi; asnjë ndryshim tjetër. Ato me CC BY-SA mund të ripërdoren me të njëjtën licencë."
   }
 }

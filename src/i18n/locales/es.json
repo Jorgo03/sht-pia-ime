@@ -1669,5 +1669,15 @@
       "GBP": "Libra esterlina"
     },
     "daily": "Tipos de cambio de hoy"
+  },
+  "credits": {
+    "lead": "Las fotos de las ciudades proceden de Wikimedia Commons, con permiso de sus autores. Aquí están el autor, la fuente y la licencia de cada una.",
+    "photo": "Foto",
+    "place": "Lugar",
+    "author": "Autor",
+    "licence": "Licencia",
+    "heroTitle": "La foto de la página de inicio",
+    "heroBody": "La villa sobre una bahía de la página de inicio se generó con IA para este sitio. No es una propiedad real ni un anuncio.",
+    "changes": "Las fotos solo se han recortado; no se ha cambiado nada más. Las CC BY-SA pueden reutilizarse con la misma licencia."
   }
 }

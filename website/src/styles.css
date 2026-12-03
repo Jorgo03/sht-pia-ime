@@ -106,6 +106,12 @@ button, select, input { font: inherit; color: inherit; }
 .exchange-fields { display: grid; grid-template-columns: 1fr 1fr auto 1fr; align-items: end; gap: var(--s3); }
 .exchange-swap { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
 @media (max-width: 640px) { .exchange-fields { grid-template-columns: 1fr auto 1fr; } .exchange-fields > :first-child { grid-column: 1 / -1; } }
+/* Photo credits (/credits). */
+.credits-scroll { overflow-x: auto; margin: var(--s5) 0; }
+.credits-table { width: 100%; min-width: 560px; border-collapse: collapse; }
+.credits-table th, .credits-table td { padding: var(--s3); border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.credits-table th { color: var(--muted); font-size: 13px; font-weight: 700; }
+.credits-table img { display: block; width: 96px; height: 72px; object-fit: cover; border-radius: var(--r-s); }
 /* Beach index (/beaches). */
 .beach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--s3); margin: var(--s5) 0 0; padding: 0; list-style: none; }
 .beach-list a { display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--paper); color: var(--ink); text-decoration: none; }
