@@ -41,6 +41,7 @@ export const AtticoColorsDark = {
   accent: '#ff6b00', // ShtepiaColors.orange (design handoff §4)
   accentEnd: '#e85d00', // --fho-orange-2 — the gradient's end stop + accent text
   accentDeep: '#cc5200', // --fho-orange-deep
+  accentSolid: '#b34700', // orange behind white text: 5.5:1 (accent itself is 2.85:1)
   accentTint: 'rgba(255,107,0,0.12)', // dark-theme form of ShtepiaColors.orangeTint
   accentLight: '#ffb380', // --fho-orange-soft
   accentText: '#ff7d1a', // --fho-orange-text (dark): orange for text, 5.4–7.7:1 on every dark surface
@@ -94,6 +95,7 @@ export const AtticoColorsLight: AtticoPalette = {
   accent: '#ff6b00', // ShtepiaColors.orange (design handoff §4) (same both themes)
   accentEnd: '#e85d00', // --fho-orange-2 (same both themes)
   accentDeep: '#cc5200', // --fho-orange-deep (same both themes)
+  accentSolid: '#b34700', // orange behind white text: 5.5:1 (accent itself is 2.85:1) (same both themes)
   accentTint: '#fff1e6', // ShtepiaColors.orangeTint (§4) — a solid cream, not the dark theme's translucent orange
   accentLight: '#ffb380', // --fho-orange-soft (same both themes)
   accentText: '#b34700', // --fho-orange-text (light): orange for text, 4.7–5.5:1 on every cream (BUG-008)

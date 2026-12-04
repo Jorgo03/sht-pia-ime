@@ -2103,7 +2103,8 @@ const createStyles = (colors: AtticoPalette) => StyleSheet.create({
     borderRadius: 999,
   },
   roleBtnActive: {
-    backgroundColor: colors.accent,
+    // White label on it: accentSolid keeps 4.5:1 (Lighthouse, 2026-12-04).
+    backgroundColor: colors.accentSolid,
   },
   roleBtnText: {
     fontSize: 14,
