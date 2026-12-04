@@ -182,7 +182,7 @@ export function useProperty(id) {
 
     supabase
       .from('properties')
-      .select('*, agent:profiles(id, full_name, phone, agency_name, avatar_url)')
+      .select('*, agent:profiles!properties_agent_id_fkey(id, full_name, phone, agency_name, avatar_url)')
       .eq('id', id)
       // maybeSingle, not single: a listing that was deleted, or an id that
       // never existed, is a normal "not found" — not a failure. single()

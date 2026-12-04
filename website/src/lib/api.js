@@ -121,7 +121,7 @@ export async function getProperty(id) {
   // maybeSingle: a listing that is gone is an empty answer, not a 406 error.
   const res = await supabase
     .from('properties')
-    .select('*, agent:profiles(id, full_name, phone, agency_name, avatar_url)')
+    .select('*, agent:profiles!properties_agent_id_fkey(id, full_name, phone, agency_name, avatar_url)')
     .eq('id', id)
     .maybeSingle()
   // Not a listing id at all (an old or mistyped link): not found, not an error.

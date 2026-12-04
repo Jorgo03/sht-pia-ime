@@ -191,7 +191,7 @@ export async function getPropertyById(id: string): Promise<Property | null> {
   // agency_name, avatar_url), so this works for signed-out visitors too.
   const { data, error } = await supabase
     .from('properties')
-    .select('*, agent:profiles(id, full_name, phone, agency_name, avatar_url)')
+    .select('*, agent:profiles!properties_agent_id_fkey(id, full_name, phone, agency_name, avatar_url)')
     .eq('id', id)
     .single();
 
