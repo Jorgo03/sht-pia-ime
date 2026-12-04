@@ -19,8 +19,12 @@ type Options = { allowConsoleErrors: RegExp[]; language: string; signedIn: boole
 // Messages a browser prints about its own internals, never seen by the page
 // (checked 2026-12-04 on the live site: no 'error'/'unhandledrejection' event):
 // Firefox reports supabase-js's auto-refresh lock miss even though the library
-// catches it; WebKit's Windows build cannot load its own video-control icons.
+// catches it; WebKit's Windows build cannot load its own video-control icons;
+// WebKit also reports every request it cancels when the page is left ("… due to
+// access control checks"), checked the same way on the live site. Chromium
+// projects still catch real CORS failures.
 const BROWSER_NOISE = [
+  / due to access control checks\.$/,
   /^Acquiring an exclusive Navigator LockManager lock "lock:sb-[\w-]+-auth-token" immediately failed$/,
   /^Button failed to load, iconName = \w[\w-]*, layoutTraits = /,
 ];

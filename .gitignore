@@ -61,3 +61,6 @@ test-results-website/
 backups/
 # The staging env file is ignored by `.env*` above; only its example is committed.
 !.env.staging.example
+
+# graphify code map (rebuild: graphify extract . --code-only)
+graphify-out/

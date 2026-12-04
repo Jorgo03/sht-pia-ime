@@ -197,16 +197,20 @@ test.describe('Bug-fix 4: search map view', () => {
     expect(values[0]).toBe(sorted[0]);
   });
 
-  test('the mouse wheel over the map scrolls the page instead of zooming', async ({ page }) => {
+  test('the mouse wheel over the map scrolls the page instead of zooming', async ({ page, browserName, isMobile }) => {
+    test.skip(browserName === 'webkit' && !!isMobile, 'a phone has no mouse wheel (Playwright refuses it in mobile WebKit)');
     await page.goto('/search?view=map&lang=sq');
     const map = page.locator('.leaflet-container');
     await expect(map).toBeVisible();
     const box = (await map.boundingBox())!;
-    const before = await page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'));
+    const tiles = () => page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'));
+    // Wait for the fit-to-results move to finish, so only the wheel could change it.
+    await expect.poll(async () => { const a = await tiles(); await page.waitForTimeout(300); return a === (await tiles()); }, { timeout: 15_000 }).toBe(true);
+    const before = await tiles();
     await page.mouse.move(box.x + box.width / 2, box.y + 40);
     await page.mouse.wheel(0, 300);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
-    expect(await page.evaluate(() => document.querySelector('.leaflet-tile-container')?.getAttribute('style'))).toBe(before);
+    expect(await tiles()).toBe(before);
   });
 });
 
