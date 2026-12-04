@@ -1,5 +1,29 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 51 — 2026-12-03/04: BUG-FIX PASS (owner's QA list, 20 items + data checks) ═══
+
+Branch `bugfix-pass-2026-12-03`, one commit per item. Owner decisions A–G applied.
+
+| # | Fix | Verified |
+|---|---|---|
+| 1 | Roles client/agent/agency/admin, CHECK, `buyer`→`client`; claim_role keeps old builds working, refuses agency/admin; /agents via `agent_directory()` lists all agents (0 listings too) | staging SQL tests, unit, web e2e |
+| 2 | Owner FK → profiles, auto-pause + CHECK (no active ownerless listing); orphan "Ali Demi" deleted (decision B); duplicate "Pyet" button **not reproduced** | staging SQL tests |
+| 3 | New-listing map: Leaflet CSS was never loaded on that route; re-measure on step; pin required (web + app); hint text | web e2e (phone + desktop) |
+| 4 | Search map fits results / Albania, wheel scrolls page, map list follows Sort, overlapping markers spread | unit, web e2e, browser |
+| 5 | Era: no "Counting now.", similar-or-cheaper (same city/deal, ≤ price, type relaxed), replies in the question's language (decision E) | unit, live read-only check |
+| 6 | Web header unread badges (bell, chat), realtime + focus; app already had them | web e2e |
+| 7 | Filters in display currency, kept in EUR (decision D); €/m² follows display currency | unit, web e2e |
+| 8 | Wanted homes: city picker, property type (migration, matching), budget in display currency | staging SQL, web e2e |
+| 9 | Viewing date `min` on web (app picker + DB already enforced) | web e2e |
+| 10 | Compare: fixed table layout, equal columns | web e2e, browser |
+| 11 | /credits page, 8 languages | web e2e |
+| 12 | Legal pages in 8 languages (decision F); app + website | unit (structure), web e2e |
+| 13 | Era button covers nothing (reserved space, compact on scroll) | web e2e at 6 widths |
+| 14–20 | Loan-total label, empty year field, site confirm dialog + alert toggle wording, deal tabs apply at once, gone-listing hint, web listing CTA + public app link, device-neutral heart text | web e2e / unit |
+| data | Title vs deal/city warnings on new and edited listings only (decision G) | unit, web e2e |
+
+Production: **not changed.** Migrations `20261203090000`, `…091000`, `…092000`, `…093000` are applied on staging only and wait for "approve prod"; the website and app code that depends on them (agent_directory, property_type) must not go live before them. Owner step M11.1 (3 Storage photos). Not verified on a real phone: everything app-side.
+
 ## ═══ PASS 50 — 2026-12-01: PHASE 10, PLATFORM PARITY (first step) ═══
 
 Owner pasted a parity spec. Decisions asked and answered: the website stays `website/` (W10 stands),
