@@ -16,6 +16,15 @@ import { fakeSession, isSimulatedFailure, mockBackend, SESSION_STORAGE_KEY, type
 
 type Options = { allowConsoleErrors: RegExp[]; language: string; signedIn: boolean };
 
+// Messages a browser prints about its own internals, never seen by the page
+// (checked 2026-12-04 on the live site: no 'error'/'unhandledrejection' event):
+// Firefox reports supabase-js's auto-refresh lock miss even though the library
+// catches it; WebKit's Windows build cannot load its own video-control icons.
+const BROWSER_NOISE = [
+  /^Acquiring an exclusive Navigator LockManager lock "lock:sb-[\w-]+-auth-token" immediately failed$/,
+  /^Button failed to load, iconName = \w[\w-]*, layoutTraits = /,
+];
+
 export const test = base.extend<Options & { guard: void; writes: Write[] }>({
   allowConsoleErrors: [[], { option: true }],
   language: ['sq', { option: true }],
@@ -51,9 +60,12 @@ export const test = base.extend<Options & { guard: void; writes: Write[] }>({
   guard: [
     async ({ page, allowConsoleErrors }, use) => {
       const problems: string[] = [];
-      page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+      page.on('pageerror', (e) => {
+        if (!BROWSER_NOISE.some((re) => re.test(e.message))) problems.push(`page error: ${e.message}`);
+      });
       page.on('console', (msg) => {
         if (msg.type() !== 'error') return;
+        if (BROWSER_NOISE.some((re) => re.test(msg.text()))) return;
         const where = msg.location().url ?? '';
         if (isSimulatedFailure(where) || isSimulatedFailure(msg.text())) return;
         if (allowConsoleErrors.some((re) => re.test(msg.text()))) return;
