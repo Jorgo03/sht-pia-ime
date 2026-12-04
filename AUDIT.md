@@ -22,7 +22,7 @@ Branch `bugfix-pass-2026-12-03`, one commit per item. Owner decisions A–G appl
 | 14–20 | Loan-total label, empty year field, site confirm dialog + alert toggle wording, deal tabs apply at once, gone-listing hint, web listing CTA + public app link, device-neutral heart text | web e2e / unit |
 | data | Title vs deal/city warnings on new and edited listings only (decision G) | unit, web e2e |
 
-Production: **not changed.** Migrations `20261203090000`, `…091000`, `…092000`, `…093000` are applied on staging only and wait for "approve prod"; the website and app code that depends on them (agent_directory, property_type) must not go live before them. Owner step M11.1 (3 Storage photos). Not verified on a real phone: everything app-side.
+Production: owner wrote "approve prod" on 2026-12-04; migrations `20261203090000`, `…091000`, `…092000`, `…093000` applied in that order and checked: roles 12 client + 7 agent (no `buyer`), `agent_directory()` returns the 7 agents to signed-out visitors, the orphan 83afd071… deleted (3 active listings left, none ownerless), `wanted_homes.property_type` live and used by `wanted_fits`. Security advisor: nothing new (agent_directory being callable signed out is intended, like public_profile). The code that uses them is on the branch, not yet live. Owner step M11.1 (3 Storage photos). Not verified on a real phone: everything app-side.
 
 ## ═══ PASS 50 — 2026-12-01: PHASE 10, PLATFORM PARITY (first step) ═══
 
