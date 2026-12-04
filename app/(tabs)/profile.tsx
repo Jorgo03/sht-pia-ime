@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Provider } from '@supabase/supabase-js';
 
 import { PRIVACY_POLICY_URL, TERMS_URL } from '@/lib/legal';
+import { SITE_URL } from '@/lib/site';
 import { IS_WEB } from '@/constants/web-frame';
 import { isModerator } from '@/src/features/moderation/lib/moderation';
 import { collectMyData, deliverMyData } from '@/lib/data-export';
@@ -141,6 +142,11 @@ export default function ProfileScreen() {
   const openLegal = (doc: 'privacy' | 'terms') => {
     if (IS_WEB) router.push(`/${doc}` as Href);
     else Linking.openURL(doc === 'privacy' ? PRIVACY_POLICY_URL : TERMS_URL).catch(() => {});
+  };
+  // The city photos on Home are CC-licensed and need their authors named; the
+  // list is the website's /credits page (bug-fix pass 2026-12-03, item 11).
+  const openCredits = () => {
+    Linking.openURL(`${SITE_URL}/credits`).catch(() => {});
   };
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -948,6 +954,14 @@ export default function ProfileScreen() {
               <Text style={styles.legalLink} accessibilityRole="link" onPress={() => openLegal('terms')}>
                 {t('legal.termsOfService')}
               </Text>
+              {!IS_WEB && (
+                <>
+                  <Text style={styles.legalDot}>·</Text>
+                  <Text style={styles.legalLink} accessibilityRole="link" onPress={openCredits}>
+                    {t('site.footer.photoCredits')}
+                  </Text>
+                </>
+              )}
               {/* Only the website stores anything in a browser. */}
               {IS_WEB && (
                 <>
@@ -1669,6 +1683,14 @@ export default function ProfileScreen() {
                 <Text style={[styles.legalLink, styles.legalLinkAuth]} accessibilityRole="link" onPress={() => openLegal('terms')}>
                   {t('legal.termsOfService')}
                 </Text>
+                {!IS_WEB && (
+                  <>
+                    <Text style={[styles.legalDot, styles.legalLinkAuth]}>·</Text>
+                    <Text style={[styles.legalLink, styles.legalLinkAuth]} accessibilityRole="link" onPress={openCredits}>
+                      {t('site.footer.photoCredits')}
+                    </Text>
+                  </>
+                )}
               </View>
               {/* Apple 5.1.1(v): browsing homes needs no account, so the
                   sign-in screen the app opens on lets people skip it. */}
