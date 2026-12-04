@@ -32,6 +32,15 @@ export default defineConfig({
     { name: 'tablet', use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 1024 } } },
     { name: 'laptop', use: { ...devices['Desktop Chrome'], viewport: { width: 1024, height: 768 } } },
     { name: 'wide', use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } } },
+    // Firefox and Safari's engine (WebKit), on demand: PW_ALL_BROWSERS=1, after
+    // `npx playwright install firefox webkit`. Off in CI, which has only Chromium.
+    ...(process.env.PW_ALL_BROWSERS
+      ? [
+          { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } } },
+          { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1440, height: 900 } } },
+          { name: 'webkit-phone', use: { ...devices['iPhone 13'] } },
+        ]
+      : []),
   ],
   webServer: {
     command: `node scripts/build-website.mjs dist-e2e-website && node scripts/website/serve.cjs dist-e2e-website ${PORT}`,
