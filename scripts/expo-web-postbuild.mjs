@@ -36,12 +36,29 @@ function walk(d, out = []) {
   return out;
 }
 
+// Windows: right after the export, the virus scanner or search indexer often
+// still holds some of the new files, and renaming their folder fails with
+// EPERM/EACCES/EBUSY. Retry for a few seconds, then copy and delete instead.
+function moveDir(from, to) {
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    try {
+      fs.renameSync(from, to);
+      return;
+    } catch (err) {
+      if (!['EPERM', 'EACCES', 'EBUSY'].includes(err.code)) throw err;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+    }
+  }
+  fs.cpSync(from, to, { recursive: true });
+  fs.rmSync(from, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+}
+
 // 1. Assets.
 const fromDir = path.join(dir, ASSET_FROM);
 if (fs.existsSync(fromDir)) {
   fs.mkdirSync(path.dirname(path.join(dir, ASSET_TO, 'x')), { recursive: true });
   fs.rmSync(path.join(dir, ASSET_TO), { recursive: true, force: true });
-  fs.renameSync(fromDir, path.join(dir, ASSET_TO));
+  moveDir(fromDir, path.join(dir, ASSET_TO));
   let rewritten = 0;
   for (const file of walk(dir)) {
     if (!/\.(html|js|css|json)$/.test(file)) continue;
