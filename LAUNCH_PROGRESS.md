@@ -27,7 +27,7 @@ phone, which only you can do.
 | 8 | Your 20-item bug list fixed and live (2026-12-04) | 3 |
 | 9 | Old failing test fixed: automatic checks green again (old site 271 passed, 0 failed) | 1 |
 | 10 | Two old database leftovers: already fixed on 2026-11-30, rechecked on production 2026-12-04 | 2 |
-| 11 | Website tested in Firefox and Safari's engine (774 tests, all browsers); Lighthouse: accessibility, best practices and SEO 100 (search page 99, then fixed); home page main content in 2.7 s on a slow phone, layout shift 0.01 | 2 |
+| 11 | Website tested in Firefox and Safari's engine (773 passed, 0 failed); the phone app's screens got the same Lighthouse check (all 100 after one colour fix); Lighthouse: accessibility, best practices and SEO 100 (search page 99, then fixed); home page main content in 2.7 s on a slow phone, layout shift 0.01 | 2 |
 
 ## Left for Claude: 0 points
 
