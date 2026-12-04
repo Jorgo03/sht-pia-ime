@@ -1622,7 +1622,8 @@
     "interest": "Zinsen gesamt",
     "total": "Kredit gesamt (Kredit + Zinsen)",
     "note": "Eine Schätzung, kein Angebot. Der Zinssatz ist ein Beispiel: Fragen Sie Ihre Bank nach dem tatsächlichen. Ohne Gebühren und Versicherungen.",
-    "invalid": "Bitte gültige Werte eingeben."
+    "invalid": "Bitte gültige Werte eingeben.",
+    "start": "Geben Sie den Immobilienpreis ein, um die Monatsrate zu sehen."
   },
   "beach": {
     "indexTitle": "Immobilien am Meer",

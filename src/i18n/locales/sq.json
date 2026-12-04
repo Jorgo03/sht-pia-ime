@@ -1622,7 +1622,8 @@
     "interest": "Interesi gjithsej",
     "total": "Totali i kredisë (kredia + interesi)",
     "note": "Vlerësim, jo ofertë. Interesi është shembull: pyesni bankën për normën e saktë. Pa tarifa dhe sigurime.",
-    "invalid": "Plotësoni fushat me vlera të vlefshme."
+    "invalid": "Plotësoni fushat me vlera të vlefshme.",
+    "start": "Shkruani çmimin e pronës për të parë këstin mujor."
   },
   "beach": {
     "indexTitle": "Prona buzë detit",

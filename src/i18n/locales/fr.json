@@ -1643,7 +1643,8 @@
     "interest": "Intérêts totaux",
     "total": "Total du prêt (prêt + intérêts)",
     "note": "Une estimation, pas une offre. Le taux est un exemple : demandez le vrai à votre banque. Frais et assurances non compris.",
-    "invalid": "Saisissez des valeurs valides."
+    "invalid": "Saisissez des valeurs valides.",
+    "start": "Saisissez le prix du bien pour voir la mensualité."
   },
   "beach": {
     "indexTitle": "Biens en bord de mer",

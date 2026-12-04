@@ -1622,7 +1622,8 @@
     "interest": "Total interest",
     "total": "Loan total (loan + interest)",
     "note": "An estimate, not an offer. The rate is an example: ask your bank for the real one. Fees and insurance not included.",
-    "invalid": "Fill in the fields with valid values."
+    "invalid": "Fill in the fields with valid values.",
+    "start": "Enter the property price to see the monthly payment."
   },
   "beach": {
     "indexTitle": "Property by the sea",

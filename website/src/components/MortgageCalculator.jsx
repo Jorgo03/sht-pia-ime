@@ -53,7 +53,7 @@ export default function MortgageCalculator({ price = '', currency = 'EUR', title
             </dl>
           </>
         ) : (
-          <p className="mortgage-empty">{t('mortgage.invalid')}</p>
+          <p className="mortgage-empty">{t(f.price.trim() === '' ? 'mortgage.start' : 'mortgage.invalid')}</p>
         )}
       </div>
       <p className="mortgage-note">{t('mortgage.note')}</p>

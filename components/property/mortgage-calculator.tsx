@@ -89,7 +89,7 @@ export const MortgageCalculator = memo(function MortgageCalculator({
             ))}
           </>
         ) : (
-          <Text style={styles.factLabel}>{t('mortgage.invalid')}</Text>
+          <Text style={styles.factLabel}>{t(f.price.trim() === '' ? 'mortgage.start' : 'mortgage.invalid')}</Text>
         )}
       </View>
       <Text style={styles.note}>{t('mortgage.note')}</Text>

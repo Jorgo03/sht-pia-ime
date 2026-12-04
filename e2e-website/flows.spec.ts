@@ -110,6 +110,15 @@ test.describe('F05 mortgage calculator', () => {
     await expect(calc.getByText('Fill in the fields with valid values.')).toBeVisible();
   });
 
+  test('F05-H2 /mortgage opens asking for a price, not with an error', async ({ page }) => {
+    await page.goto('/mortgage?lang=en');
+    const calc = page.getByRole('region', { name: 'Mortgage calculator' });
+    await expect(calc.getByText('Enter the property price to see the monthly payment.')).toBeVisible();
+    await expect(calc.getByText('Fill in the fields with valid values.')).toHaveCount(0);
+    await calc.getByLabel('Property price (€)').fill('100000');
+    await expect(calc.locator('.mortgage-monthly strong')).toBeVisible();
+  });
+
   test('F05-E1 a rental has no calculator', async ({ page }) => {
     const rent = LISTINGS.find((l) => l.listing_type === 'rent')!;
     await page.goto(`/property/${rent.id}?lang=en`);

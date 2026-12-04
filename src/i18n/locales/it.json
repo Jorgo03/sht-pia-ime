@@ -1643,7 +1643,8 @@
     "interest": "Interessi totali",
     "total": "Totale del mutuo (mutuo + interessi)",
     "note": "Una stima, non un’offerta. Il tasso è un esempio: chiedi alla tua banca quello reale. Spese e assicurazioni escluse.",
-    "invalid": "Inserisci valori validi."
+    "invalid": "Inserisci valori validi.",
+    "start": "Inserisci il prezzo dell'immobile per vedere la rata mensile."
   },
   "beach": {
     "indexTitle": "Immobili al mare",

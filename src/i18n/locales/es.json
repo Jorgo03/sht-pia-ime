@@ -1643,7 +1643,8 @@
     "interest": "Intereses totales",
     "total": "Total del préstamo (préstamo + intereses)",
     "note": "Una estimación, no una oferta. El interés es un ejemplo: pide a tu banco el real. Sin comisiones ni seguros.",
-    "invalid": "Rellena los campos con valores válidos."
+    "invalid": "Rellena los campos con valores válidos.",
+    "start": "Introduce el precio de la propiedad para ver la cuota mensual."
   },
   "beach": {
     "indexTitle": "Propiedades junto al mar",

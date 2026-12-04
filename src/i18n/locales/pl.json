@@ -1664,7 +1664,8 @@
     "interest": "Odsetki łącznie",
     "total": "Razem kredyt (kredyt + odsetki)",
     "note": "Szacunek, nie oferta. Oprocentowanie jest przykładowe: zapytaj bank o rzeczywiste. Bez opłat i ubezpieczeń.",
-    "invalid": "Wpisz poprawne wartości."
+    "invalid": "Wpisz poprawne wartości.",
+    "start": "Wpisz cenę nieruchomości, aby zobaczyć miesięczną ratę."
   },
   "beach": {
     "indexTitle": "Nieruchomości nad morzem",
