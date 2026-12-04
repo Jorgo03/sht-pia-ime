@@ -17,8 +17,12 @@ import { PRIVATE_PAGES, PUBLIC_PAGES, applyHead, isUuid, robotsTxt, siteUrl, sit
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, process.argv[2] || 'dist');
 
-const sq = await import('../src/features/legal/content/sq.js');
-const en = await import('../src/features/legal/content/en.js');
+// The legal texts in all 8 languages (owner decision F, 2026-12-03); Albanian governs.
+const { LEGAL } = await import('../src/features/legal/content/index.js');
+const LANG_NAMES = { sq: 'Shqip', en: 'English', de: 'Deutsch', it: 'Italiano', es: 'Español', pl: 'Polski', ru: 'Русский', fr: 'Français' };
+const UI = Object.fromEntries(Object.keys(LEGAL).map((l) => [l, JSON.parse(fs.readFileSync(path.join(root, 'src', 'i18n', 'locales', `${l}.json`), 'utf8'))]));
+const TITLE_KEYS = { privacy: 'privacyPolicy', terms: 'termsOfService', cookies: 'cookiePolicy' };
+const numericDate = (iso) => iso.split('-').reverse().join('.');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const contactEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((process.env.EXPO_PUBLIC_LEGAL_CONTACT_EMAIL || '').trim())
@@ -41,43 +45,67 @@ function renderDoc(doc, contact) {
   return parts.join('\n');
 }
 
-const PAGES = [
-  { slug: 'privacy', sq: 'Politika e privatësisë', en: 'Privacy Policy' },
-  { slug: 'terms', sq: 'Kushtet e shërbimit', en: 'Terms of Service' },
-  { slug: 'cookies', sq: 'Politika e cookies', en: 'Cookie Policy' },
-];
+const PAGES = ['privacy', 'terms', 'cookies'].map((slug) => ({ slug }));
 
-function page({ slug, sq: titleSq, en: titleEn }) {
+// One page per document with all 8 languages in it: Albanian shows first; a
+// tiny script shows the visitor's language instead (?lang= or the language
+// they picked on the site, kept in localStorage 'fho_lang'). Without
+// JavaScript the Albanian, which governs, is what shows.
+function page({ slug }) {
+  const blocks = Object.entries(LEGAL).map(([lang, texts]) => {
+    const ui = UI[lang].legal;
+    const title = ui[TITLE_KEYS[slug]];
+    return `<section class="doc" lang="${lang}" data-lang="${lang}" data-title="${esc(title)}"${lang === 'sq' ? '' : ' hidden'}>
+<h1>${esc(title)}</h1>
+<p class="updated">${esc(ui.lastUpdated.replace('{{date}}', numericDate(texts.UPDATED)))}</p>
+${lang === 'sq' ? '' : `<p class="note">${esc(ui.languageNote)}</p>`}
+${renderDoc(texts[slug], texts.contact)}
+</section>`;
+  }).join('\n');
+  const nav = Object.keys(LEGAL).map((l) => `<a href="?lang=${l}" hreflang="${l}" lang="${l}" data-l="${l}">${LANG_NAMES[l]}</a>`).join(' · ');
+  const sqTitle = UI.sq.legal[TITLE_KEYS[slug]];
   return `<!doctype html>
 <html lang="sq">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${esc(titleSq)} | Shtëpia.ime</title>
-<meta name="description" content="${esc(`${titleSq} · ${titleEn} | Shtëpia.ime`)}" />
+<title>${esc(sqTitle)} | Shtëpia.ime</title>
+<meta name="description" content="${esc(`${sqTitle} · ${UI.en.legal[TITLE_KEYS[slug]]} | Shtëpia.ime`)}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
   body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1a1714; background: #fff; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 24px 0 8px; }
   h2 { font-size: 20px; margin: 32px 0 8px; }
-  h2.doc-title { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
   .updated { color: #6b6158; font-size: 14px; }
-  hr { border: 0; border-top: 1px solid #e5ded5; margin: 56px 0; }
+  .note { padding: 10px 14px; border-left: 3px solid #e85d00; background: #fff6ef; font-size: 14px; }
+  .langs { font-size: 14px; color: #6b6158; }
+  .langs a[aria-current] { font-weight: 700; color: #1a1714; text-decoration: none; }
   a { color: #b84a00; }
 </style>
 </head>
 <body>
 <main>
-<h1>${esc(titleSq)}</h1>
-<p class="updated">Përditësuar më ${esc(en.UPDATED)}</p>
-${renderDoc(sq[slug], sq.contact)}
-<hr />
-<h2 lang="en" class="doc-title">${esc(titleEn)}</h2>
-<div lang="en">
-${renderDoc(en[slug], en.contact)}
-</div>
+<nav class="langs" aria-label="Language">${nav}</nav>
+${blocks}
 </main>
+<script>
+(function () {
+  var langs = ${JSON.stringify(Object.keys(LEGAL))};
+  var pick = null;
+  try { pick = new URLSearchParams(location.search).get('lang') || localStorage.getItem('fho_lang'); } catch (e) {}
+  if (langs.indexOf(pick) < 0) pick = 'sq';
+  document.querySelectorAll('section.doc').forEach(function (el) {
+    var on = el.getAttribute('data-lang') === pick;
+    el.hidden = !on;
+    if (on) document.title = el.getAttribute('data-title') + ' | Shtëpia.ime';
+  });
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    if (a.getAttribute('data-l') === pick) a.setAttribute('aria-current', 'true');
+  });
+  document.documentElement.lang = pick;
+})();
+</script>
 </body>
 </html>
 `;

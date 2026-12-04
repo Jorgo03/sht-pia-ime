@@ -365,7 +365,8 @@ test.describe('Bug-fix 19: listing on the web, and the app link', () => {
     const join = page.locator('aside.join');
     await expect(join.getByRole('link', { name: 'Listo pronën' })).toHaveAttribute('href', /\/signup\?role=agent/);
     await page.goto('/account?lang=sq');
-    const app = page.locator('.topbar').getByRole('link', { name: /aplikacion/i });
+    // The footer's copy shows at every width (the top bar folds into the menu on phones).
+    const app = page.locator('footer').getByRole('link', { name: /aplikacion/i }).first();
     await expect(app).toHaveAttribute('href', '/#app');
   });
 });
@@ -378,5 +379,19 @@ test.describe('Data cleanup: listing title checks', () => {
     await expect(page.locator('.nl-warn')).toHaveText('Titulli thotë “me qira”, por njoftimi është për shitje.');
     await page.locator('#nl-title').fill('Apartament 1+1 në shitje');
     await expect(page.locator('.nl-warn')).toHaveCount(0);
+  });
+});
+
+test.describe('Bug-fix 12: legal pages in every language', () => {
+  test('/privacy shows the chosen language with the translation note, Albanian by default', async ({ page }) => {
+    await page.goto('/privacy?lang=de');
+    const de = page.locator('section.doc[data-lang="de"]');
+    await expect(de).toBeVisible();
+    await expect(de.getByRole('heading', { level: 1 })).toHaveText('Datenschutzerklärung');
+    await expect(de.locator('.note')).toContainText('albanische');
+    await expect(page.locator('section.doc[data-lang="sq"]')).toBeHidden();
+    await page.goto('/terms');
+    await expect(page.locator('section.doc[data-lang="sq"]')).toBeVisible();
+    await expect(page.locator('section.doc[data-lang="fr"]')).toBeHidden();
   });
 });

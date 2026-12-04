@@ -10,8 +10,7 @@ import { GradientBackground } from '@/components/ui/gradient-background';
 import { type AtticoPalette, Fonts } from '@/constants/theme';
 import { useTheme } from '@/contexts/theme-context';
 import { LEGAL_CONTACT_EMAIL } from '@/lib/legal';
-import * as en from '@/src/features/legal/content/en';
-import * as sq from '@/src/features/legal/content/sq';
+import { legalFor } from '@/src/features/legal/content/index';
 import type { LegalContact, LegalSection } from '@/src/features/legal/content/types';
 import { useReadableColumn } from '@/hooks/use-responsive';
 
@@ -27,9 +26,9 @@ const TITLE_KEYS: Record<Doc, string> = {
 // The links at the foot of each page: the other documents.
 const ALL_DOCS: Doc[] = ['privacy', 'terms', 'cookies'];
 
-// The same documents the website showed (src/features/legal/content):
-// Albanian is the governing text and English its translation; every other
-// language reads the English one with a note saying so.
+// The same documents as the website (src/features/legal/content): Albanian
+// is the governing text, and each of the other 7 languages has its own
+// translation (owner decision F), shown with a note saying the Albanian prevails.
 //
 // The date is numeric (14.10.2026) in every language: these pages are
 // pre-rendered in Node, which has Albanian month names, while many browsers
@@ -47,7 +46,7 @@ export function LegalDocument({ doc }: { doc: Doc }) {
   // A centred column on an unfolded Fold or a spanned Duo (hooks/use-responsive).
   const readable = useReadableColumn();
   const lang = (i18n.resolvedLanguage || i18n.language || 'sq').slice(0, 2);
-  const content = lang === 'sq' ? sq : en;
+  const content = legalFor(lang);
   const body = content[doc];
   const others = ALL_DOCS.filter((d) => d !== doc);
 
@@ -64,7 +63,7 @@ export function LegalDocument({ doc }: { doc: Doc }) {
             <View style={styles.content}>
               <Text style={styles.title} accessibilityRole="header">{t(TITLE_KEYS[doc])}</Text>
               <Text style={styles.updated}>{t('legal.lastUpdated', { date: formatUpdated(content.UPDATED) })}</Text>
-              {lang !== 'sq' && lang !== 'en' && <Text style={styles.note}>{t('legal.languageNote')}</Text>}
+              {lang !== 'sq' && <Text style={styles.note}>{t('legal.languageNote')}</Text>}
               {body.intro.map((text, i) => (
                 <Text key={i} style={styles.intro}>{text}</Text>
               ))}
