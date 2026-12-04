@@ -1,5 +1,6 @@
 import * as Location from 'expo-location';
 import { DEFAULT_RADIUS, NEAR_ME_RADII, regionAround } from '@/src/features/properties/lib/nearMe';
+import { spreadOverlapping } from '@/src/features/properties/lib/mapView';
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Image } from 'expo-image';
@@ -175,9 +176,15 @@ export function MapScreenContent() {
   );
   const { data: properties = [], isLoading: loading, isError: failed, refetch } = useMapPropertiesQuery(mapFilters);
 
+  // Homes at exactly the same spot (flats in one building) are set around a
+  // small circle, as on the website, so each gets a pin that can be tapped.
+  const placed = useMemo(
+    () => spreadOverlapping(properties).map((p) => ({ ...p, latitude: p.markerLat, longitude: p.markerLng })),
+    [properties],
+  );
   const clusters = useMemo(
-    () => clusterProperties(properties, region),
-    [properties, region],
+    () => clusterProperties(placed, region),
+    [placed, region],
   );
 
   // Zoomed out enough to see multiple counties at once: show the

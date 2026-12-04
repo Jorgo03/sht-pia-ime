@@ -18,6 +18,15 @@ import { useTheme } from '@/contexts/theme-context';
 
 const SIZE = 58;
 const BOX = SIZE + 6;
+
+/**
+ * Extra room a tab screen leaves at the end of its scrolling list, on top of
+ * the tab bar's, so its last row (Load more, Sign out, the oldest chat) can be
+ * scrolled out from under Era's corner instead of sitting beneath it. Same fix
+ * as the website's (bug-fix pass 2026-12-03, item 13). Zero where Era is not
+ * shown.
+ */
+export const ERA_CLEARANCE = AI_CHAT_ENABLED && !IS_WEB ? BOX + 8 : 0;
 const MARGIN = 16;
 /** Kept clear at the top for each screen's header and title. */
 const TOP_CLEARANCE = 132;

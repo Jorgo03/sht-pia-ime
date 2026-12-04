@@ -65,7 +65,7 @@ import { useUnreadMessages } from '@/hooks/use-unread-messages';
 import { useReadableColumn } from '@/hooks/use-responsive';
 import { APPLE_SIGN_IN_ENABLED } from '@/src/features/auth/lib/oauthOptions';
 import { EMAIL_SENDING_ENABLED } from '@/constants/features';
-import { EraButton } from '@/components/era/era-button';
+import { ERA_CLEARANCE, EraButton } from '@/components/era/era-button';
 
 type Role = 'client' | 'agent';
 
@@ -101,7 +101,7 @@ export default function ProfileScreen() {
   // Replaces the hardcoded 110 these scrolls used to carry — that was
   // eyeballed against one device's home-indicator inset and came up short on
   // any phone with a larger one.
-  const tabBarClearance = useTabBarClearance();
+  const tabBarClearance = useTabBarClearance() + ERA_CLEARANCE;
   const unreadMessages = useUnreadMessages();
   const { favoriteProperties } = useFavorites();
   const stats = useProfileStats();

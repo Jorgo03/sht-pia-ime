@@ -21,7 +21,7 @@ import { formatRelativeTime, getLocalizedText } from '@/lib/format';
 import { loadBlockedIds } from '@/src/features/safety/lib/safety';
 import { useReadableColumn } from '@/hooks/use-responsive';
 import { debugWarn } from '@/lib/debug';
-import { EraButton } from '@/components/era/era-button';
+import { ERA_CLEARANCE, EraButton } from '@/components/era/era-button';
 
 interface Conversation {
   id: string;
@@ -82,7 +82,7 @@ export function MessagesInbox({ embedded = false, activeId }: { embedded?: boole
   const readable = embedded ? null : readableColumn;
   // A real tab: the bottom menu stays on screen and the person chooses
   // where to go next. Nothing here sends them anywhere by itself.
-  const tabBarClearance = useTabBarClearance();
+  const tabBarClearance = useTabBarClearance() + ERA_CLEARANCE;
 
   // Android's own back button would otherwise jump to Home (the tab
   // navigator's default). Here the person picks the next tab from the menu,

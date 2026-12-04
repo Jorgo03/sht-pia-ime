@@ -34,7 +34,7 @@ import { Property } from '@/data/types';
 import { useInfinitePropertiesQuery, usePrefetchListingTabs, usePropertiesCountQuery } from '@/hooks/use-property-queries';
 import { useReadableColumn, useResponsive } from '@/hooks/use-responsive';
 import { IS_WEB } from '@/constants/web-frame';
-import { EraButton } from '@/components/era/era-button';
+import { ERA_CLEARANCE, EraButton } from '@/components/era/era-button';
 
 export default function ExploreScreen() {
   const { t } = useTranslation();
@@ -43,7 +43,7 @@ export default function ExploreScreen() {
   const styles = useMemo(() => createStyles(colors), [colors]);
   // The nav pill floats above content rather than pushing it up, so the list
   // has to reserve its full footprint or the last row sits under it.
-  const tabBarClearance = useTabBarClearance();
+  const tabBarClearance = useTabBarClearance() + ERA_CLEARANCE;
   const { columns: deviceColumns, height: screenHeight, width: layoutWidth } = useResponsive();
   // Desktop website: filters sit in a sidebar beside the results, and the
   // grid gets one column per ~300px of what is left.

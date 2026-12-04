@@ -19,6 +19,13 @@ export interface Cluster {
 const GRID_COLUMNS = 6;
 
 /**
+ * At or below this span (about 450 m) every home gets its own pin. Tapping a
+ * cluster zooms to at most 0.002, where a 37 m grid cell still held homes in
+ * one building, so a cluster of them never split and never opened.
+ */
+export const STREET_LEVEL_DELTA = 0.004;
+
+/**
  * Grid clustering, deliberately dependency-free.
  *
  * Cell size is derived from the visible region rather than fixed in degrees,
@@ -35,9 +42,14 @@ export function clusterProperties(
     (p) => p.latitude != null && p.longitude != null,
   );
 
-  // Without a region (first frame) or at a degenerate zoom, show every pin
-  // individually rather than collapsing everything into one bogus cluster.
-  if (!region || region.latitudeDelta <= 0 || region.longitudeDelta <= 0) {
+  // Without a region (first frame), at a degenerate zoom or at street level,
+  // show every pin individually rather than collapsing them into a cluster.
+  if (
+    !region ||
+    region.latitudeDelta <= 0 ||
+    region.longitudeDelta <= 0 ||
+    region.latitudeDelta <= STREET_LEVEL_DELTA
+  ) {
     return placeable.map((p) => ({
       id: p.id,
       latitude: p.latitude as number,

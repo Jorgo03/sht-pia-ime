@@ -38,7 +38,7 @@ import {
 import { useRecentlyViewed } from '@/hooks/use-recently-viewed';
 import { type Property } from '@/data/types';
 import { IS_WEB } from '@/constants/web-frame';
-import { EraButton } from '@/components/era/era-button';
+import { ERA_CLEARANCE, EraButton } from '@/components/era/era-button';
 
 // Mirrors web's Home.jsx exactly: one query, sorted newest-first (the
 // default sort), featured = properties[0], matched = properties.slice(1, 7)
@@ -85,7 +85,7 @@ export default function HomeScreen() {
   const shortScreen = !IS_WEB && screenHeight < 520;
   // The nav pill floats above content rather than pushing it up, so the
   // scroll has to reserve its full footprint or the last row sits under it.
-  const tabBarClearance = useTabBarClearance();
+  const tabBarClearance = useTabBarClearance() + ERA_CLEARANCE;
 
   // Recently Viewed reads AsyncStorage, not the network — refreshing it on
   // focus is free and needs no cache-staleness tradeoff, unlike `listings`.
