@@ -72,3 +72,10 @@ test('each city has its own page in the sitemap, with an Albanian title and desc
   assert.equal(PUBLIC_PAGES.filter((p) => p.path.startsWith('/city/')).length, 8);
   assert.match(sitemapXml('https://a.al', []), /<loc>https:\/\/a.al\/city\/tirane<\/loc>/);
 });
+
+test('only Home keeps the hero photo preload (other pages never show it)', () => {
+  const withHero = shell.replace('</head>', '<link rel="preload" as="image" href="/images/hero-1280.webp" imagesrcset="/images/hero-720.webp 720w" imagesizes="100vw" />\n</head>');
+  assert.match(applyHead(withHero, { title: 'T', description: 'D', heroPreload: true }), /hero-1280\.webp/);
+  assert.doesNotMatch(applyHead(withHero, { title: 'T', description: 'D', url: 'https://a.al/search' }), /hero-/);
+  assert.doesNotMatch(applyHead(withHero, { title: 'T', description: 'D', noindex: true }), /hero-/);
+});

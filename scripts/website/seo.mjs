@@ -176,6 +176,9 @@ export function applyHead(html, head) {
     .replace(/\s*<meta name="(?:robots|twitter:card)" content="[^"]*"\s*\/?>/g, '')
     .replace(/\s*<link rel="(?:canonical|alternate)"[^>]*>/g, '')
     .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  // Only Home shows the hero photo; on every other page its preload was a
+  // wasted download (Chrome: "preloaded but not used"), slowest on phones.
+  if (!head.heroPreload) out = out.replace(/\s*<link rel="preload" as="image" href="\/images\/hero-[^"]*"[^>]*>/, '');
   if (lang !== DEFAULT_LANGUAGE) out = out.replace(/<html lang="[^"]*"/, () => `<html lang="${lang}"`);
   const tags = [
     head.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '',

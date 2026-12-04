@@ -137,7 +137,7 @@ const write = (rel, html) => {
 for (const p of PUBLIC_PAGES) {
   write(p.file, applyHead(shell, { title: p.title(locale), description: p.description?.(locale) ?? description, // index.html is also the fallback for every address without its own file
   // (vercel.json rewrites), so it names no canonical address of its own.
-  url: site && p.path !== '/' ? `${site}${p.path}` : null, image: site ? `${site}/og-image.png` : null, hreflang: true }));
+  url: site && p.path !== '/' ? `${site}${p.path}` : null, image: site ? `${site}/og-image.png` : null, hreflang: true, heroPreload: p.path === '/' }));
 }
 for (const p of PRIVATE_PAGES) write(`${p}.html`, applyHead(shell, { title: locale.seo.siteTitle, description, noindex: true }));
 write('404.html', applyHead(shell, { title: locale.seo.siteTitle, description, noindex: true }));
