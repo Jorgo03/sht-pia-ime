@@ -39,6 +39,7 @@ export default defineConfig({
     env: {
       VITE_SUPABASE_URL: 'https://e2e.supabase.co',
       VITE_SUPABASE_ANON_KEY: 'e2e-anon-key',
+      VITE_ERROR_REPORTING: 'always',
       VITE_LEGAL_CONTACT_EMAIL: '',
     },
   },
