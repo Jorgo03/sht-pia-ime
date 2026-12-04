@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a site foreman's honest progress board, plain and direct.
+   IDEA: the launch is a house going up; the percent is how much of it stands.
+   PICTURE: a house outline that fills with the brand orange up to the percent.
+   COLOUR and TYPE: Shtëpia.ime orange #ff7d1a on white / deep night; Newsreader + Manrope (the app's own).
+   LAYOUT: house and big percent first, the two part bars, then the fix list grouped by who does it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14110f);--ink:light-dark(#1c1712,#f4eee8);--muted:light-dark(#6b625a,#b3a89e);--line:light-dark(#ece6e0,#2c2520);--soft:light-dark(#fff3e8,#2a1d12);--acc:#ff7d1a;--acc2:#e85d00;--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--soft)}
+.house{width:100%;max-width:420px;justify-self:center}
+.house svg{width:100%;height:auto;display:block}
+.pct{font:800 clamp(72px,14vw,148px)/0.9 Manrope,sans-serif;color:var(--acc2);font-variant-numeric:tabular-nums;margin:10px 0 4px}
+.lead{max-width:44ch;color:var(--muted);margin:10px 0 0}
+.bars{display:grid;gap:14px;margin-top:24px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.bar b{font-weight:600}.bar span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:14px;border-radius:99px;background:light-dark(#fff,#3a2e25);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .5s ease-out}
+.group{margin-top:40px}
+.group p.sub{color:var(--muted);margin:0 0 14px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:44px minmax(0,1fr) 4.5em;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+li .t{font-weight:600}li .h{color:var(--muted);font-size:15px}li .c{font-size:14px;color:var(--muted)}
+li .p{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+li.done .t{color:var(--muted);text-decoration:line-through}
+input[type=checkbox]{width:24px;height:24px;margin:2px 10px 0;accent-color:var(--acc2);cursor:pointer}
+input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.tick{display:grid;place-items:center;width:24px;height:24px;margin:2px 10px 0;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:800;font-size:14px}
+.note{color:var(--muted);font-size:14px;margin-top:28px}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin-top:14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.house{max-width:260px}.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.fill,#level{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero">
+  <div class="wrap" style="display:contents">
+    <div class="house" aria-hidden="true">
+      <svg viewBox="0 0 200 190">
+        <defs>
+          <clipPath id="shape"><path d="M100 12 L188 84 L170 84 L170 178 L30 178 L30 84 L12 84 Z"/></clipPath>
+          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d1a"/><stop offset="1" stop-color="#e85d00"/></linearGradient>
+        </defs>
+        <g clip-path="url(#shape)">
+          <rect x="0" y="0" width="200" height="190" fill="var(--bg)"/>
+          <rect id="level" x="0" y="178" width="200" height="0" fill="url(#g)" style="transition:y .6s ease-out,height .6s ease-out"/>
+        </g>
+        <path d="M100 12 L188 84 L170 84 L170 178 L30 178 L30 84 L12 84 Z" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="86" y="128" width="28" height="50" rx="3" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="48" y="100" width="26" height="24" rx="3" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="126" y="100" width="26" height="24" rx="3" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <line x1="4" y1="180" x2="196" y2="180" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Shtëpia.ime is half built</h1>
+      <div class="pct" id="pct" aria-live="polite">50%</div>
+      <p class="lead">The code is almost finished. What is left is mostly accounts, money and a real phone, which only you can do. Tick an item when it is finished and the house fills up.</p>
+      <div class="bars">
+        <div class="bar"><b>Whole launch</b><div class="track"><div class="fill" id="b-all"></div></div><span id="s-all"></span></div>
+        <div class="bar"><b>Claude's part</b><div class="track"><div class="fill" id="b-claude"></div></div><span id="s-claude"></span></div>
+        <div class="bar"><b>Your part</b><div class="track"><div class="fill" id="b-you"></div></div><span id="s-you"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="group">
+      <h2>Left for you</h2>
+      <p class="sub">Quickest first. Costs are approximate; check them when you pay.</p>
+      <ul id="you"></ul>
+    </div>
+    <div class="group">
+      <h2>Left for Claude</h2>
+      <p class="sub">Say "do the Claude items" and these get done.</p>
+      <ul id="claude"></ul>
+    </div>
+    <div class="group">
+      <h2>Already done</h2>
+      <p class="sub">Built, tested and live.</p>
+      <ul id="done"></ul>
+    </div>
+    <p class="note">Score as of 4 December 2026: 24 items worth 100 points; an item counts only when it is finished and checked. Same list in <code>LAUNCH_PROGRESS.md</code> in the project. Your ticks here are saved only in this browser.</p>
+    <button type="button" id="reset">Clear my ticks</button>
+  </div>
+</section>
+
+<script>
+{
+const ITEMS = [
+  {id:1,pts:10,who:'done',t:'Website live',h:'Search, map, listings, agents, mortgage, exchange, beaches, credits'},
+  {id:2,pts:10,who:'done',t:'Phone app: every feature',h:'Same features as the website'},
+  {id:3,pts:8,who:'done',t:'Database secure',h:'Security rules, roles; staging and production the same'},
+  {id:4,pts:5,who:'done',t:'8 languages',h:'Including the privacy, terms and cookies pages'},
+  {id:5,pts:5,who:'done',t:'Automatic tests',h:'715 unit tests; website tested at 6 screen widths'},
+  {id:6,pts:5,who:'done',t:'Store rules in the app',h:'Delete account, report and block, a privacy policy that matches the app'},
+  {id:7,pts:4,who:'done',t:'Store material drafted',h:'Icons, permission texts, privacy forms, listing texts'},
+  {id:8,pts:3,who:'done',t:'Your 20-item bug list',h:'Fixed and live on 4 December'},
+  {id:9,pts:1,who:'claude',t:'Fix one old failing test',h:'Error-report test of the old Vite site keeps the automatic checks red'},
+  {id:10,pts:2,who:'claude',t:'Two old database leftovers',h:'AI quota function version; production address written into 4 functions',c:'Needs your "approve prod"'},
+  {id:11,pts:2,who:'claude',t:'Safari, Firefox and speed score',h:'Website not yet tried in those browsers; no Lighthouse score'},
+  {id:12,pts:1,who:'you',t:'Delete 3 photos of the deleted listing',h:'MANUAL_STEPS.md, step M11.1. About 5 minutes',c:'free'},
+  {id:13,pts:2,who:'you',t:'Sign-in return addresses in Supabase',h:'MANUAL_STEPS.md, step M10.2. About 10 minutes',c:'free'},
+  {id:14,pts:2,who:'you',t:'Name a moderator',h:'The person who handles reports. Tell Claude whose account; added after "approve prod"',c:'free'},
+  {id:15,pts:1,who:'you',t:'Demo account for store reviewers',h:'Say yes and Claude creates it',c:'free'},
+  {id:16,pts:3,who:'you',t:'A working Anthropic key',h:'For AI translation and the assistant. The last check found the key rejected; add a new one in Supabase, Edge Functions, Secrets',c:'pay per use'},
+  {id:17,pts:5,who:'you',t:'Email sending (SMTP), then "Confirm email"',h:'A provider such as Resend or Brevo. Until then, strangers get no sign-up code',c:'free tier exists'},
+  {id:18,pts:4,who:'you',t:'Your own domain, then app links',h:'Buy it, add it in Vercel, then MANUAL_STEPS.md step M10.1',c:'about €10–15 a year'},
+  {id:19,pts:3,who:'you',t:'Google Maps on Android',h:'Add billing to the Google Cloud project; without it the map is blank in Android store builds',c:'free monthly credit'},
+  {id:20,pts:5,who:'you',t:'Supabase Pro',h:'Daily backups, no sleeping, leaked-password check (step M0.1)',c:'about $25 a month'},
+  {id:21,pts:5,who:'you',t:'Apple Developer account, then Sign in with Apple',h:'Apple requires it because the app offers Google sign-in',c:'$99 a year'},
+  {id:22,pts:6,who:'you',t:'Test on a real iPhone and Android phone',h:'Checklist at the end of PARITY.md and docs/DEVICE_CHECKLIST.md',c:'free'},
+  {id:23,pts:4,who:'you',t:'Store builds and screenshots',h:'You log in to EAS; Claude prepares the builds',c:'free'},
+  {id:24,pts:4,who:'you',t:'Submit to Google Play and the App Store',h:'Play developer account, then send both for review',c:'$25 once (Google)'}
+];
+const KEY = 'shtepia-launch-ticks';
+let ticks = {};
+try { ticks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { ticks = {}; }
+const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const isDone = (it) => it.who === 'done' || !!ticks[it.id];
+const row = (it) => `<li class="${isDone(it) ? 'done' : ''}">${it.who === 'done'
+  ? '<span class="tick" aria-label="done">✓</span>'
+  : `<input type="checkbox" id="i${it.id}" data-id="${it.id}" ${ticks[it.id] ? 'checked' : ''}>`}
+  <label for="i${it.id}"><div class="t">${esc(it.t)}</div><div class="h">${esc(it.h)}</div>${it.c ? `<div class="c">${esc(it.c)}</div>` : ''}</label>
+  <span class="p">${it.pts} pts</span></li>`;
+const sum = (list) => list.reduce((a, it) => a + it.pts, 0);
+const set = (key, got, of) => {
+  const p = Math.round(got / of * 100);
+  document.getElementById('b-' + key).style.width = p + '%';
+  document.getElementById('s-' + key).textContent = p + '%';
+  return p;
+};
+function draw() {
+  for (const g of ['you', 'claude', 'done']) document.getElementById(g).innerHTML = ITEMS.filter((it) => it.who === g).map(row).join('');
+  const claude = ITEMS.filter((it) => it.who !== 'you'), you = ITEMS.filter((it) => it.who === 'you');
+  const all = set('all', sum(ITEMS.filter(isDone)), sum(ITEMS));
+  set('claude', sum(claude.filter(isDone)), sum(claude));
+  set('you', sum(you.filter(isDone)), sum(you));
+  document.getElementById('pct').textContent = all + '%';
+  const h = 166 * all / 100, lv = document.getElementById('level');
+  lv.setAttribute('y', 178 - h); lv.setAttribute('height', h);
+}
+document.addEventListener('change', (e) => {
+  const id = e.target.dataset && e.target.dataset.id;
+  if (!id) return;
+  if (e.target.checked) ticks[id] = 1; else delete ticks[id];
+  try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (err) {}
+  draw();
+  const again = document.getElementById('i' + id); if (again) again.focus();
+});
+document.getElementById('reset').addEventListener('click', () => { ticks = {}; try { localStorage.removeItem(KEY); } catch (e) {} draw(); });
+draw();
+}
+</script>
+</body>
+</html>
