@@ -1,5 +1,17 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 52 — 2026-12-04: CLAUDE'S LAUNCH POINTS (owner: "Yes, do them") ═══
+
+Branch `launch-points-2026-12-04`. Score file: `LAUNCH_PROGRESS.md` (55/100; Claude's part 55/55).
+
+| Item | Result |
+|---|---|
+| Old-site `error-report` test (F11-H1) | Failed since P1-04 blocked reports from localhost. The e2e build opts in with `VITE_ERROR_REPORTING=always`. Old-site suite: 271 passed, 0 failed |
+| P0-D2, P0-D10 | Already fixed (Pass 44, applied Pass 45); the "still open" line was stale. Production rechecked read-only: both versions recorded, old version absent, 0 functions with the address written in |
+| Firefox + Safari (WebKit) | New on-demand projects (`PW_ALL_BROWSERS=1`). First run: Firefox printed supabase-js's own handled auto-refresh lock miss on every page; WebKit printed notes for requests it cancels on page change and its own video-icon load errors. Each confirmed on the live site to reach no page handler; ignored by name in the guard. Map wheel test now waits for the map to settle (slow under load) and skips WebKit phones (no wheel). **Website suite in all browsers: 773 passed, 0 failed, 1 skipped** |
+| Lighthouse (live, phone) | Home: accessibility, best practices, SEO 100. Search: accessibility 99, `heading-order` (card h3 with no h2): **FIXED**, the result count is now the h2 on search, city and beach pages |
+| Speed (live home, slow 4G, 4× slower CPU) | Main content (LCP) 2.7 s, just over Google's 2.5 s "good"; 2.1 s of it is waiting for the JavaScript to draw the page. Layout shift 0.01 (good). Pre-rendering the home page would fix it; not done |
+
 ## ═══ PASS 51 — 2026-12-03/04: BUG-FIX PASS (owner's QA list, 20 items + data checks) ═══
 
 Branch `bugfix-pass-2026-12-03`, one commit per item. Owner decisions A–G applied.
