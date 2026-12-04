@@ -1,19 +1,19 @@
 # Launch progress: how far Shtëpia.ime is from 100%
 
-Updated 2026-12-04. One score for the whole launch: 24 items worth 100 points. An item counts only
+Updated 2026-12-04 (evening). One score for the whole launch: 24 items worth 100 points. An item counts only
 when it is finished and checked; half-done items count 0. Sources: `PROGRESS.md`, `MANUAL_STEPS.md`,
 `AUDIT.md` (Passes 49–51), `PARITY.md`. The visual version is `docs/launch-progress.html`.
 
 ```
-Whole launch   [██████████░░░░░░░░░░]  50%   (50 of 100 points)
-Claude's part  [██████████████████░░]  91%   (50 of 55)
+Whole launch   [███████████░░░░░░░░░]  55%   (55 of 100 points)
+Claude's part  [████████████████████] 100%   (55 of 55)
 Your part      [░░░░░░░░░░░░░░░░░░░░]   0%   (0 of 45)
 ```
 
 Done means the code is built, tested and live. What is left is mostly accounts, money and a real
 phone, which only you can do.
 
-## Done: 50 points
+## Done: 55 points
 
 | # | Item | Points |
 |---|---|---|
@@ -25,14 +25,14 @@ phone, which only you can do.
 | 6 | Store rules in the app: delete account, report and block, a privacy policy that matches the app | 5 |
 | 7 | Store material drafted: icons, permission texts, privacy forms, listing texts | 4 |
 | 8 | Your 20-item bug list fixed and live (2026-12-04) | 3 |
+| 9 | Old failing test fixed: automatic checks green again (old site 271 passed, 0 failed) | 1 |
+| 10 | Two old database leftovers: already fixed on 2026-11-30, rechecked on production 2026-12-04 | 2 |
+| 11 | Website tested in Firefox and Safari's engine (774 tests, all browsers); Lighthouse: accessibility, best practices and SEO 100 (search page 99, then fixed); home page main content in 2.7 s on a slow phone, layout shift 0.01 | 2 |
 
-## Left for Claude: 5 points
+## Left for Claude: 0 points
 
-| # | Item | Points | What it needs |
-|---|---|---|---|
-| 9 | One old automatic test (error report, old Vite site) fails, so CI is red | 1 | Nothing: Claude fixes it |
-| 10 | Two old database leftovers: AI quota function version, production address written into 4 functions | 2 | Your "approve prod" |
-| 11 | Website not yet tried in Safari and Firefox; no speed (Lighthouse) score | 2 | Nothing: Claude runs it |
+Nothing. Next speed gain if wanted: the home page shows its main content at 2.7 s on a slow
+phone (Google's "good" is under 2.5 s); pre-rendering the home page would fix it.
 
 ## Left for you: 45 points (quickest first)
 

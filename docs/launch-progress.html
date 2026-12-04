@@ -68,8 +68,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       </svg>
     </div>
     <div>
-      <h1>Shtëpia.ime is half built</h1>
-      <div class="pct" id="pct" aria-live="polite">50%</div>
+      <h1>Shtëpia.ime: Claude's part is done</h1>
+      <div class="pct" id="pct" aria-live="polite">55%</div>
       <p class="lead">The code is almost finished. What is left is mostly accounts, money and a real phone, which only you can do. Tick an item when it is finished and the house fills up.</p>
       <div class="bars">
         <div class="bar"><b>Whole launch</b><div class="track"><div class="fill" id="b-all"></div></div><span id="s-all"></span></div>
@@ -89,7 +89,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     </div>
     <div class="group">
       <h2>Left for Claude</h2>
-      <p class="sub">Say "do the Claude items" and these get done.</p>
+      <p class="sub">Nothing left: every Claude item is done.</p>
       <ul id="claude"></ul>
     </div>
     <div class="group">
@@ -97,7 +97,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <p class="sub">Built, tested and live.</p>
       <ul id="done"></ul>
     </div>
-    <p class="note">Score as of 4 December 2026: 24 items worth 100 points; an item counts only when it is finished and checked. Same list in <code>LAUNCH_PROGRESS.md</code> in the project. Your ticks here are saved only in this browser.</p>
+    <p class="note">Score as of 4 December 2026 (evening): 24 items worth 100 points; an item counts only when it is finished and checked. Same list in <code>LAUNCH_PROGRESS.md</code> in the project. Your ticks here are saved only in this browser.</p>
     <button type="button" id="reset">Clear my ticks</button>
   </div>
 </section>
@@ -113,9 +113,9 @@ const ITEMS = [
   {id:6,pts:5,who:'done',t:'Store rules in the app',h:'Delete account, report and block, a privacy policy that matches the app'},
   {id:7,pts:4,who:'done',t:'Store material drafted',h:'Icons, permission texts, privacy forms, listing texts'},
   {id:8,pts:3,who:'done',t:'Your 20-item bug list',h:'Fixed and live on 4 December'},
-  {id:9,pts:1,who:'claude',t:'Fix one old failing test',h:'Error-report test of the old Vite site keeps the automatic checks red'},
-  {id:10,pts:2,who:'claude',t:'Two old database leftovers',h:'AI quota function version; production address written into 4 functions',c:'Needs your "approve prod"'},
-  {id:11,pts:2,who:'claude',t:'Safari, Firefox and speed score',h:'Website not yet tried in those browsers; no Lighthouse score'},
+  {id:9,pts:1,who:'done',t:'Old failing test fixed',h:'Automatic checks green again'},
+  {id:10,pts:2,who:'done',t:'Database leftovers checked',h:'Already fixed on 30 November, rechecked on production'},
+  {id:11,pts:2,who:'done',t:'Safari, Firefox and speed score',h:'774 website tests pass in all browsers; Lighthouse 100 for accessibility, best practices and SEO'},
   {id:12,pts:1,who:'you',t:'Delete 3 photos of the deleted listing',h:'MANUAL_STEPS.md, step M11.1. About 5 minutes',c:'free'},
   {id:13,pts:2,who:'you',t:'Sign-in return addresses in Supabase',h:'MANUAL_STEPS.md, step M10.2. About 10 minutes',c:'free'},
   {id:14,pts:2,who:'you',t:'Name a moderator',h:'The person who handles reports. Tell Claude whose account; added after "approve prod"',c:'free'},

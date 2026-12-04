@@ -69,6 +69,8 @@ Shared:
 - **CI** — `.github/workflows/ci.yml` runs on every push and PR: job `checks` (lint, `tsc`, `npm test`, web build), job `e2e` (`npm run test:e2e`; on failure the Playwright report is uploaded as the `playwright-report` artifact) and job `e2e-expo` (`npm run test:e2e:expo`, artifact `playwright-report-expo`). Uses no secrets and never reaches Supabase. Keep it green: run the same commands locally before pushing
 - `npx tsc --noEmit` — type-checks both apps from one `tsconfig.json`
 - `npm run lint` — runs `expo lint` (ESLint) across the whole repo, not a web-only linter
+- **Code map (graphify, installed globally 2026-12-04)** — `graphify extract . --code-only` builds `graphify-out/` (git-ignored, local, no AI cost); then ask `graphify query "…"`, `graphify path A B`, `graphify explain X` before grepping. Refresh with `graphify update .` after big changes
+- **Firefox and Safari (WebKit)** — `PW_ALL_BROWSERS=1 npm run test:e2e:website` adds them to the website suite (once: `npx playwright install firefox webkit`); CI stays Chromium-only
 
 ## Tech Stack — Ground Truth
 
