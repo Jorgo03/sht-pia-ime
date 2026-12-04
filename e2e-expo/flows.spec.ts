@@ -1243,6 +1243,11 @@ async function toPriceStep(page: Page) {
   await page.getByRole('button', { name: t('listing.next') }).click();
   await page.getByRole('button', { name: t('listing.city') }).click();
   await page.getByRole('button', { name: 'Tiranë', exact: true }).click();
+  // A map pin is required since 2026-12-03 (bug-fix item 3): a click in the
+  // middle of the map, which opens on Tirana, places it.
+  const map = page.locator('.leaflet-container').first();
+  await expect(map).toBeVisible();
+  await map.click();
   await page.getByRole('button', { name: t('listing.next') }).click();
 }
 
@@ -1809,7 +1814,8 @@ test.describe('AI assistant', () => {
   const inDurres = LISTINGS.filter((l) => active(l) && l.property_type === 'apartment' && l.city === 'Durrës');
   const noun = (count: number) => t(`era.local.noun.apartment_${count === 1 ? 'one' : 'other'}`);
   const where = () => sq('era.local.inCity', { city: 'Durrës' });
-  const result = (count: number) => `${t('era.local.counting')} ${sq('era.local.result', { total: count, what: `${noun(count)} ${where()}` })}`;
+  // No "Counting now." opener since 2026-12-03 (bug-fix item 5).
+  const result = (count: number) => sq('era.local.result', { total: count, what: `${noun(count)} ${where()}` });
 
   test('X43 a question gets the count and the matching listings, which open the listing', async ({ page }) => {
     let ai = 0;
@@ -1888,7 +1894,8 @@ test.describe('AI assistant', () => {
     await page.getByRole('button', { name: t('aiAssistant.alternatives') }).click();
     await expect(page).toHaveURL(new RegExp(`/assistant\\?property=${LISTINGS[0].id}`));
     await expect(page.getByRole('textbox', { name: t('aiAssistant.placeholder') })).toHaveValue(t('aiAssistant.alternativesQuestion'));
-    await expect(page.getByText(t('era.local.counting'))).toHaveCount(0);
+    // Not sent: no result line ("Rezultati: …") appears.
+    await expect(page.getByText(t('era.local.result').split(':')[0] + ':')).toHaveCount(0);
   });
 });
 
