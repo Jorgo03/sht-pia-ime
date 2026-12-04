@@ -51,7 +51,7 @@ function BeachPage({ beach }) {
         </div>
       </section>
       <div className="container section-tight">
-        <p className="results-bar" aria-live="polite">{count.data != null ? t('search.results', { count: count.data }) : ' '}</p>
+        <h2 className="results-bar results-count" aria-live="polite">{count.data != null ? t('search.results', { count: count.data }) : ' '}</h2>
         {list.isError ? (
           <ErrorState onRetry={() => list.refetch()} />
         ) : list.isPending ? (

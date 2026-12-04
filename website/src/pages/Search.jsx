@@ -65,7 +65,7 @@ export default function Search() {
       </div>
       <div className="container section-tight">
         <div className="results-bar">
-          <p aria-live="polite">{count.data != null ? t('search.results', { count: count.data }) : ' '}</p>
+          <h2 className="results-count" aria-live="polite">{count.data != null ? t('search.results', { count: count.data }) : ' '}</h2>
           <div className="results-tools">
             <button type="button" className={`btn btn-outline btn-sm ${active ? 'is-active' : ''}`} onClick={() => setFiltersOpen(true)} aria-haspopup="dialog">
               <SlidersHorizontal size={16} aria-hidden="true" />
