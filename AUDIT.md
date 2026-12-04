@@ -1,5 +1,24 @@
 # Pre-Launch Audit — Shtëpia.ime (Vite web app)
 
+## ═══ PASS 53 — 2026-12-04/05: THE CHROME QA LIST ON THE APP TOO, AND A FRESH BROWSER SWEEP ═══
+
+Owner: "yesterday i use claude extension on google chrome and found some bugs on web, please make it here even on app too". Branch `app-parity-2026-12-04`.
+
+| Item | Result |
+|---|---|
+| **Listing page broken on the live website and in the app** | Found on the live site: every `/property/<id>` showed "Homes couldn't be loaded". Migration `20261203091000` (production 2026-12-04) added `properties.owner_id → profiles`, a second key next to `agent_id`, so `agent:profiles(...)` became ambiguous and PostgREST answered HTTP 300 (PGRST201). **FIXED**: `profiles!properties_agent_id_fkey(...)` in `website/src/lib/api.js`, `data/properties.ts` (app), `src/…/useProperties.js`. Checked on production: same request 300 before, 200 after. Guard: `tests/profileEmbeds.test.mjs` (fails on the old code). The e2e fake backends do not read the select string, which is why 516 + 461 passing tests missed it. **Live only after a deploy (owner: push)** |
+| Pass 51 items vs the app | 1, 3, 5, 7, 8, 9, 12, 15, data warnings: already in the app. 6, 17, 18: app already right. 14, 20: shared locale text. 10: app compare already uses equal columns. 16, 19: website only. 2: data |
+| 4 map, same-spot homes | App: flats in one building stayed one cluster at the deepest zoom a tap reaches and never opened. **FIXED**: website's `spreadOverlapping`, and below ~450 m every home gets its own pin (`lib/cluster.ts`) |
+| 13 Era covers things | App: Home, Search, Messages, Profile left only the tab bar's room, so the last row sat under Era. **FIXED**: `ERA_CLEARANCE` added to their bottom padding |
+| 11 photo credits | App shows the CC BY-SA city photos with no credits. **FIXED**: "Photo credits" link on Profile (signed in and sign-in screen) to the website's `/credits` |
+| Mortgage calculator | Website `/mortgage` and the app opened with the error "Fill in the fields with valid values" before anything was typed. **FIXED**: "Enter the property price to see the monthly payment." (`mortgage.start`, 8 languages); e2e F05-H2 |
+| Hero photo | Every website page preloaded Home's hero photo (Chrome: "preloaded but not used"). **FIXED**: only Home keeps it (`applyHead`, also for `api/meta.js` pages) |
+| `test:e2e:expo` would not start | `expo-web-postbuild.mjs` rename failed with EPERM twice (Windows scanner holding new files). **FIXED**: retries, then copy and delete |
+| Live sweep (phone width) | Home, Search, Agents, Credits, Mortgage: no console errors, no broken images, no sideways scroll |
+| Not fixed: data | `/agents` lists test accounts publicly ("evi", "evi blerje", "FHO Test Agency"/"Agjent Test", "Future Home Orange" ×3, "Elsa Dhaskali"), all with 0 listings: owner decides which to delete |
+| Not fixed: latent RLS | `profiles` SELECT policies show `role = 'agent'` only; an `agency` profile (role allowed since Pass 51) would be invisible to visitors on its listings. None exist yet (`claim_role` refuses agency). Needs a migration with owner approval before agencies open |
+| Runs | Unit 716/716 (+2 new); website e2e 516/0 (before the fixes) and F05 18/18 after; app web build e2e 461 passed, 1 timing flake (X100 desktop) that passes on rerun, 130 skipped; tsc clean; lint 0 errors. Not checked: the native app on a real phone |
+
 ## ═══ PASS 52 — 2026-12-04: CLAUDE'S LAUNCH POINTS (owner: "Yes, do them") ═══
 
 Branch `launch-points-2026-12-04`. Score file: `LAUNCH_PROGRESS.md` (55/100; Claude's part 55/55).
