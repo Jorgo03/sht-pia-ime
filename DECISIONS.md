@@ -1272,8 +1272,10 @@ Same request, applied live as migration `20261114154750_chat_safety`
 ## 23. Email code at sign-up; Google, LinkedIn and Apple without one — 2026-12-05 (owner)
 
 - **Confirm email is ON** in production again (owner, 2026-12-05, verified:
-  `GET /auth/v1/settings` → `mailer_autoconfirm: false`). Email sending works:
-  a test sign-up's mail reached Gmail in the same second it was requested.
+  `GET /auth/v1/settings` → `mailer_autoconfirm: false`). A test sign-up's
+  mail reached the owner's Gmail at once, but the owner is a project member,
+  whom even Supabase's built-in mailer serves: delivery to strangers is only
+  proven once the sender is the custom SMTP address (check the From line).
 - **Email/password sign-up confirms with the 6-digit code only.** The sign-up
   and password-reset emails no longer carry a link (`supabase/templates/`,
   enforced by `tests/authEmailTemplates.test.mjs`): the link opened the
