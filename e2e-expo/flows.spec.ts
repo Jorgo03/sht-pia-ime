@@ -2581,12 +2581,10 @@ test.describe('offline', () => {
   });
 });
 
-// The calculators added 2026-12-01 (currency converter, mortgage), same
-// formulas and rates as the website's /exchange and /mortgage.
+// The mortgage calculator added 2026-12-01, same formulas as the website's /mortgage.
 test.describe('calculators', () => {
-  // Today's rates card: on the phone's Home only. In this browser build
-  // Home is the website landing page (index.web.tsx), so the card cannot be
-  // reached here; its maths is in tests/currencyConverter.test.mjs.
+  // The phone app's Home rates card was removed on 2026-12-05 (owner); the
+  // converter's maths stays in tests/currencyConverter.test.mjs for the website.
   test('mortgage screen: zero interest splits the loan evenly', async ({ page }) => {
     await page.goto('/mortgage?lang=en');
     await page.getByLabel('Property price (€)').fill('120000');

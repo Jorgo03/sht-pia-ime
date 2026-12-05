@@ -20,7 +20,6 @@ import { PropertyRow } from '@/components/property/property-row';
 import { Chip } from '@/components/ui/chip';
 import { GradientBackground } from '@/components/ui/gradient-background';
 import { RiseIn } from '@/components/ui/motion';
-import { DailyRates } from '@/components/home/daily-rates';
 import { AppHeader } from '@/components/ui/app-header';
 import { SearchHeader } from '@/components/ui/search-header';
 import { SkeletonCard } from '@/components/ui/skeleton-card';
@@ -214,11 +213,6 @@ export default function HomeScreen() {
                   />
                 </View>
               )}
-
-              {/* Today's lek rates, refreshed daily, with the converter inside. */}
-              <View style={styles.section}>
-                <DailyRates />
-              </View>
 
               {matched.length > 0 && (
                 <View style={styles.section}>
