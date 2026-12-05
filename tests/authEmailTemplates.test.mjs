@@ -14,14 +14,16 @@ const read = (name) => readFileSync(new URL(`../supabase/templates/${name}.html`
 const config = readFileSync(new URL('../supabase/config.toml', import.meta.url), 'utf8')
 
 for (const name of ['confirmation', 'recovery', 'magic_link', 'email_change']) {
-  test(`${name}: carries the code and the link, in Albanian and English`, () => {
+  test(`${name}: carries the code, in Albanian and English`, () => {
     const html = read(name)
     assert.match(html, /\{\{ \.Token \}\}/)
     const type = { confirmation: 'email', recovery: 'recovery', magic_link: 'email', email_change: 'email_change' }[name]
     const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])
-    // The sign-in email is a code to type: nothing to click.
-    if (name === 'magic_link') assert.equal(hrefs.length, 0)
-    else assert.ok(hrefs.length > 0)
+    // Sign-up, sign-in and password reset are a code to type, nothing to
+    // click (owner, 2026-12-05): a link opened the website, not the app that
+    // was waiting for the code. Only the email-change mail keeps its link.
+    if (name === 'email_change') assert.ok(hrefs.length > 0)
+    else assert.equal(hrefs.length, 0, `${name}: code only, no link`)
     for (const href of hrefs) {
       assert.equal(href, `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=${type}`)
     }
