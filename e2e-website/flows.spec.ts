@@ -1,5 +1,5 @@
 import { expect, test } from '../e2e/support/test';
-import { LISTINGS, OWNER_LISTINGS } from '../e2e/support/fixtures';
+import { AGENT, LISTINGS, OWNER_LISTINGS } from '../e2e/support/fixtures';
 
 // The website's core flows, the ones DuaShpi (the market's largest portal)
 // also offers: search by city and deal, open a listing, contact the
@@ -406,5 +406,31 @@ test.describe('Bug-fix 12: legal pages in every language', () => {
     await page.goto('/terms');
     await expect(page.locator('section.doc[data-lang="sq"]')).toBeVisible();
     await expect(page.locator('section.doc[data-lang="fr"]')).toBeHidden();
+  });
+});
+
+test.describe('F20 public profile, Instagram-style', () => {
+  const mine = LISTINGS.filter((l) => l.agent_id === AGENT.id);
+  const forSale = mine.filter((l) => l.listing_type === 'sale');
+  const forRent = mine.filter((l) => l.listing_type !== 'sale');
+
+  test('F20-H1 counts beside the photo, a square grid, tabs that filter, a tile that opens the listing', async ({ page }) => {
+    await page.goto(`/agent/${AGENT.id}?lang=en`);
+    await expect(page.getByRole('heading', { level: 1, name: AGENT.full_name })).toBeVisible();
+    await expect(page.getByRole('button', { name: `${mine.length} Listings` })).toBeVisible();
+    await expect(page.getByRole('button', { name: `${forSale.length} For sale` })).toBeVisible();
+    await expect(page.getByRole('button', { name: `${forRent.length} For rent` })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+
+    const tiles = page.locator('.ig-grid .ig-tile');
+    await expect(tiles).toHaveCount(mine.length);
+    const box = await tiles.first().boundingBox();
+    expect(Math.abs((box?.width ?? 0) - (box?.height ?? 1))).toBeLessThan(2);
+
+    await page.getByRole('tab', { name: 'For rent' }).click();
+    await expect(page.getByRole('tab', { name: 'For rent' })).toHaveAttribute('aria-selected', 'true');
+    await expect(tiles).toHaveCount(forRent.length);
+    await tiles.first().click();
+    await expect(page).toHaveURL(new RegExp(`/property/${forRent[0].id}`));
   });
 });

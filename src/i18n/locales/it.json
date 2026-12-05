@@ -1311,7 +1311,15 @@
     "unavailable": "Questo profilo non è disponibile.",
     "listingsFailed": "Impossibile caricare gli immobili.",
     "open": "Apri il profilo di {{name}}",
-    "call": "Chiama {{phone}}"
+    "call": "Chiama {{phone}}",
+    "statListings": "Annunci",
+    "statSale": "In vendita",
+    "statRent": "In affitto",
+    "callShort": "Chiama",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Salve {{name}}, l'ho trovata su Shtëpia.ime.",
+    "shareProfile": "Condividi il profilo",
+    "emptyTab": "Ancora nessun immobile qui."
   },
   "locations": {
     "noMatch": "Nessun luogo corrisponde"

@@ -23,11 +23,15 @@ export function isUserId(value: unknown): value is string;
 export function fetchPublicProfile(client: unknown, userId: string): Promise<PublicProfileRow | null>;
 export function publicProfileView(row: PublicProfileRow | null | undefined): PublicProfileView | null;
 export function profileInitials(name: string | null | undefined): string;
+export type ProfileTab = 'all' | 'sale' | 'rent';
+export const PROFILE_TABS: readonly ProfileTab[];
 export function fetchPublisherListings<T = Record<string, unknown>>(
   client: unknown,
   userId: string,
   page?: number,
+  tab?: ProfileTab,
 ): Promise<{ rows: T[]; total: number }>;
+export function fetchPublisherCounts(client: unknown, userId: string): Promise<{ all: number; sale: number; rent: number }>;
 export function otherParticipant(
   conversation: { client_id?: string | null; agent_id?: string | null } | null | undefined,
   viewerId: string | null | undefined,

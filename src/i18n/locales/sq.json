@@ -1299,7 +1299,15 @@
     "unavailable": "Ky profil nuk është i disponueshëm.",
     "listingsFailed": "Pronat nuk u ngarkuan.",
     "open": "Hap profilin e {{name}}",
-    "call": "Telefono {{phone}}"
+    "call": "Telefono {{phone}}",
+    "statListings": "Prona",
+    "statSale": "Në shitje",
+    "statRent": "Me qira",
+    "callShort": "Telefono",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Përshëndetje {{name}}, ju gjeta në Shtëpia.ime.",
+    "shareProfile": "Ndaj profilin",
+    "emptyTab": "Asnjë pronë këtu ende."
   },
   "locations": {
     "noMatch": "Asnjë vend nuk përputhet"

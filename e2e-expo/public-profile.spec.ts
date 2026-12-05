@@ -23,14 +23,15 @@ const tv = (key: string, values: Record<string, string | number>) =>
 // listings and the agent rail, so checks look only inside the profile.
 const profile = (page: Page) => page.getByTestId('public-profile');
 
+// Instagram-style layout (2026-12-05): the counts are buttons beside the
+// photo, and each listing is a square tile named "<title>, <price>".
+const stat = (page: Page, n: number) => profile(page).getByRole('button', { name: `${n} ${t('publicProfile.statListings')}` });
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const tile = (page: Page, title: string) => profile(page).getByRole('link', { name: new RegExp(`^${escapeRe(title)}, `) });
+
 async function ready(page: Page) {
   await page.waitForLoadState('networkidle');
 }
-
-const ddmmyyyy = (iso: unknown) => {
-  const d = new Date(String(iso));
-  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-};
 
 test.describe('signed in as the agent', () => {
   test.use({ signedIn: true });
@@ -54,7 +55,7 @@ test.describe('signed in as the agent', () => {
     await expect(page.getByText(CHAT_CLIENT.phone)).toBeVisible();
     await expect(page.getByText(CHAT_CLIENT.agency_name)).toHaveCount(0);
     await expect(page.getByText(t('publicProfile.agent'))).toHaveCount(0);
-    await expect(page.getByText(tv('publicProfile.published', { n: 0 }))).toBeVisible();
+    await expect(stat(page, 0)).toBeVisible();
     await expect(page.getByText(t('publicProfile.empty'))).toBeVisible();
     // Only ever the other participant, never the signed-in agent.
     expect(asked).toContain(CHAT_CLIENT_ID);
@@ -81,7 +82,8 @@ test.describe('signed in as the agent', () => {
 test('P3 an agent: office, phone, every active listing with title and date; a card opens the listing and back returns', async ({ page }) => {
   const queries: string[] = [];
   page.on('request', (r) => {
-    if (r.url().includes('/rest/v1/properties') && r.url().includes('owner_id.eq')) queries.push(decodeURIComponent(r.url()));
+    // The listings themselves (GET), not the header's count-only HEAD requests.
+    if (r.method() === 'GET' && r.url().includes('/rest/v1/properties') && r.url().includes('owner_id.eq')) queries.push(decodeURIComponent(r.url()));
   });
   await page.goto(`/user/${AGENT.id}`);
   await ready(page);
@@ -89,17 +91,16 @@ test('P3 an agent: office, phone, every active listing with title and date; a ca
   await expect(profile(page).getByText(t('publicProfile.agent'))).toBeVisible();
   await expect(profile(page).getByText(AGENT.agency_name as string)).toBeVisible();
   await expect(profile(page).getByText(AGENT.phone as string)).toBeVisible();
-  await expect(profile(page).getByText(tv('publicProfile.published', { n: AGENT_LISTINGS.length }))).toBeVisible();
-  await expect(profile(page).getByRole('heading', { name: t('publicProfile.listingsTitle') })).toBeVisible();
-  for (const l of AGENT_LISTINGS) await expect(profile(page).getByText(l.title, { exact: true })).toBeVisible();
-  for (const l of OWNER_LISTINGS) await expect(profile(page).getByText(l.title, { exact: true })).toHaveCount(0);
-  await expect(profile(page).getByText(tv('property.publishedOn', { date: ddmmyyyy(AGENT_LISTINGS[0].created_at) })).first()).toBeVisible();
+  await expect(stat(page, AGENT_LISTINGS.length)).toBeVisible();
+  await expect(profile(page).getByRole('tablist', { name: t('publicProfile.listingsTitle') })).toBeVisible();
+  for (const l of AGENT_LISTINGS) await expect(tile(page, l.title)).toBeVisible();
+  for (const l of OWNER_LISTINGS) await expect(tile(page, l.title)).toHaveCount(0);
   // This person as publisher, active listings only, one page of 24.
   expect(queries[0]).toContain(`or=(owner_id.eq.${AGENT.id},agent_id.eq.${AGENT.id})`);
   expect(queries[0]).toContain('status=eq.active');
   expect(queries[0]).toContain('limit=24');
 
-  await profile(page).getByText(AGENT_LISTINGS[1].title, { exact: true }).click();
+  await tile(page, AGENT_LISTINGS[1].title).click();
   await expect(page).toHaveURL(new RegExp(`/property/${AGENT_LISTINGS[1].id}$`));
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`/user/${AGENT.id}$`));
@@ -111,9 +112,9 @@ test('P4 a client who publishes, seen by anyone: only their own listing, no offi
   await ready(page);
   await expect(profile(page).getByText(t('auth.roleClient'), { exact: true })).toBeVisible();
   await expect(profile(page).getByText(OWNER_5.contact_phone as string)).toBeVisible();
-  await expect(profile(page).getByText(tv('publicProfile.published', { n: 1 }))).toBeVisible();
-  await expect(profile(page).getByText(OWNER_5.title, { exact: true })).toBeVisible();
-  for (const l of LISTINGS.filter((x) => x.id !== OWNER_5.id)) await expect(profile(page).getByText(l.title, { exact: true })).toHaveCount(0);
+  await expect(stat(page, 1)).toBeVisible();
+  await expect(tile(page, OWNER_5.title)).toBeVisible();
+  for (const l of LISTINGS.filter((x) => x.id !== OWNER_5.id)) await expect(tile(page, l.title)).toHaveCount(0);
   await expect(profile(page).getByText(t('publicProfile.agent'))).toHaveCount(0);
 });
 
@@ -121,7 +122,7 @@ test('P5 the old agent address shows the same profile, and it passes the accessi
   await page.goto(`/agent/${AGENT.id}`);
   await ready(page);
   await expect(profile(page).getByRole('heading', { name: AGENT.full_name })).toBeVisible();
-  await expect(profile(page).getByText(AGENT_LISTINGS[0].title, { exact: true })).toBeVisible();
+  await expect(tile(page, AGENT_LISTINGS[0].title)).toBeVisible();
   expect(await axeViolations(page, { known: ['color-contrast'] })).toEqual([]);
 });
 
@@ -161,11 +162,11 @@ test('P7 more than 24 listings: a page at a time, Load more appends the rest', a
   });
   await page.goto(`/user/${AGENT.id}`);
   await ready(page);
-  await expect(profile(page).getByText('Prona 24', { exact: true })).toBeAttached();
-  await expect(profile(page).getByText('Prona 25', { exact: true })).toHaveCount(0);
-  await expect(profile(page).getByText(tv('publicProfile.published', { n: 30 }))).toBeVisible();
+  await expect(tile(page, 'Prona 24')).toBeAttached();
+  await expect(tile(page, 'Prona 25')).toHaveCount(0);
+  await expect(stat(page, 30)).toBeVisible();
   await page.getByRole('button', { name: t('agents.loadMore') }).click();
-  await expect(profile(page).getByText('Prona 30', { exact: true })).toBeAttached();
+  await expect(tile(page, 'Prona 30')).toBeAttached();
   await expect(page.getByRole('button', { name: t('agents.loadMore') })).toHaveCount(0);
 });
 
@@ -185,6 +186,18 @@ test.describe('listings that fail', () => {
     await expect(profile(page).getByText(t('publicProfile.empty'))).toHaveCount(0);
     fail = false;
     await page.getByRole('button', { name: t('common.retry') }).click();
-    await expect(profile(page).getByText(AGENT_LISTINGS[0].title, { exact: true })).toBeVisible();
+    await expect(tile(page, AGENT_LISTINGS[0].title)).toBeVisible();
   });
+});
+
+test('P9 Instagram-style tabs: For rent shows only rentals, a square grid of three', async ({ page }) => {
+  const rentals = AGENT_LISTINGS.filter((l) => l.listing_type !== 'sale');
+  await page.goto(`/user/${AGENT.id}`);
+  await ready(page);
+  await expect(tile(page, AGENT_LISTINGS[0].title)).toBeVisible();
+  const box = await tile(page, AGENT_LISTINGS[0].title).boundingBox();
+  expect(Math.abs((box?.width ?? 0) - (box?.height ?? 1))).toBeLessThan(2);
+  await profile(page).getByRole('tab', { name: t('publicProfile.statRent') }).click();
+  for (const l of rentals) await expect(tile(page, l.title)).toBeVisible();
+  for (const l of AGENT_LISTINGS.filter((x) => x.listing_type === 'sale')) await expect(tile(page, l.title)).toHaveCount(0);
 });

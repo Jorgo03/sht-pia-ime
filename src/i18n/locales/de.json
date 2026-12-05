@@ -1299,7 +1299,15 @@
     "unavailable": "Dieses Profil ist nicht verfügbar.",
     "listingsFailed": "Die Immobilien konnten nicht geladen werden.",
     "open": "Profil von {{name}} öffnen",
-    "call": "{{phone}} anrufen"
+    "call": "{{phone}} anrufen",
+    "statListings": "Inserate",
+    "statSale": "Zum Kauf",
+    "statRent": "Zur Miete",
+    "callShort": "Anrufen",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Hallo {{name}}, ich habe Sie auf Shtëpia.ime gefunden.",
+    "shareProfile": "Profil teilen",
+    "emptyTab": "Hier gibt es noch keine Immobilien."
   },
   "locations": {
     "noMatch": "Kein Ort gefunden"

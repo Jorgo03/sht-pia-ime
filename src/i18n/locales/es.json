@@ -1311,7 +1311,15 @@
     "unavailable": "Este perfil no está disponible.",
     "listingsFailed": "No se pudieron cargar las propiedades.",
     "open": "Abrir el perfil de {{name}}",
-    "call": "Llamar al {{phone}}"
+    "call": "Llamar al {{phone}}",
+    "statListings": "Anuncios",
+    "statSale": "En venta",
+    "statRent": "En alquiler",
+    "callShort": "Llamar",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Hola {{name}}, le encontré en Shtëpia.ime.",
+    "shareProfile": "Compartir perfil",
+    "emptyTab": "Todavía no hay propiedades aquí."
   },
   "locations": {
     "noMatch": "Ningún lugar coincide"

@@ -1323,7 +1323,15 @@
     "unavailable": "Этот профиль недоступен.",
     "listingsFailed": "Не удалось загрузить объекты.",
     "open": "Открыть профиль: {{name}}",
-    "call": "Позвонить: {{phone}}"
+    "call": "Позвонить: {{phone}}",
+    "statListings": "Объявления",
+    "statSale": "Продажа",
+    "statRent": "Аренда",
+    "callShort": "Позвонить",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Здравствуйте, {{name}}! Пишу вам через Shtëpia.ime.",
+    "shareProfile": "Поделиться профилем",
+    "emptyTab": "Здесь пока нет объектов."
   },
   "locations": {
     "noMatch": "Место не найдено"

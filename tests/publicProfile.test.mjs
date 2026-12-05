@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 import {
   PROFILE_PAGE_SIZE,
   fetchPublicProfile,
+  fetchPublisherCounts,
   fetchPublisherListings,
+  PROFILE_TABS,
   isUserId,
   otherParticipant,
   profileInitials,
@@ -63,6 +65,7 @@ function fakeClient(result, tableResults = []) {
     select: (...a) => (calls.push(['select', ...a]), query),
     or: (...a) => (calls.push(['or', ...a]), query),
     eq: (...a) => (calls.push(['eq', ...a]), query),
+    in: (...a) => (calls.push(['in', ...a]), query),
     order: (...a) => (calls.push(['order', ...a]), query),
     range: (...a) => (calls.push(['range', ...a]), Promise.resolve(result)),
     maybeSingle: () => (calls.push(['maybeSingle']), Promise.resolve(tableResults.shift())),
@@ -125,4 +128,42 @@ test('the card comes from public_profile for that id; none is null', async () =>
   assert.equal(await fetchPublicProfile(bad, 'x'), null)
   assert.deepEqual(bad.calls, [])
   await assert.rejects(fetchPublicProfile(fakeClient({ data: null, error: new Error('down') }), THEM), /down/)
+})
+
+test('tabs: for sale is sale only, for rent is long and daily rent, anything else is all', async () => {
+  assert.deepEqual([...PROFILE_TABS], ['all', 'sale', 'rent'])
+  const sale = fakeClient({ data: [], error: null, count: 0 })
+  await fetchPublisherListings(sale, THEM, 0, 'sale')
+  assert.deepEqual(sale.calls.filter(([k]) => k === 'eq' || k === 'in'), [['eq', 'status', 'active'], ['eq', 'listing_type', 'sale']])
+  const rent = fakeClient({ data: [], error: null, count: 0 })
+  await fetchPublisherListings(rent, THEM, 0, 'rent')
+  assert.deepEqual(rent.calls.filter(([k]) => k === 'in'), [['in', 'listing_type', ['rent', 'daily_rent']]])
+  const odd = fakeClient({ data: [], error: null, count: 0 })
+  await fetchPublisherListings(odd, THEM, 0, 'listing_type.neq.x')
+  assert.deepEqual(odd.calls.filter(([k]) => k === 'eq' || k === 'in'), [['eq', 'status', 'active']])
+})
+
+test('header counts: one count-only request per tab, by this publisher, active only', async () => {
+  const calls = []
+  const answers = { all: 7, sale: 4, rent: 3 }
+  const client = {
+    from: () => {
+      let tab = 'all'
+      const q = {
+        select: (...a) => (calls.push(['select', ...a]), q),
+        or: (f) => (calls.push(['or', f]), q),
+        eq: (col, v) => (col === 'listing_type' && (tab = v), q),
+        in: (col) => (col === 'listing_type' && (tab = 'rent'), q),
+        then: (resolve) => resolve({ count: answers[tab], error: null }),
+      }
+      return q
+    },
+  }
+  assert.deepEqual(await fetchPublisherCounts(client, THEM), { all: 7, sale: 4, rent: 3 })
+  assert.equal(calls.filter(([k]) => k === 'select').length, 3)
+  for (const [k, ...a] of calls) {
+    if (k === 'select') assert.deepEqual(a, ['id', { count: 'exact', head: true }])
+    if (k === 'or') assert.equal(a[0], `owner_id.eq.${THEM},agent_id.eq.${THEM}`)
+  }
+  assert.deepEqual(await fetchPublisherCounts(client, 'nope'), { all: 0, sale: 0, rent: 0 })
 })

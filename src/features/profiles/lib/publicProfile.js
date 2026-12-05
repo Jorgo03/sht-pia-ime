@@ -78,24 +78,49 @@ export function profileInitials(name) {
   return letters.join('').toUpperCase()
 }
 
+/** The profile's tabs, like Instagram's grid tabs: everything, for sale, for rent. */
+export const PROFILE_TABS = Object.freeze(['all', 'sale', 'rent'])
+
+// Short and daily rentals both count as "for rent".
+const RENT_TYPES = ['rent', 'daily_rent']
+
+function publisherQuery(query, userId, tab) {
+  let q = query.or(`owner_id.eq.${userId},agent_id.eq.${userId}`).eq('status', 'active')
+  if (tab === 'sale') q = q.eq('listing_type', 'sale')
+  else if (tab === 'rent') q = q.in('listing_type', RENT_TYPES)
+  return q
+}
+
 /**
  * One page of a person's active listings, newest first, with the total.
- * `page` starts at 0. Throws on a failed request, so the screen can offer a
- * retry instead of claiming the person has no listings.
+ * `page` starts at 0; `tab` is one of PROFILE_TABS (anything else is 'all').
+ * Throws on a failed request, so the screen can offer a retry instead of
+ * claiming the person has no listings.
  */
-export async function fetchPublisherListings(client, userId, page = 0) {
+export async function fetchPublisherListings(client, userId, page = 0, tab = 'all') {
   if (!isUserId(userId)) return { rows: [], total: 0 }
   const from = page * PROFILE_PAGE_SIZE
-  const { data, error, count } = await client
-    .from('properties')
-    .select('*', { count: 'exact' })
-    .or(`owner_id.eq.${userId},agent_id.eq.${userId}`)
-    .eq('status', 'active')
+  const { data, error, count } = await publisherQuery(client.from('properties').select('*', { count: 'exact' }), userId, tab)
     .order('created_at', { ascending: false })
     .range(from, from + PROFILE_PAGE_SIZE - 1)
   if (error) throw error
   const rows = data ?? []
   return { rows, total: typeof count === 'number' ? count : from + rows.length }
+}
+
+/**
+ * The numbers in the profile's header: active listings in all, for sale and
+ * for rent. Counts only (HEAD requests), no rows.
+ */
+export async function fetchPublisherCounts(client, userId) {
+  if (!isUserId(userId)) return { all: 0, sale: 0, rent: 0 }
+  const count = async (tab) => {
+    const { count: n, error } = await publisherQuery(client.from('properties').select('id', { count: 'exact', head: true }), userId, tab)
+    if (error) throw error
+    return typeof n === 'number' ? n : 0
+  }
+  const [all, sale, rent] = await Promise.all(PROFILE_TABS.map(count))
+  return { all, sale, rent }
 }
 
 /**

@@ -1299,7 +1299,15 @@
     "unavailable": "This profile is not available.",
     "listingsFailed": "Couldn't load the properties.",
     "open": "Open {{name}}'s profile",
-    "call": "Call {{phone}}"
+    "call": "Call {{phone}}",
+    "statListings": "Listings",
+    "statSale": "For sale",
+    "statRent": "For rent",
+    "callShort": "Call",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Hello {{name}}, I found you on Shtëpia.ime.",
+    "shareProfile": "Share profile",
+    "emptyTab": "No properties here yet."
   },
   "locations": {
     "noMatch": "No place matches"

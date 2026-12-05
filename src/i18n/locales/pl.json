@@ -1323,7 +1323,15 @@
     "unavailable": "Ten profil jest niedostępny.",
     "listingsFailed": "Nie udało się wczytać nieruchomości.",
     "open": "Otwórz profil: {{name}}",
-    "call": "Zadzwoń: {{phone}}"
+    "call": "Zadzwoń: {{phone}}",
+    "statListings": "Ogłoszenia",
+    "statSale": "Na sprzedaż",
+    "statRent": "Na wynajem",
+    "callShort": "Zadzwoń",
+    "whatsapp": "WhatsApp",
+    "whatsappHello": "Dzień dobry {{name}}, piszę do Państwa przez Shtëpia.ime.",
+    "shareProfile": "Udostępnij profil",
+    "emptyTab": "Na razie brak nieruchomości."
   },
   "locations": {
     "noMatch": "Brak pasującego miejsca"
