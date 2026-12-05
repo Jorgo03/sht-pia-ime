@@ -541,7 +541,8 @@ export default function AuthScreen({ start = 'signin' }) {
             setOtpCode(v)
             if (otpError) setOtpError(false)
           }}
-          onComplete={handleVerifyOtp}
+          // No onComplete: a full code waits for the Verify button, so the
+          // person can check it first (owner, 2026-12-05).
         />
         {shownNotice && (
           <p className={`a-notice ${shownNotice.tone === 'error' ? 'is-error' : ''}`} role="alert" aria-live="polite">

@@ -1,5 +1,6 @@
 import { expect, test } from '../e2e/support/test';
 import { AGENT, LISTINGS, OWNER_LISTINGS } from '../e2e/support/fixtures';
+import { t } from '../e2e/support/i18n';
 
 // The website's core flows, the ones DuaShpi (the market's largest portal)
 // also offers: search by city and deal, open a listing, contact the
@@ -432,5 +433,42 @@ test.describe('F20 public profile, Instagram-style', () => {
     await expect(tiles).toHaveCount(forRent.length);
     await tiles.first().click();
     await expect(page).toHaveURL(new RegExp(`/property/${forRent[0].id}`));
+  });
+});
+
+// Sign-up: the emailed code fills the boxes but is sent only when the person
+// presses Verify (owner, 2026-12-05): a pasted code used to sign in at once,
+// before it could even be read.
+test.describe('sign-up code', () => {
+  test.use({ allowConsoleErrors: [/status of 403/] });
+
+  test('F21-H1 a pasted code waits for the Verify button, then goes to the server once', async ({ page }) => {
+    const verified: Array<Record<string, unknown>> = [];
+    const cors = { 'access-control-allow-origin': '*' };
+    await page.route('**/auth/v1/signup*', (route) =>
+      route.fulfill({ status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({ id: 'e2e00000-0000-4000-a000-0000000000aa', aud: 'authenticated', email: 'new@example.com', identities: [{ provider: 'email' }] }) }),
+    );
+    await page.route('**/auth/v1/verify*', (route) => {
+      verified.push(route.request().postDataJSON());
+      return route.fulfill({ status: 403, contentType: 'application/json', headers: cors, body: JSON.stringify({ code: 'otp_expired', msg: 'Token has expired or is invalid' }) });
+    });
+    await page.goto('/signup?lang=sq');
+    await page.getByLabel(t('auth.fullName')).fill('Ana Hoxha');
+    await page.getByLabel(t('auth.email')).fill('new@example.com');
+    await page.getByLabel(t('auth.password'), { exact: true }).fill('Shtepi-2026!');
+    await page.getByLabel(t('auth.confirmPassword')).fill('Shtepi-2026!');
+    await page.getByRole('button', { name: t('auth.createAccount') }).click();
+    await expect(page.getByRole('heading', { name: t('auth.verifyEmailTitle') })).toBeVisible();
+
+    // A paste lands as one six-character change on the first box.
+    await page.getByRole('textbox', { name: t('auth.codeDigit').replace('{{n}}', '1') }).fill('654321');
+    await expect(page.getByRole('textbox', { name: t('auth.codeDigit').replace('{{n}}', '6') })).toHaveValue('1');
+    await page.waitForTimeout(500);
+    expect(verified).toEqual([]);
+    await expect(page.getByRole('heading', { name: t('auth.verifyEmailTitle') })).toBeVisible();
+
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
+    await expect(page.getByText(t('errors.codeIncorrect'))).toBeVisible();
+    expect(verified).toEqual([expect.objectContaining({ email: 'new@example.com', token: '654321', type: 'signup' })]);
   });
 });

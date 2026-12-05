@@ -15,6 +15,7 @@ import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
+  Keyboard,
   KeyboardAvoidingView,
   Linking,
   Platform,
@@ -518,9 +519,7 @@ export default function ProfileScreen() {
     setCodeNotice({ text: t('auth.newCodeSent'), tone: 'info' });
   };
 
-  // Takes the code as an argument rather than reading `otpCode` — the
-  // auto-verify fires from inside onChangeText, before that state update has
-  // flushed, so the state value would still be 5 digits here.
+  // Takes the code as an argument: the Verify button passes the code it shows.
   const handleVerifyOtp = async (code: string) => {
     if (code.length < OTP_LENGTH || verifyingCode.current) return;
     // An expired code, or one past the wrong-guess cap, would only be refused
@@ -1286,7 +1285,10 @@ export default function ProfileScreen() {
                       setOtpCode(code);
                       if (otpError) setOtpError(false);
                     }}
-                    onComplete={handleVerifyOtp}
+                    // A full code waits for the Verify button, so the person
+                    // can check it first (owner, 2026-12-05); the keyboard
+                    // closes so the button is not hidden behind it.
+                    onComplete={() => Keyboard.dismiss()}
                   />
                   {shownNotice && (
                     <Text

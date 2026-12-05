@@ -999,8 +999,10 @@ test.describe('email code sign-in', () => {
     await page.route('**/auth/v1/user*', (route) => json(route, SIGNED_IN_USER));
     await askForCode(page);
     await page.getByRole('textbox', { name: digit(1) }).fill('000000');
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByText(t('errors.codeIncorrect'))).toBeVisible();
     await page.getByRole('textbox', { name: digit(1) }).fill('654321');
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByRole('heading', { name: t('common.profile'), level: 1 })).toBeVisible();
     expect(verified[1]).toMatchObject({ email: ADDRESS, token: '654321', type: 'email' });
   });
@@ -2165,13 +2167,18 @@ test.describe('sign-up verification', () => {
     await typeAppCode(page, '12345');
     await expect(page.getByRole('button', { name: t('auth.verifyAccount') })).toBeDisabled();
     await page.getByRole('textbox', { name: digit(6) }).fill('6');
+    // A full code waits for the button (owner, 2026-12-05): time to look at it first.
+    await expect(page.getByRole('heading', { name: t('auth.verifyEmailTitle') })).toBeVisible();
+    await expect(page.getByRole('button', { name: t('auth.verifyAccount') })).toBeEnabled();
+    expect(calls.filter((c) => c.path === 'verify')).toEqual([]);
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByRole('heading', { name: t('common.profile'), level: 1 })).toBeVisible();
     expect(calls.filter((c) => c.path === 'verify').map((c) => c.body)).toEqual([
       expect.objectContaining({ email: SIGNUP_EMAIL, token: '123456', type: 'signup' }),
     ]);
   });
 
-  test('X57 a wrong code says so; all six digits pasted at once verify', async ({ page }) => {
+  test('X57 a wrong code says so; a pasted code fills all six boxes and waits for the button', async ({ page }) => {
     const calls: AuthCall[] = [];
     let n = 0;
     await answerAuth(page, 'signup', () => [200, PENDING_USER], calls);
@@ -2179,10 +2186,14 @@ test.describe('sign-up verification', () => {
     await page.route('**/auth/v1/user*', (route) => json(route, SIGNED_IN_USER));
     await signUpInApp(page);
     await typeAppCode(page, '000000');
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByText(t('errors.codeIncorrect'))).toBeVisible();
     await expect(page.getByRole('textbox', { name: digit(1) })).toHaveValue('');
     // A paste lands as one six-character change on the first box.
     await page.getByRole('textbox', { name: digit(1) }).fill('654321');
+    await expect(page.getByRole('textbox', { name: digit(6) })).toHaveValue('1');
+    expect(calls.filter((c) => c.path === 'verify')).toHaveLength(1);
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByRole('heading', { name: t('common.profile'), level: 1 })).toBeVisible();
     expect(calls.filter((c) => c.path === 'verify').map((c) => c.body.token)).toEqual(['000000', '654321']);
   });
@@ -2194,10 +2205,12 @@ test.describe('sign-up verification', () => {
     await signUpInApp(page);
     for (let i = 1; i <= 5; i++) {
       await typeAppCode(page, `00000${i}`);
+      await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
       await expect.poll(() => calls.filter((c) => c.path === 'verify').length).toBe(i);
     }
     await expect(page.getByText(t('errors.codeAttempts'))).toBeVisible();
     await typeAppCode(page, '000006');
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByText(t('errors.codeAttempts'))).toBeVisible();
     expect(calls.filter((c) => c.path === 'verify')).toHaveLength(5);
   });
@@ -2225,6 +2238,7 @@ test.describe('sign-up verification', () => {
     expect(calls.find((c) => c.path === 'resend')?.body).toMatchObject({ email: SIGNUP_EMAIL, type: 'signup' });
     await expect(page.getByText(t('auth.codeExpiresIn').replace('{{time}}', '10:00'))).toBeVisible();
     await typeAppCode(page, '123456');
+    await page.getByRole('button', { name: t('auth.verifyAccount') }).click();
     await expect(page.getByRole('heading', { name: t('common.profile'), level: 1 })).toBeVisible();
   });
 
