@@ -105,7 +105,10 @@ export async function changePassword(client, { email, currentPassword, newPasswo
       const wrong = checkError.code === 'invalid_credentials' || /Invalid login credentials/.test(checkError.message ?? '')
       return wrong ? { status: 'wrongCurrent' } : { status: 'failed', error: checkError }
     }
-    const { error } = await client.auth.updateUser({ password: newPassword })
+    // current_password too: with the dashboard's "Require current password
+    // when changing password" on, the server refuses the change without it
+    // (400 current_password_required, seen 2026-12-05); with it off, it is ignored.
+    const { error } = await client.auth.updateUser({ password: newPassword, current_password: currentPassword })
     if (error) return { status: 'failed', error }
     return { status: 'changed', othersSignedOut: await signOutOtherDevices(client) }
   } catch (error) {

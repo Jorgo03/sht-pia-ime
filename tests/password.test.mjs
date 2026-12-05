@@ -72,6 +72,8 @@ test('a right current password changes it and signs the other devices out', asyn
   assert.deepEqual(calls.map((c) => c.path.split('/').pop()), ['token', 'user', 'logout'])
   assert.equal(calls[1].method, 'PUT')
   assert.equal(calls[1].body.password, 'brand-new-pass')
+  // "Require current password when changing password" refuses the change without it.
+  assert.equal(calls[1].body.current_password, CURRENT)
   assert.match(calls[2].query, /scope=others/)
 })
 
