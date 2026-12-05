@@ -30,7 +30,7 @@ Updated 2026-11-13, branch `audit/full-sweep`.
 | ID | Sev | Area | Platform | Problem | Evidence | Status / commit |
 |---|---|---|---|---|---|---|
 | AUDIT-001 | 🟠 | Auth | all | "Continue with Apple" was shown, but the Apple provider is off, so it always failed | `/auth/v1/settings` has no `apple`; `app/(tabs)/profile.tsx:1445` | ✅ `d8f4bf0`. Owner: turn Apple on before App Store review |
-| AUDIT-002 | 🟠 | Auth config | all | Confirm email is off: an API sign-up gets a confirmed session for any address, skipping the app's code check | `mailer_autoconfirm: true`; DECISIONS.md:932 | 👤 Owner: turn it on once SMTP works |
+| AUDIT-002 | 🟠 | Auth config | all | Confirm email is off: an API sign-up gets a confirmed session for any address, skipping the app's code check | `mailer_autoconfirm: true`; DECISIONS.md:932 | FIXED 2026-12-05: Confirm email on, mail delivers; owner pastes the code-only templates (DECISIONS.md §23) |
 | AUDIT-003 | 🟡 | Viewings | backend | Double booking per listing or per agent | `rls_full_matrix.sql` D1 | ✅ `8edec5c`, live (`20261113194212`) |
 | AUDIT-004 | 🟡 | Viewings | backend | A client could re-time a confirmed viewing, even into the past, and it stayed confirmed | `rls_full_matrix.sql` D2, D3 | ✅ `4b4e74f`, live (`20261113194202`) |
 | AUDIT-005 | 🟡 | Viewings / time | all | Times followed the device's zone, not Europe/Tirane | `app/viewings/index.tsx:62` (before) | ✅ `83486c4` |

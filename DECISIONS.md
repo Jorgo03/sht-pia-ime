@@ -1268,3 +1268,24 @@ Same request, applied live as migration `20261114154750_chat_safety`
 - Anyone who had Greek or Turkish saved on a device falls back to Albanian;
   a `?lang=el` / `?lang=tr` link is ignored. No database change was needed:
   the database never accepted el/tr, so no account holds them.
+
+## 23. Email code at sign-up; Google, LinkedIn and Apple without one — 2026-12-05 (owner)
+
+- **Confirm email is ON** in production again (owner, 2026-12-05, verified:
+  `GET /auth/v1/settings` → `mailer_autoconfirm: false`). Email sending works:
+  a test sign-up's mail reached Gmail in the same second it was requested.
+- **Email/password sign-up confirms with the 6-digit code only.** The sign-up
+  and password-reset emails no longer carry a link (`supabase/templates/`,
+  enforced by `tests/authEmailTemplates.test.mjs`): the link opened the
+  website rather than the app waiting for the code. Supabase gives no session
+  until the code is verified, so the server already refuses every write from
+  an unconfirmed account; no RLS change was needed.
+- **Google, LinkedIn and (later) Apple get no extra email code.** Considered
+  and declined by the owner: the provider has already proved the address, and
+  a second step costs sign-ups. A future change would need a profile flag set
+  only from a code-verified session plus restrictive write policies.
+- Accounts created while confirmation was off (8 by email) are left as they
+  are; nothing was modified.
+- **Owner step:** paste `confirmation.html`, `recovery.html` and
+  `magic_link.html` into Authentication → Emails → Templates (subjects in
+  `supabase/config.toml`), and set the email code expiry to 600 seconds.
